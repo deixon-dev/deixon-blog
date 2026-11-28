@@ -15,19 +15,19 @@
   {
    "bundle": "code.kombu",
    "specs": {
-    "code/kombu/.specverify/Resource.als": [
+    "code/kombu/.deixon/Resource.als": [
      "changed pred Op_release"
     ]
    },
    "checks": {
-    "code/kombu/.specverify/Resource.als": {
+    "code/kombu/.deixon/Resource.als": {
      "outcome": "violated",
      "violated": "NoDoubleHold",
      "strength": "bounded: NoDoubleHold=for 3 int, 5 State, 2 Thread, 3 Elem, Witness=for 3 int, 5 State, 2 Thread, 3 Elem | profile: none | neighbours: no neighbours"
     }
    },
    "base_checks": {
-    "code/kombu/.specverify/Resource.als": {
+    "code/kombu/.deixon/Resource.als": {
      "outcome": "clean",
      "violated": null,
      "strength": "bounded: NoDoubleHold=for 3 int, 5 State, 2 Thread, 3 Elem, Witness=for 3 int, 5 State, 2 Thread, 3 Elem | profile: none | neighbours: no neighbours"

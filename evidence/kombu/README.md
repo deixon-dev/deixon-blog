@@ -7,7 +7,7 @@ The structural story, regenerated for this series (see the posts of 2026-11-14 a
 - `Resource-full.run.log` — the checker's verdict: witness satisfiable, `NoOverLimit` counterexample
   (`#dirty = 2 > limit 1`), `NoDoubleHold` holds.
 - `base/` — the packet's `kombu/` tree plus the golden model (`NoDoubleHold` only) under
-  `code/kombu/.specverify/Resource.als`; `base.run.log` is its clean check.
+  `code/kombu/.deixon/Resource.als`; `base.run.log` is its clean check.
 - `head/` — base plus the constructed `release()` regression (marked `BLOG-DEMO` in
   `code/kombu/resource.py`) and the model updated to track it; `head.run.log` is its violated check.
 - `implications.json` — the same review re-run on 2026-11-16 with the engine's IM1 `implications` block: the

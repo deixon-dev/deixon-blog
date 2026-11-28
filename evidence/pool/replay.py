@@ -9,7 +9,7 @@ example stays pristine), then walks the whole arc through the installed engine:
 4. close ``forge_done``,
 5. print the tutorial walkthrough of both specs.
 
-Requires: specforge-engine installed, Java 17+.
+Requires: deixon-engine installed, Java 17+.
 """
 
 import asyncio
@@ -27,13 +27,13 @@ def _tool(server, name):
 
 
 def main() -> int:
-    from specforge_engine.mcp.server import build_server
+    from deixon_engine.mcp.server import build_server
 
     work = Path(tempfile.mkdtemp(prefix="pool-replay-"))
     for f in ("requirements.md", "Pool.tla", "Pool.cfg", "pool.als"):
         shutil.copy(HERE / f, work / f)
     shutil.copytree(HERE / "scenarios", work / "scenarios")
-    shutil.copytree(HERE / ".specforge", work / ".specforge")
+    shutil.copytree(HERE / ".deixon", work / ".deixon")
     root = str(work)
     print(f"# working copy: {root}\n")
     server = build_server(prerequisite_problems=[])

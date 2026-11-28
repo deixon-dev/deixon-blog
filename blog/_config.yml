@@ -1,9 +1,10 @@
 title: deixon
-tagline: Checkable guardrails for concurrent software
+tagline: Lightweight neurosymbolic verification and regression guarding for coding agents
 description: >-
-  Notes on deixon, a tool that turns requirements or code into Alloy and
-  TLA+ models, checks them exhaustively, and guards every later change
-  against them — with worked examples and the evidence beside each claim.
+  Notes on deixon (Greek δεῖξον, "show!", said DAYK-son), a tool that turns
+  requirements or code into Alloy and TLA+ models, checks them exhaustively
+  at small scope, and guards every later change against them — with worked
+  examples and the evidence beside each claim.
 author: Ashit Patel
 url: https://deixon-dev.github.io
 baseurl: /deixon-blog

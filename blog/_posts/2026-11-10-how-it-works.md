@@ -20,7 +20,7 @@ The tool meets you where you are. There are four ways to start, one question ask
 3. **Existing code, first use (E0).** You point the tool at a codebase and it hunts latent defects: proposing the riskiest slices, modeling them, and confirming what it finds. [Part 5]({% post_url 2026-11-13-temporal-stomp %}) and [part 6]({% post_url 2026-11-14-structural-kombu %}) are two catches from this door. The confirmed findings bootstrap the first golden copy.
 4. **A check-in (E3).** A commit, a PR, a self-check. The tool reviews the diff against the golden copy — on request, or automatically after every commit through an advisory hook. [Part 7]({% post_url 2026-11-15-drift-kombu-hikari %}) shows a guard firing on a real change.
 
-In all four, the specs stay behind the scenes by default and the experience is the same shape. Your goal is the implementation; the Alloy and TLA+ models are guardrails around the coding, reviewable whenever you want — a guided tutorial mode walks through a spec section by section, mapping each variable back to the code it constrains. Every finding names its evidence; every decision that disposes something — accepting a property, waiving one, dropping a recovered requirement — waits for your yes, and an agent's say-so is refused. Nothing lands silently: the hook reports and never gates, and the golden copy updates only through your explicit step. One router picks the door from your goal, one skill set walks the stages, one store holds the goldens: learn one door and you know the moves behind the other three.
+In all four, the specs stay behind the scenes by default and the experience is the same shape. The tool is an MCP server your coding agent calls; everything below runs behind those calls. Your goal is the implementation; the Alloy and TLA+ models are guardrails around the coding, reviewable whenever you want — a guided tutorial mode walks through a spec section by section, mapping each variable back to the code it constrains. Every finding names its evidence; every decision that disposes something — accepting a property, waiving one, dropping a recovered requirement — waits for your yes, and an agent's say-so is refused. Nothing lands silently: the hook reports and never gates, and the golden copy updates only through your explicit step. One router picks the door from your goal, one skill set walks the stages, one store holds the goldens: learn one door and you know the moves behind the other three.
 
 ## The two checkers
 
@@ -37,7 +37,7 @@ And size itself is not ignored: the 32-boundary the TLA+ model can't afford is c
 
 ## The loop: falsify first
 
-A model-level finding is not a bug on its own. It is a hypothesis, and the tool treats it as one. The loop around the checkers exists to falsify hypotheses:
+The loop below is the neurosymbolic core of the tool: the agent and the engine propose the models, and real model checkers judge them. A model-level finding is not a bug on its own. It is a hypothesis, and the tool treats it as one. The loop around the checkers exists to falsify hypotheses:
 
 1. **Propose.** Static analysis ranks slices of the system by risk — shared state, lock shapes, history — and the riskiest get modeled first.
 2. **Model.** From code, skeleton generators draft the spec's structure; from prose, the agent writes the spec from the numbered requirements. Either way the judgment — what the operations mean, what must hold — is authored, then checked.

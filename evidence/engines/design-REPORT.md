@@ -24,7 +24,7 @@
    later), or (c) an inductive proof is requested. Bounded lengths are
    disclosed per verdict in the existing bounds field.
 2. **Annotation pipeline.** Snowcat block annotations + CInit live next
-   to the spec in `.specverify/` (versioned with it, validated by an
+   to the spec in `.deixon/` (versioned with it, validated by an
    `apalache parse` gate). CInit is MECHANICAL from cfg CONSTANT lines
    (generate, don't hand-write); `@type` lines are hand-written at
    ~10-20/spec (measured 11-21). Lint the known footgun: annotations

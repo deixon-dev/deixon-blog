@@ -9,7 +9,7 @@
   {
    "property": "NoDoubleHold",
    "effect": "breaks",
-   "spec": "code/kombu/.specverify/Resource.als",
+   "spec": "code/kombu/.deixon/Resource.als",
    "origin": "introduced",
    "lang": "alloy",
    "claim": "Claim: a resource is never both queued and checked out at once.",

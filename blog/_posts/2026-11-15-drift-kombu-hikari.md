@@ -44,10 +44,10 @@ Then the regression, hand-authored and labeled in the code as `BLOG-DEMO constru
 The model is updated to track the head code, and the review runs over both trees. Its verdict on the model (strength details omitted):
 
 ```json
-"specs": { "code/kombu/.specverify/Resource.als": ["changed pred Op_release"] },
-"checks":      { "code/kombu/.specverify/Resource.als": {
+"specs": { "code/kombu/.deixon/Resource.als": ["changed pred Op_release"] },
+"checks":      { "code/kombu/.deixon/Resource.als": {
                    "outcome": "violated", "violated": "NoDoubleHold" } },
-"base_checks": { "code/kombu/.specverify/Resource.als": {
+"base_checks": { "code/kombu/.deixon/Resource.als": {
                    "outcome": "clean", "violated": null } },
 "breaks": ["NoDoubleHold"]
 ```
