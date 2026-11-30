@@ -1,6 +1,6 @@
 ---
-title: "Node as a fourth language: index it, confirm on it, review it"
-description: "Behind the bull drawer: how a JS/TS tree flows through the whole pipeline — tree-sitter indexing with no toolchain, static confirmation under the Node memory model, token-level canonicalization, node:test outlines, and lazy_check plus review_diff dispatching on Node trees."
+title: "Behind the Node drawer: index it, confirm on it, review it"
+description: "The machinery behind the bull drawer: how a JS/TS tree flows through the whole pipeline — tree-sitter indexing with no toolchain, static confirmation under the Node memory model, token-level canonicalization, node:test outlines, and lazy_check plus review_diff dispatching on Node trees."
 layout: post
 series: deixon
 part: 29

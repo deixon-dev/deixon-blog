@@ -81,3 +81,5 @@ Five bull packets missed their labels, all the same way: the tester filed real b
 Eight packets, 25 findings filed (2 withdrawn), 23 live subclaims in 15 groups, 23 judged real — 14 races, 9 deterministic. Three label matches (2 own exact, 1 open exact), all blind-matcher verdicts (MATCHES). Zero wrong-direction verdicts, zero isolation violations. Wall time 0.22–0.39 h per packet. Frozen scores: run38 `9388ddbb…`, run41 `44b16beb…`.
 
 *Evidence note (2026-11-23): the run records this post cites are kept privately; ask the author for access.*
+
+*Series note (2026-11-30): the series has since continued with [Part 29]({% post_url 2026-11-30-behind-the-node-drawer %}), the machinery behind this drawer — indexing, confirmation, canonicalization, outlines, and review dispatch on Node trees.*

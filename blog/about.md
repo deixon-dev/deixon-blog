@@ -39,7 +39,7 @@ This series walks through the idea, five worked examples, the landscape, the tru
 26. The tripwire under the guard — skeleton drift, judged both sides, queued for graduation.
 27. Gating the agent's own words — the check behind every plain-words sentence.
 28. Verification gates — four refusals that keep the models honest.
-29. Node as a fourth language — index it, confirm on it, review it.
+29. Behind the Node drawer — index it, confirm on it, review it.
 30. MCP-only — 112 tools behind one protocol, and a hook that only warns.
 
 The evidence beside the worked examples lives in this repository under `evidence/`: specs, checker logs and review verdicts. The benchmark records the evaluation posts are built on are kept privately, and each post says so where it cites them. Where a demonstration is constructed rather than found — a deliberate probe, a hand-authored regression — the post says so.
