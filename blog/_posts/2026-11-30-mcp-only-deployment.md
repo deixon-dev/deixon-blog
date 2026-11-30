@@ -28,7 +28,7 @@ That last sentence is the whole failsafe direction from part 21, restated for th
 Three things stay executable outside the protocol, each for a reason no protocol call can satisfy:
 
 - **Driver key tooling** stays host-side, because the private signing key never enters the workspace.
-- **The replay shims** (the Python `dxshim`, the Java replay harness) are imported in-process by harnesses, because replay adopts live threads.
+- **The replay shims** (the Python `dxshim`, the Java replay harness) are imported in-process by harnesses, because replay adopts live threads. Deixon is static-only, so fresh replays are refused: the shims run only when a recorded run is replayed.
 - **The hook entry points** stay executable because git invokes them — and each enters the engine only through headless calls.
 
 Everything else goes through the server. If a future caller wants a fourth carve-out, it needs a reason of the same shape: something the protocol cannot do, not something it merely doesn't do yet.

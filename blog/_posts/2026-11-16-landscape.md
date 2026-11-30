@@ -180,7 +180,7 @@ One picture for the whole landscape. The rows are what each neighbor contributes
 | Bedrock AR (neurosymbolic) | output/policy compliance | NL policies | valid/invalid |
 | **deixon (model checking + neurosymbolic loop)** | temporal + structural | prose *or* code | demonstrated bugs + tripwires |
 
-The last row is this series' claim to a seat: a tool that starts from plain prose or from existing code alike, confirms its findings against the real code, and then stands guard over later changes to what it modeled. The neighbors each do something it doesn't; it does something none of them do. By bloodline: the deductive half proves functions; the model-checking half exhausts behaviors; the neurosymbolic entries — Imandra, Petra, Bedrock, Harness², and this tool — all pair a proposer with a judge.
+The last row is this series' claim to a seat: a tool that starts from plain prose or from existing code alike, confirms its findings statically against the real code, without running it, and then stands guard over later changes to what it modeled. The neighbors each do something it doesn't; it does something none of them do. By bloodline: the deductive half proves functions; the model-checking half exhausts behaviors; the neurosymbolic entries — Imandra, Petra, Bedrock, Harness², and this tool — all pair a proposer with a judge.
 
 One post remains: [slices]({% post_url 2026-11-17-slices %}) — what gets checked, what might not, and how to watch the gaps.
 

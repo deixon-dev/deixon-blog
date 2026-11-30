@@ -36,7 +36,7 @@ Blinded testing has a scoring rule: the finding is matched against the upstream 
 
 ## The demonstration
 
-A model-level finding is a hypothesis. The adjudicator — an independent pass that re-runs confirmations and re-reads the code — demonstrated this one on real code, on CPython with the GIL:
+A model-level finding is a hypothesis. The adjudicator — an independent pass that re-runs confirmations and re-reads the code — demonstrated this one on real code, on CPython with the GIL (the demonstration was the adjudicator's, outside the tool: deixon itself never runs your code):
 
 - **Forced:** holding the receiver just after `release()` hung the sender with the receipt recorded and 2 waits.
 - **Unforced:** with nothing forced but a tightened switch interval, **10 of 3,000 trials hung**, each confirmed by assertion (2 waits, receipt recorded).
