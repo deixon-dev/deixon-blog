@@ -82,4 +82,4 @@ Eight packets, 25 findings filed (2 withdrawn), 23 live subclaims in 15 groups, 
 
 *Evidence note (2026-11-23): the run records this post cites are kept privately; ask the author for access.*
 
-*Series note (2026-11-30): the series has since continued with [Part 29]({% post_url 2026-11-30-behind-the-node-drawer %}), the machinery behind this drawer — indexing, confirmation, canonicalization, outlines, and review dispatch on Node trees.*
+*Series note (2026-11-30): the series has since continued with [Part 29]({% post_url 2026-11-30-plumbing-a-language %}), how a language gets plumbed through — worked in Node, the drawer above.*

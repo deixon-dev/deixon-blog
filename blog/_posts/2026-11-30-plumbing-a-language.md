@@ -1,13 +1,15 @@
 ---
-title: "Behind the Node drawer: index it, confirm on it, review it"
-description: "The machinery behind the bull drawer: how a JS/TS tree flows through the whole pipeline — tree-sitter indexing with no toolchain, static confirmation under the Node memory model, token-level canonicalization, node:test outlines, and lazy_check plus review_diff dispatching on Node trees."
+title: "How a language gets plumbed through"
+description: "The six stations every language passes — detection, indexing, confirmation, canonicalization, outlines, review dispatch — worked in Node: tree-sitter indexing with no toolchain, the Node memory model, token-level canonicalization, node:test outlines, and lazy_check plus review_diff on Node trees."
 layout: post
 series: deixon
 part: 29
 date: 2026-11-30
 ---
 
-*Part 29 of 30 in a series on deixon. [Part 20]({% post_url 2026-11-20-node-deep-dive %}) read the Node evidence drawer file by file — bull, eight blind first-looks, two exact own-fix matches. This post is the machinery behind that drawer: how a JS/TS tree flows through the whole pipeline, and where review tooling meets it. Evidence: the engine source, quoted by path below (the code repository is private for now; ask the author for access).*
+*Part 29 of 30 in a series on deixon. [Part 20]({% post_url 2026-11-20-node-deep-dive %}) read the Node evidence drawer file by file — bull, eight blind first-looks, two exact own-fix matches. This post steps back from the drawer to the checklist behind it: what it takes to plumb a language through detection, indexing, confirmation, canonicalization, outlines, and review dispatch — worked in Node, the fourth through, and the template the fifth will follow. Evidence: the engine source, quoted by path below (the code repository is private for now; ask the author for access).*
+
+Every language passes the same six stations in the same order. What follows is Node at each one.
 
 ## A tree is Node when
 
@@ -43,6 +45,6 @@ The change-review path never special-cases languages because dispatch happens on
 
 The Node walkthrough names what is not there yet, and it still binds: pairing needs a deferral edge (an event handler, timer, or I/O callback with an `await` inside the window — methods that only await, with no handler or timer in the tree, propose nothing); confirmation checks branch conditions only in part, so read the guards yourself; and neither the pattern nor the structural track fires on the walked tree — the Alloy skeleton refuses the class because its fields are untyped, neither containers nor integers, leaving structural depth to own reading.
 
-Four languages through one pipeline, each judged under its own memory model, each reviewable the same way. The drawer in part 20 is what comes out the other end.
+Four languages through one pipeline, each judged under its own memory model, each reviewable the same way. The drawer in part 20 is what comes out the other end. Read the six sections above as the onboarding list: detect the tree, index it without a toolchain, answer confirmation queries under its memory model, canonicalize its bodies, render its outlines, dispatch review on it. The fifth language fills in the same six blanks.
 
 {% include series.html %}
