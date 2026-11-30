@@ -1,6 +1,6 @@
 # deixon-blog
 
-A 24-part blog series on deixon: what it is, why exhaustive checking earns its keep next to testing, five worked examples, the landscape and trust point, three deep comparisons, the conversation, and an evaluation arc. Written in the style of the author's [ai4sgfinder](https://ashitpatel.github.io/ai4sgfinder/) and [lesson-scaffold-builder](https://ashitpatel.github.io/lesson-scaffold-builder/) series.
+A 30-part blog series on deixon: what it is, why exhaustive checking earns its keep next to testing, five worked examples, the landscape and trust point, three deep comparisons, the conversation, an evaluation arc, and six 0.5.0 follow-ups (an optional judge, drift detection, the report gate, verification gates, Node end to end, MCP-only deployment). Written in the style of the author's [ai4sgfinder](https://ashitpatel.github.io/ai4sgfinder/) and [lesson-scaffold-builder](https://ashitpatel.github.io/lesson-scaffold-builder/) series.
 
 ## Layout
 

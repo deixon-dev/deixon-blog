@@ -7,7 +7,7 @@ part: 1
 date: 2026-11-09
 ---
 
-*Part 1 of 24 in a series on deixon (Greek δεῖξον, "show!", said DAYK-son), a tool that turns requirements or code into checkable Alloy and TLA+ guardrails. Every example links to its evidence.*
+*Part 1 of 30 in a series on deixon (Greek δεῖξον, "show!", said DAYK-son), a tool that turns requirements or code into checkable Alloy and TLA+ guardrails. Every example links to its evidence.*
 
 *Level L1 · Needs: nothing. The idea in plain words.*
 
@@ -41,7 +41,7 @@ Four limits, stated up front because the rest of the series assumes them:
 1. **Bounded, not proven.** The checkers exhaust a small scope — two threads, two connections — not production size. The explicit bet is that interleaving bugs manifest at tiny scope. Each worked example states what its verdict rests on — the bound, the control, the caveats.
 2. **Two defect families.** Temporal and structural. The tool has nothing to say about wrong business logic, bad UX, or slow queries; it checks shapes and interleavings.
 3. **A human stays in the loop.** The tool asks questions when requirements are ambiguous, and a person accepts the scenarios that become the contract. The models are precise; deciding what they should say is judgment.
-4. **A pilot, not a product.** The tool has not been deployed to any production system. Everything this series shows comes from benchmark runs on open-source code, one constructed greenfield run, and the tool guarding its own repository — 283 commits, no accidental fire yet. Read every "does" below as "did, in these runs."
+4. **A pilot, not a product.** The tool has not been deployed to any production system. Everything this series shows comes from benchmark runs on open-source code, one constructed greenfield run, and the tool guarding its own repository — 598 commits, no accidental fire yet. Read every "does" below as "did, in these runs."
 
 With that said: the bugs in this series are real, the verdicts are the checkers' own, and where a demonstration is constructed rather than found — a deliberate probe, a hand-authored regression — the post says so. On to [the machinery]({% post_url 2026-11-10-how-it-works %}).
 

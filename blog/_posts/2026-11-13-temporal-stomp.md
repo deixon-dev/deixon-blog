@@ -7,7 +7,7 @@ part: 5
 date: 2026-11-11
 ---
 
-*Part 5 of 24 in a series on deixon. [Part 4]({% post_url 2026-11-12-feature-log4j %}) flagged a bug at introduction. This one was already there — sitting in dormant code since 2013. Evidence: the run records (kept privately).*
+*Part 5 of 30 in a series on deixon. [Part 4]({% post_url 2026-11-12-feature-log4j %}) flagged a bug at introduction. This one was already there — sitting in dormant code since 2013. Evidence: the run records (kept privately).*
 
 *Level L2 · Needs: comfort reading short code excerpts. The race, line by line.*
 

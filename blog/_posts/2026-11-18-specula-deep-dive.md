@@ -7,7 +7,7 @@ part: 10
 date: 2026-11-11
 ---
 
-*Part 10 of 24 in a series on deixon. The [landscape]({% post_url 2026-11-16-landscape %}) named Specula the closest neighbor. This post earns that claim line by line.*
+*Part 10 of 30 in a series on deixon. The [landscape]({% post_url 2026-11-16-landscape %}) named Specula the closest neighbor. This post earns that claim line by line.*
 
 *Level L2 · Needs: part 8 or 9. The closest-neighbor comparison.*
 
@@ -26,8 +26,8 @@ date: 2026-11-11
 
 - **Where specs come from.** Specula derives specs from the code it checks — 87% of its invariants come from implementation and comments, per reviewer [Murat Demirbas](https://muratbuffalo.blogspot.com/2026/08/specula-scaling-formal-specifications.html). Deixon's greenfield door derives specs from prose plus interview, independent of any code. Its from-code door derives the same way Specula does, but adds falsification controls (mutants that must violate, controls that must pass) so a vacuous model can't survive.
 - **Composition.** Specula models one module at a time and mocks the interactions — Demirbas's sharpest objection, unanswered in the paper. Deixon composes through published, version-pinned interfaces with client re-checks when an interface changes.
-- **The second checker.** Specula is TLA+ only. Deixon pairs every temporal verdict with an Alloy structural model, and treats disagreement between the two as a finding about the models.
-- **The bar for a bug.** Specula ships a bug only with a timed integration test that reproduces it. Deixon ships one once the trace is confirmed statically against the code, with a test outline marked *not executed*; running it is the developer's call. Specula's bar is higher per bug; deixon's reaches code it cannot run, such as a complex deployment.
+- **The second checker.** Specula is TLA+ only. Deixon runs a separate Alloy structural track alongside the temporal one — its own queue, its own depth budget, no verdict-by-verdict pairing between the two.
+- **The bar for a bug.** Specula ships a bug only with a timed integration test that reproduces it. Deixon's bar is set by the person's evidence policy: static-only, it ships once the trace is confirmed against the code without running it, with a test outline marked *not executed*; where the person allows `run_local` or a named test environment, deixon replays the counterexample on the real code under a deterministic scheduler, and a bug must reach reproduction. Specula's bar is fixed high per bug; deixon's reaches code it cannot run, such as a complex deployment — and rises to replay where it can.
 - **After the bug.** Specula ends at the reproduced test. Deixon pins the restored property as a golden and guards every later change against it — the bug becomes a tripwire, not just a ticket.
 
 ## How to use each
@@ -35,7 +35,7 @@ date: 2026-11-11
 - *Specula:* point it at a codebase (a research system; follow its repo's setup), get back reproduced concurrency bugs as timed tests. Best for: auditing unfamiliar concurrent code fast.
 - *deixon:* install the wheel, open an agent session with the server enabled, and start from prose (new system), a feature description, or a codebase. Best for in a pilot: building with guardrails from day one, or auditing with the verdicts pinned afterwards.
 
-Use both when auditing: Specula's breadth for the first sweep, deixon's depth — composition, goldens, structural cross-check — for what matters.
+Use both when auditing: Specula's breadth for the first sweep, deixon's depth — composition, goldens, the separate structural track — for what matters.
 
 ## Contrasting example: the loosened guard
 

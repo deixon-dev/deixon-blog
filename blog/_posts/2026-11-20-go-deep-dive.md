@@ -7,7 +7,7 @@ part: 18
 date: 2026-11-11
 ---
 
-*Part 18 of 24 in a series on deixon. [Part 14]({% post_url 2026-11-20-evidence-overview %}) opened the file drawer. This post reads the Go drawer all the way through: the first project in a third language. Evidence: the run records (kept privately).*
+*Part 18 of 30 in a series on deixon. [Part 14]({% post_url 2026-11-20-evidence-overview %}) opened the file drawer. This post reads the Go drawer all the way through: the first project in a third language. Evidence: the run records (kept privately).*
 
 *Level L2 · Needs: comfort reading short Go excerpts. One project, file by file.*
 
@@ -42,7 +42,7 @@ go func() {
 
 Reloads serialize against each other (`currentCfgMu`), but nothing stops a second reload's store from landing between the first replace's spawn and its goroutine's read: the first goroutine serves the *second* load's server on the *first* load's listener — one server Served twice concurrently, the older never served. The remote (mutual-TLS) endpoint is the exact twin (`remoteAdminServer`, lines 478/496-497). Three packets on three trees (2021-06, 2021-02, 2021-08) filed it independently — five findings, all adjudicated real (local, remote) — and the matcher scored all five exact on [`a10910f398`](https://github.com/caddyserver/caddy/commit/a10910f3981908424493c043d26dfcb4e5f8dc25) ("admin: Sync server variables", August 2021), which adds the `serverMu` the code now holds. For pkt-d it was the packet's own fix.
 
-Here is the honest limit: all five stayed model-level. The raced state is a Go package global, and the engine index resolves no package-global `@code` symbol, so the confirmations stall at `uncertain` with a documented reason. Found three times, matched exactly, confirmed zero — by a named engine gap, not by doubt about the code. The gap is filed as run 35's load-bearing follow-up; the post counts the matches and the gap together.
+Here is the honest limit, now dated: all five stayed model-level *on the run-35 engine*. The raced state is a Go package global, and that engine's index resolved no package-global `@code` symbol, so the confirmations stalled at `uncertain` with a documented reason. Found three times, matched exactly, confirmed zero — by a named engine gap, not by doubt about the code. Update: the gap is closed in the current engine — package-level variables resolve as global symbols for Go and Node trees, so the five findings' stall reason is gone and they could confirm on a re-run. The post counts the matches and the gap together; the gap no longer binds.
 
 ## The race upstream fixed years later
 

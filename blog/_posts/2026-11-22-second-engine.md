@@ -7,7 +7,7 @@ part: 24
 date: 2026-11-22
 ---
 
-*Part 24 of 24 in a series on deixon. The [previous post]({% post_url 2026-11-20-structural-verdicts %}) closed the Alloy side with measured verdicts. This one opens a second engine on the temporal side: same specs, verdicts where TLC runs out — and the rule that keeps a bounded hold from ever passing as exhaustive. Evidence: [`evidence/engines/`](https://github.com/deixon-dev/deixon-blog/tree/main/evidence/engines).*
+*Part 24 of 30 in a series on deixon. The [previous post]({% post_url 2026-11-20-structural-verdicts %}) closed the Alloy side with measured verdicts. This one opens a second engine on the temporal side: same specs, verdicts where TLC runs out — and the rule that keeps a bounded hold from ever passing as exhaustive. Evidence: [`evidence/engines/`](https://github.com/deixon-dev/deixon-blog/tree/main/evidence/engines).*
 
 ## Where TLC runs out
 
@@ -15,9 +15,9 @@ Take a counter with one data-nondeterministic jump (`x'` anywhere in
 `0..Max`) and ask whether the type invariant holds. At Max=1,000, TLC
 answers in half a second — faster than Apalache's 1.7, most of it JVM
 startup. At Max=10^6, TLC dies at the 300-second timeout. At Max=10^9,
-it dies having generated 288 million states against a billion reachable,
-queue still growing. Apalache answers all three points in about a
-second each: symbolic integers do not enumerate. The shape is a
+it dies having generated 72 million states against a billion-plus reachable,
+queue still growing. Apalache verdicts the 10^9 point in 0.9 s and takes the 10^3 point in 1.7 s:
+symbolic integers do not enumerate. The shape is a
 crossover, not a uniform win — TLC faster tiny, Apalache reaching
 orders beyond. Induction behaves the same way: the invariant's base
 and step check in about a second at Max=3 and at Max=10^9 alike.

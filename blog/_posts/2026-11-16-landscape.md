@@ -7,7 +7,7 @@ part: 8
 date: 2026-11-11
 ---
 
-*Part 8 of 24 in a series on deixon. The previous seven posts built the case from the inside: [the gap]({% post_url 2026-11-09-what-tests-cannot-see %}), [the machinery]({% post_url 2026-11-10-how-it-works %}), and five worked examples. This one steps outside and places the tool among its neighbors — all characterizations as of November 2026, from the linked sources.*
+*Part 8 of 30 in a series on deixon. The previous seven posts built the case from the inside: [the gap]({% post_url 2026-11-09-what-tests-cannot-see %}), [the machinery]({% post_url 2026-11-10-how-it-works %}), and five worked examples. This one steps outside and places the tool among its neighbors — all characterizations as of November 2026, from the linked sources.*
 
 *Level L2 · Needs: parts 1–2. Thirteen neighbors, one map.*
 
@@ -121,7 +121,7 @@ Neither documents model checking or a dedicated concurrency analysis. Both use r
 
 This is the complementary layer, not a competitor. AI review judges what reviewers judge — standards, coverage, blast radius, suspicious patterns — at machine speed. Exhausting interleavings isn't its job — review judges the change, it doesn't enumerate schedules; no reviewer, human or artificial, can eyeball whether a freed slot reaches the longest waiter under every schedule. The honest stack is both: an AI reviewer on every PR for the things judgment covers, deixon-style exhaustive checking for the properties judgment can't see. Part 4's Log4j story is the boundary case: a review agent might flag the escaping stream, but only the model says which interleavings break.
 
-The two layers also meet in the middle. When a reviewer writes "this races with logout", that sentence is a claim about interleavings. It is exactly what deixon's confirm path settles: model the slice, check it, confirm the trace against the code. And they guard against the same thing: Claude Code Review reads its rules only from the base branch, for the same reason deixon's bot-team mode will not count answers the dev bot could have written. What judges a change must not be editable by the change. Deixon's own change review does not yet hold to that: it still reads the answers and screen records in the tree under review. The fix is planned (RV1), borrowed from Claude Code Review's protected-branch rule.
+The two layers also meet in the middle. When a reviewer writes "this races with logout", that sentence is a claim about interleavings. It is exactly what deixon's confirm path settles: model the slice, check it, confirm the trace against the code. And they guard against the same thing: Claude Code Review reads its rules only from the base branch, for the same reason deixon's bot-team mode will not count answers the dev bot could have written. What judges a change must not be editable by the change. Deixon's own change review now holds to that (RV1, borrowed from Claude Code Review's protected-branch rule): it reads the head's code but the base's decisions — answers, policy, screen records, scenarios, questions, deployment answers, driver files — and the head's edits to that state surface as `decision_changes`, each applying only once a person accepts it.
 
 ## Intent Lab: fellow TLA+ travelers
 
@@ -133,7 +133,7 @@ This is convergent evolution, and the series takes it as corroboration: a fronti
 
 [&Truth](https://andtruth.com/) states the maximal version of the premise: a "universal verification machine" that reads code in any language and mathematically proves it safe, secure, and correct, with independently checkable proofs. (Pre-release as of this writing; their roundtable includes the inventor of Lean.)
 
-Take the mission statement at face value and deixon is the scoped-down version that works today: not any language (Python, Java and Go), not any property (temporal and structural), not proof (bounded checking), and a human still in the loop. If &Truth is the moonshot, deixon is the base camp that already returns samples — real races demonstrated, real regressions blocked. The moonshot's success would subsume the base camp; until then, scoped and working is what returns samples. The series' wager is that the base camp teaches the moonshot something about which properties matter.
+Take the mission statement at face value and deixon is the scoped-down version that works today: not any language (Python, Java, Go and Node), not any property (temporal and structural), not proof (bounded checking), and a human still in the loop. If &Truth is the moonshot, deixon is the base camp that already returns samples — real races demonstrated, real regressions blocked. The moonshot's success would subsume the base camp; until then, scoped and working is what returns samples. The series' wager is that the base camp teaches the moonshot something about which properties matter.
 
 ## Axiom Math: proofs at startup scale
 

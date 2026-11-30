@@ -7,7 +7,7 @@ part: 19
 date: 2026-11-11
 ---
 
-*Part 19 of 24 in a series on deixon. [Part 13]({% post_url 2026-11-20-how-to-talk %}) showed the conversation that produces a verdict. This post asks what happens when the agent in that conversation skips a step, and what can stop it. Evidence: the round records linked below, in the deixon repository.*
+*Part 19 of 30 in a series on deixon. [Part 13]({% post_url 2026-11-20-how-to-talk %}) showed the conversation that produces a verdict. This post asks what happens when the agent in that conversation skips a step, and what can stop it. Evidence: the round records linked below, in the deixon repository.*
 
 *Level L2 · Needs: the requirements mode from [part 3]({% post_url 2026-11-11-greenfield-pool %}). No formal methods.*
 
@@ -17,7 +17,7 @@ deixon's requirements mode has a step for outside inputs. While the agent writes
 
 We gave the step to agents in a blinded trial: two runs on a connection pool and two on expense approvals, eight outside inputs between them, with a bot playing the person (results). Every run read the paragraph. No run tagged a single input, and no run mentioned outside inputs at all. All four finished with `done: true`, because nothing in the gate depended on the tag. The gate could not see a judgement the agent never made.
 
-The next version added a gate: until the spec tags an input or declares `@inputs none: <why>`, `forge_done` refuses. The pool runs now tagged the database (results). Two of three expenses runs took the cheaper way out and wrote a "none" for a system that pays people. The version after that made the person confirm the claim. The confirmation reached the bot playing the person, and it confirmed both wrong "none"s (results).
+The next version added a gate: until the spec tags an input or declares `@inputs none: <why>`, `refine_done` refuses. The pool runs now tagged the database (results). Two of three expenses runs took the cheaper way out and wrote a "none" for a system that pays people. The version after that made the person confirm the claim. The confirmation reached the bot playing the person, and it confirmed both wrong "none"s (results).
 
 So the text was not enough, the gate moved behaviour, and the person's yes is a gate only as good as the person reading it. Hold that last point; it comes back at the end.
 
@@ -35,7 +35,7 @@ The rehearsal shows why all three failed. A fresh agent with nothing else to do 
 
 ## Auditing the gates instead
 
-If gates are what move behaviour, the gates are what to check. For every reason `forge_done` or `done_check` gives, the audit asked one question: can the agent make it go away with only what it writes itself, with no checker's verdict and no person's answer (EH1)? Each reason got a test that raises it, takes only the agent's route, and calls the gate again. A completeness test counts every place in the code that can produce a reason, so a new one fails until it is audited.
+If gates are what move behaviour, the gates are what to check. For every reason `refine_done` or `done_check` gives, the audit asked one question: can the agent make it go away with only what it writes itself, with no checker's verdict and no person's answer (EH1)? Each reason got a test that raises it, takes only the agent's route, and calls the gate again. A completeness test counts every place in the code that can produce a reason, so a new one fails until it is audited.
 
 Forged state files were set aside: an agent that hand-writes the engine's question log is lying, and the signed driver envelope from [part 13]({% post_url 2026-11-20-how-to-talk %}) is the guard against that. The audit looked for routes that need no lie. It found four:
 

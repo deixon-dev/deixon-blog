@@ -7,7 +7,7 @@ part: 7
 date: 2026-11-11
 ---
 
-*Part 7 of 24 in a series on deixon. The series so far: [the gap]({% post_url 2026-11-09-what-tests-cannot-see %}), [the machinery]({% post_url 2026-11-10-how-it-works %}), [greenfield]({% post_url 2026-11-11-greenfield-pool %}), [a guarded feature]({% post_url 2026-11-12-feature-log4j %}), [a temporal catch]({% post_url 2026-11-13-temporal-stomp %}), [a structural catch]({% post_url 2026-11-14-structural-kombu %}). This post closes the loop: what happens when a change breaks a guarded property.*
+*Part 7 of 30 in a series on deixon. The series so far: [the gap]({% post_url 2026-11-09-what-tests-cannot-see %}), [the machinery]({% post_url 2026-11-10-how-it-works %}), [greenfield]({% post_url 2026-11-11-greenfield-pool %}), [a guarded feature]({% post_url 2026-11-12-feature-log4j %}), [a temporal catch]({% post_url 2026-11-13-temporal-stomp %}), [a structural catch]({% post_url 2026-11-14-structural-kombu %}). This post closes the loop: what happens when a change breaks a guarded property.*
 
 *Level L2 · Needs: parts 2 and 6 (goldens, the kombu model). Two gate firings.*
 
@@ -17,7 +17,7 @@ A spec that nothing re-checks is documentation with delusions. The tool pins eve
 
 The setup is real. HikariCP's connection pool had a race on its statement list, fixed upstream as issue #591: at HEAD, `trackStatement`, `untrackStatement`, and `closeStatements` are all `synchronized` on the connection. The golden property, `FastListTracked`, models the two sharing callers — each step tagged at the function that shares the instance (`ProxyConnection.trackStatement`, `untrackStatement`). The tagging was learned the hard way: a container-tagged variant confirmed falsely on the fixed code.
 
-The golden's meaning at approval: the defect is *refuted* on this code — the fix holds, and the baseline guards against the bug coming back. (Goldens on still-broken code mean the opposite: they record open findings, and a fix shows as an FYI. The record states both semantics plainly.)
+The golden's meaning at approval: the defect is *refuted* on this code — the fix holds, and the baseline guards against the bug coming back. (Goldens on still-broken code mean the opposite: they record open findings. A fix shows as silence in the gate — `golden_run` emits no item for one, since FYI covers only drifted and vanished slices — and surfaces instead in the change review, as a restore. The record states both semantics plainly.)
 
 Then the probe: a throwaway commit, since deleted, that removed `synchronized` from `trackStatement` — un-fixing #591. Run the gate over base versus probe:
 
@@ -75,9 +75,9 @@ Each part answers a reviewer's question:
 - **What goes wrong?** The counterexample comes from the side that fails: the head for a break (what the change now allows), the base for a restore (what the change stops). Here, at `State$3` the same resource is in the queue and checked out at once.
 - **Where in the code?** The functions the model cites, at `file:line`.
 
-For a temporal property the entry also carries a Start / Steps / Result scenario in plain words, and a test outline in the project's own language (Python, Java or Go). The outline is marked *not executed* and says plainly that the counterexample is the model's, not yet confirmed against the code.
+For a temporal property the entry also carries a Start / Steps / Result scenario in plain words, and a test outline in the project's own language (Python, Java, Go or Node — a Node outline runs under `node --test`). An Alloy entry carries a State / Result scenario in plain words too; it still gets no test outline, a snapshot being no schedule. The outline is marked *not executed* and says plainly that the counterexample is the model's, not yet confirmed against the code.
 
-One part stays with the agent: a sentence in the user's own terms. For this break it would read something like *"after a release, the pool can hand out a connection that a caller still holds"*. The skill requires that sentence for every entry, citing the scenario. Nothing checks it yet, because the review keeps no record of the agent's report; the skill says so. Two smaller gaps remain: an Alloy break gets instance lines, not a plain-words scenario, and a Node project gets no test outline.
+One part stays with the agent: a sentence in the user's own terms. For this break it would read something like *"after a release, the pool can hand out a connection that a caller still holds"*. The skill requires that sentence for every entry, citing the scenario — and now the review gates it: `check_review_report` re-runs the review from the trees, verifies each sentence cites its scenario and quotes its claim, and records passing reports, so an unreported review stays listed as unpassed. The two smaller gaps named in the first version of this section are closed: an Alloy break carries its plain-words scenario beside the instance lines, and a Node project gets a test outline like the other three languages.
 
 ## The honest half
 

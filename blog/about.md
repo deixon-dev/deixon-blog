@@ -9,7 +9,7 @@ The worked examples' evidence (the pool, kombu and engine-spike files) is in [th
 
 Stage: proof of concept / pilot. The tool has not been deployed to any production system; the evidence in this series comes from benchmark runs on open-source code, a constructed greenfield run, and the tool guarding its own repository.
 
-This series walks through the idea, five worked examples, the landscape, the trust point, three deep comparisons, the conversation, and the evidence arc:
+This series walks through the idea, five worked examples, the landscape, the trust point, three deep comparisons, the conversation, the evidence arc, and six 0.5.0 follow-ups:
 
 1. What tests cannot see — the gap the tool fills.
 2. How it works — the two checkers and the loop around them.
@@ -31,10 +31,16 @@ This series walks through the idea, five worked examples, the landscape, the tru
 18. caddy, examined — a logger race matched to its fix, and a fatal race upstream fixed later (Go).
 19. Gates, not words — what stopped an agent skipping a step.
 20. bull, examined — a shared timer name matched to its fix, and the same wait-gap found three times (Node).
-21. Eight more gates — what an agent could close alone in the code mode.
+21. Seven more gates — what an agent could close alone in the code mode.
 22. Services, examined — the database platform, finally instantiated (Saleor, Healthchecks).
 23. Structural verdicts — the Alloy track, measured end to end.
 24. A second engine — symbolic verdicts where TLC runs out, adopted only as violations.
+25. An optional judge — model help that can only propose, never decide.
+26. The tripwire under the guard — skeleton drift, judged both sides, queued for graduation.
+27. Gating the agent's own words — the check behind every plain-words sentence.
+28. Verification gates — four refusals that keep the models honest.
+29. Node as a fourth language — index it, confirm on it, review it.
+30. MCP-only — 112 tools behind one protocol, and a hook that only warns.
 
 The evidence beside the worked examples lives in this repository under `evidence/`: specs, checker logs and review verdicts. The benchmark records the evaluation posts are built on are kept privately, and each post says so where it cites them. Where a demonstration is constructed rather than found — a deliberate probe, a hand-authored regression — the post says so.
 

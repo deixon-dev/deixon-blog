@@ -1,13 +1,13 @@
 ---
-title: "Eight more gates: what an agent could close alone in the code mode"
-description: "The gate audit from part 19, run again on the code mode: eight ways an agent alone could hide a bug, an owed slice or a guard property from the person. Each now waits for the person's yes or says what it holds back. Three cheaper checks of the skill text found two of the problems too."
+title: "Seven more gates: what an agent could close alone in the code mode"
+description: "The gate audit from part 19, run again on the code mode: seven ways an agent alone could hide a bug, an owed slice or a guard property from the person. Each now waits for the person's yes or says what it holds back. Three cheaper checks of the skill text found two of the problems too."
 layout: post
 series: deixon
 part: 21
 date: 2026-11-11
 ---
 
-*Part 21 of 24 in a series on deixon. [Part 19]({% post_url 2026-11-20-gate-audit %}) audited the requirements mode's gates and closed four routes an agent could take alone. This post asks the same question of the code mode, where the stakes are bugs in someone's existing code. Evidence: the round records linked below, in the deixon repository.*
+*Part 21 of 30 in a series on deixon. [Part 19]({% post_url 2026-11-20-gate-audit %}) audited the requirements mode's gates and closed four routes an agent could take alone. This post asks the same question of the code mode, where the stakes are bugs in someone's existing code. Evidence: the round records (kept privately; ask the author for access).*
 
 *Level L2 · Needs: the code mode from [part 2]({% post_url 2026-11-10-how-it-works %}) and the gate audit in [part 19]({% post_url 2026-11-20-gate-audit %}). No formal methods.*
 
@@ -25,7 +25,7 @@ The audit first listed every place in the code that produces one of those lines,
 
 ## What the audit found
 
-Eight routes worked:
+Seven routes worked:
 - **Write the answers file.** In the code mode the answers file, meant for clients that cannot show forms, still settled everything: deployment answers, the model's confirmation, which classes are shared, and which modules the deployment never uses. Part 19's freeze covered only the requirements mode. The report never named the file.
 - **Withdraw the bug.** Any non-empty reason took a confirmed bug out of section 1. So did replacing it with a model-level finding, which needs no evidence. The report said nothing.
 - **Call it a control.** One comment line, `\* @control <reason>`, on the cfg that found a violation moved the violation out of the findings and into a list of expected failures.
@@ -47,7 +47,7 @@ Part 19 found that checks of the skill text could not have predicted what agents
 
 The contradiction and the disagreement were fixed in the text (SR1). Moving step text into tool results would change behaviour, so it waits for its own trial.
 
-## Eight closes, each chosen by the owner
+## Seven closes, each chosen by the owner
 
 The owner chose each close from two or three options.
 
@@ -61,13 +61,13 @@ The owner chose each close from two or three options.
 | guard property | dropped only with the person's yes; every drop is logged and listed | GD1 |
 | intent item | "accepted" counts only with the person's recorded yes; otherwise the gate blocks | IN1 |
 
-Most closes have the same shape. Where the agent used to decide, the person now answers by elicitation, and their answer is recorded beside the setting it decides. When the person cannot be asked, the stricter state holds, and the question waits. That happens when the client shows no forms, or the run is a headless shell, or a bot drives the run. The bug stays in section 1, the default scan applies, and the property keeps guarding. Each close was checked by its own seeded engine bugs: 7 for AF1, 8 for WD1, 6 for CT1, 6 for OW1, 8 for SP1, 8 for GD1 and 6 for IN1. All were caught, each with a clean control.
+Most closes have the same shape. Where the agent used to decide, the person now answers by elicitation, and their answer is recorded beside the setting it decides. When the person cannot be asked, the stricter state holds, and the question waits. That happens when the client shows no forms, or the run is headless, or a bot drives the run. The bug stays in section 1, the default scan applies, and the property keeps guarding. Each close was checked by its own seeded engine bugs: 7 for AF1, 8 for WD1, 6 for CT1, 6 for OW1, 8 for SP1, 8 for GD1 and 6 for IN1. All were caught, each with a clean control.
 
 ## What the fixes found along the way
 
 The test suite and the seeded bugs found five things in the code around the closes:
 - **The earlier freeze never froze.** When the person had placed an answers file before the run, `begin_run` decided a run was already under way and returned before freezing anything. Part 19's tests had frozen the file by hand, so they never saw it.
-- **The shell lost a tool.** Making `withdraw_finding` ask the person made it async, and the shell runner refused every async tool. So shell users could no longer withdraw even a finding that needed no question. The runner learned to run the tools that ask only sometimes; shells with a terminal have since gained prompts on `/dev/tty`, so the person can answer there too.
+- **The shell lost a tool.** Making `withdraw_finding` ask the person made it async, and the shell runner of the time refused every async tool — so shell users briefly could not withdraw even a finding that needed no question. The runner learned to run the tools that ask only sometimes; the shell CLIs are since deleted (deixon is MCP-only, headless callers going through the protocol), so that whole runner is history.
 - **One seeded bug was caught only by the site count.** No fixture had a spec shared by two modules. An existing test file had one, once its stand-in checker learned the new field.
 - **One seeded bug survived.** The person backs a value, the agent moves it to the default, then puts the old value back on its own. The old yes would back it. A test for that sequence was added, and the second run caught it.
 - **Three tests passed by luck.** They called the now-async guard tool without awaiting it, so the call never ran, and their assertions happened to hold anyway.
@@ -81,6 +81,8 @@ And the closing point of part 19 still holds. More of these gates now hold until
 *Series note: the series has since continued with [Part 22]({% post_url 2026-11-20-services-first-run %}), which reopens the evidence drawer for services, and [Part 23]({% post_url 2026-11-20-structural-verdicts %}), which closes the Alloy side.*
 
 *Series note (2026-11-21): "the run is a shell" above now reads "headless shell" — shells with a terminal prompt on `/dev/tty` since the November 20 release.*
+
+*Series note (2026-11-30): the 11-21 note is withdrawn — the shell CLIs are deleted, deixon is MCP-only, and "the run is a headless shell" above now reads "a headless run": headless callers reach the tools through the protocol, and tools that need the person refuse.*
 
 {% include series.html %}
 
