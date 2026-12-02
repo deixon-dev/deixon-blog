@@ -1,5 +1,5 @@
 ---
-title: "MCP-only: 112 tools behind one protocol, and a hook that only warns"
+title: "MCP-only: 113 tools behind one protocol, and a hook that only warns"
 description: "The shell CLIs are deleted: every engine tool is served through the local MCP server, headless callers go through an import-only stdio client, and a CI test keeps it that way — plus where blocking actually lives: gate on request, never in the hook."
 layout: post
 series: deixon
@@ -9,9 +9,9 @@ date: 2026-11-30
 
 *Part 30 of 30 in a series on deixon. A deployment note: how deixon is served now that the shell is gone, what headless callers do instead, and where blocking actually lives.*
 
-## One server, 112 tools
+## One server, 113 tools
 
-On November 28 I deleted the shell CLIs. Every engine tool — 112 of them, each a `@server.tool()` in `mcp/server.py` — is now invoked through the local MCP server (`python -m deixon_engine.mcp`) and nowhere else. There are no console entry points left; the launcher in the tree is a small shell script that starts the server from a checkout so `.mcp.json` needs no machine-specific path.
+On November 28 I deleted the shell CLIs. Every engine tool — 113 of them, each a `@server.tool()` in `mcp/server.py` — is now invoked through the local MCP server (`python -m deixon_engine.mcp`) and nowhere else. There are no console entry points left; the launcher in the tree is a small shell script that starts the server from a checkout so `.mcp.json` needs no machine-specific path.
 
 The rule is written down as Rule 11 in `GOVERNANCE.md` ("Engine tools are served over MCP only"), and it is enforced, not just stated: `tests/test_mcp_only.py` fails CI on any shell entry point outside the allowlist, and on any mention of a removed CLI in the skills or the user manual. Skills never teach a removed CLI again.
 
@@ -40,5 +40,7 @@ This is the part the comparison posts overstated, so let me state it exactly. `g
 Blocking lives in exactly one place: `golden_run` with `gate` set, at the requester's explicit asking. A property that held at approval and confirms a defect now blocks — when asked. Nothing in the installed hooks blocks anything. The tripwire warns; the person, or the CI job they configure, decides when a warning becomes a wall.
 
 That ordering is deliberate. A blocking hook I install in your repository takes your push hostage on my tool's verdicts — including its model-level maybe-findings. An advisory hook earns its keep first: it shows you what it would have blocked, every push, until you trust it enough to ask for the gate. Don't trust it. Check it — then ask for `gate`.
+
+*Series note (2026-12-02): the tool count above is refreshed from 112 to 113.*
 
 {% include series.html %}

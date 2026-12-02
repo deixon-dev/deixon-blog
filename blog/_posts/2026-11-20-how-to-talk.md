@@ -60,6 +60,8 @@ Twelve posts showed the machinery, the examples, the neighbors, and the trust po
 
 The series continues past its finale into evidence: [the overview]({% post_url 2026-11-20-evidence-overview %}) calibrates every claim against its run, and the [sshd]({% post_url 2026-11-20-sshd-deep-dive %}) and [celery]({% post_url 2026-11-20-celery-deep-dive %}) deep-dives read two projects file by file — fixed matches, live potentials, and misses, with the code beside them.
 
+*Series note (2026-12-02): since this post, `ask_user` pauses for discussion when the person replies with a question instead of recording it as the answer; nothing is recorded until understanding is confirmed.*
+
 {% include series.html %}
 
 *Evidence note (2026-11-23): the run records this post cites are kept privately; ask the author for access.*

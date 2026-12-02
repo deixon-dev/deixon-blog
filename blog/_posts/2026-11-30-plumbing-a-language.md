@@ -47,4 +47,6 @@ The Node walkthrough names what is not there yet, and it still binds: pairing ne
 
 Four languages through one pipeline, each judged under its own memory model, each reviewable the same way. The drawer in part 20 is what comes out the other end. Read the six sections above as the onboarding list: detect the tree, index it without a toolchain, answer confirmation queries under its memory model, canonicalize its bodies, render its outlines, dispatch review on it. The fifth language fills in the same six blanks.
 
+*Series note (2026-12-02): "the fifth language fills in the same six blanks" above predates how Lean actually arrived: as a text-weak reader (proposes only, never confirms) rather than through the full six-station pipeline.*
+
 {% include series.html %}

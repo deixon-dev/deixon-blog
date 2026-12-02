@@ -54,6 +54,8 @@ Frozen scores: run43 `b0164b4e…`.
 
 *Series note: this post extends the series past its planned 21 parts. Numbering, the series README, and the index update are the owner's call.*
 
+*Series note (2026-12-02): "queues and replicas stayed dark" and the standing zero on interfaces predate two arrivals: skeleton INSTANCE of queue/replica platform modules, and review covering interface-only changes including deletion.*
+
 {% include series.html %}
 
 *Evidence note (2026-11-23): the run records this post cites are kept privately; ask the author for access.*

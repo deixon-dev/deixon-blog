@@ -116,6 +116,8 @@ Parts 15, 16 and 17 are the deep-dives: one Java project, one Python project, on
 
 *Series note (2026-11-21): the extent totals above now include run 43 (Saleor, Healthchecks) with its table row, and the guard count is refreshed to 598.*
 
+*Series note (2026-12-02): the "four languages" extent above predates Lean, now read as a fifth language (text-weak, graded weak); the scored extent stands.*
+
 {% include series.html %}
 
 *Evidence note (2026-11-23): the run records this post cites are kept privately; ask the author for access.*

@@ -184,6 +184,8 @@ The last row is this series' claim to a seat: a tool that starts from plain pros
 
 One post remains: [slices]({% post_url 2026-11-17-slices %}) — what gets checked, what might not, and how to watch the gaps.
 
+*Series note (2026-12-02): "not any language (Python, Java, Go and Node)" above predates Lean: the engine now reads Lean too (text-weak, graded weak — proposes only, never confirms), so the count is five.*
+
 {% include series.html %}
 
 *Evidence note (2026-11-23): the run records this post cites are kept privately; ask the author for access.*
