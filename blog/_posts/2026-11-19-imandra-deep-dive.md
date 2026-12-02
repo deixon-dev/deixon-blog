@@ -7,7 +7,7 @@ part: 11
 date: 2026-11-11
 ---
 
-*Part 11 of 32 in a series on deixon. The [landscape]({% post_url 2026-11-16-landscape %}) called Imandra the neurosymbolic kin. This post draws the fork precisely.*
+*Part 11 of 34 in a series on deixon. The [landscape]({% post_url 2026-11-16-landscape %}) called Imandra the neurosymbolic kin. This post draws the fork precisely.*
 
 *Level L2 · Needs: part 8. Answers versus verdicts.*
 

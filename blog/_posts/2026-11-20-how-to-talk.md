@@ -7,7 +7,7 @@ part: 13
 date: 2026-11-11
 ---
 
-*Part 13 of 32 in a series on deixon. The finale isn't a verdict — it's the conversation that produces one, reconstructed from the pool run's real record. Evidence: [`evidence/pool/`](https://github.com/deixon-dev/deixon-blog/tree/main/evidence/pool).*
+*Part 13 of 34 in a series on deixon. The finale isn't a verdict — it's the conversation that produces one, reconstructed from the pool run's real record. Evidence: [`evidence/pool/`](https://github.com/deixon-dev/deixon-blog/tree/main/evidence/pool).*
 
 *Level L1 · Needs: nothing. The conversation behind the verdicts.*
 

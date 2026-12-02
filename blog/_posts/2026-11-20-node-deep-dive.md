@@ -7,7 +7,7 @@ part: 20
 date: 2026-11-11
 ---
 
-*Part 20 of 32 in a series on deixon. [Part 14]({% post_url 2026-11-20-evidence-overview %}) opened the file drawer. This post reads the Node drawer all the way through: the first project in a fourth language. Evidence: the run records (kept privately).*
+*Part 20 of 34 in a series on deixon. [Part 14]({% post_url 2026-11-20-evidence-overview %}) opened the file drawer. This post reads the Node drawer all the way through: the first project in a fourth language. Evidence: the run records (kept privately).*
 
 *Level L2 · Needs: comfort reading short JavaScript excerpts. One project, file by file.*
 

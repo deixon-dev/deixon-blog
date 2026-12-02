@@ -7,7 +7,9 @@ part: 32
 date: 2026-12-02
 ---
 
-*Part 32 of 32 in a series on deixon. A worked triage run over a four-file demo package: what each spot means, what to do about it, and what the reader cannot see.*
+*Part 32 of 34 in a series on deixon. A worked triage run over a four-file demo package: what each spot means, what to do about it, and what the reader cannot see.*
+
+New to Lean? Start with [part 33]({% post_url 2026-12-02-lean-proof-trust-base %}).
 
 [Part 31]({% post_url 2026-12-02-lean-proof-gaps %}) mapped every gap a Lean proof leaves. This one runs the triage: the demo package reports, and each report gets a disposition. The repeatable form lives as a checklist in [the user manual](https://github.com/deixon-dev/deixon/blob/main/docs/user-manual/lean-audit.md#triage-checklist).
 
@@ -25,6 +27,6 @@ date: 2026-12-02
 
 ## What the reader cannot see
 
-Ref types in parentheses, skipped lines (macro templates, antiquotations), closures and multi-line spawn actions, anonymous blocks and metacommands, generated code. Check all of these by hand; the triage is complete only with them.
+Ref types in parentheses (in `(...)` binders), skipped lines (macro templates, antiquotations), closures and multi-line spawn actions, anonymous blocks and metacommands, generated code. Check all of these by hand; the triage is complete only with them.
 
 {% include series.html %}

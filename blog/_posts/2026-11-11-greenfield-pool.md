@@ -7,7 +7,7 @@ part: 3
 date: 2026-11-11
 ---
 
-*Part 3 of 32 in a series on deixon. [Part 2]({% post_url 2026-11-10-how-it-works %}) toured the machinery. This post runs it from scratch. Evidence: [`evidence/pool/`](https://github.com/deixon-dev/deixon-blog/tree/main/evidence/pool).*
+*Part 3 of 34 in a series on deixon. [Part 2]({% post_url 2026-11-10-how-it-works %}) toured the machinery. This post runs it from scratch. Evidence: [`evidence/pool/`](https://github.com/deixon-dev/deixon-blog/tree/main/evidence/pool).*
 
 *Level L1 · Needs: part 1. A story with explained excerpts.*
 
