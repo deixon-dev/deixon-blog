@@ -7,7 +7,7 @@ part: 1
 date: 2026-11-09
 ---
 
-*Part 1 of 30 in a series on deixon (Greek δεῖξον, "show!", said DAYK-son), a tool that turns requirements or code into checkable Alloy and TLA+ guardrails. Every example links to its evidence.*
+*Part 1 of 32 in a series on deixon (Greek δεῖξον, "show!", said DAYK-son), a tool that turns requirements or code into checkable Alloy and TLA+ guardrails. Every example links to its evidence.*
 
 *Level L1 · Needs: nothing. The idea in plain words.*
 

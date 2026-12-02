@@ -7,7 +7,7 @@ part: 25
 date: 2026-11-30
 ---
 
-*Part 25 of 30 in a series on deixon. The [previous post]({% post_url 2026-11-22-second-engine %}) opened a second engine on the temporal side. This one covers the judgements no checker can make — screening, triage, fresh readers — and the interface that keeps a model's output from ever becoming a verdict. Evidence: the engine source, quoted by path below (the code repository is private for now; ask the author for access).*
+*Part 25 of 32 in a series on deixon. The [previous post]({% post_url 2026-11-22-second-engine %}) opened a second engine on the temporal side. This one covers the judgements no checker can make — screening, triage, fresh readers — and the interface that keeps a model's output from ever becoming a verdict. Evidence: the engine source, quoted by path below (the code repository is private for now; ask the author for access).*
 
 ## The default that never changes
 

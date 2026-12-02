@@ -7,7 +7,7 @@ part: 27
 date: 2026-11-30
 ---
 
-*Part 27 of 30 in a series on deixon. [Part 7]({% post_url 2026-11-15-drift-kombu-hikari %}) added plain-words implications to every break and restore, and the [previous post]({% post_url 2026-11-30-skeleton-tripwire %}) covered drift in unmodeled slices. This one closes the last hole in the review: the sentences themselves, and what checks them.*
+*Part 27 of 32 in a series on deixon. [Part 7]({% post_url 2026-11-15-drift-kombu-hikari %}) added plain-words implications to every break and restore, and the [previous post]({% post_url 2026-11-30-skeleton-tripwire %}) covered drift in unmodeled slices. This one closes the last hole in the review: the sentences themselves, and what checks them.*
 
 *Level L2 · Needs: part 7 (implications). One gate.*
 

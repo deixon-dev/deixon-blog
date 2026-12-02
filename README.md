@@ -1,6 +1,6 @@
 # <img src="blog/assets/favicon.svg" alt="deixon logo" width="28" height="28"> deixon-blog
 
-A 30-part blog series on deixon: what it is, why exhaustive checking earns its keep next to testing, five worked examples, the landscape and trust point, three deep comparisons, the conversation, an evaluation arc, and six 0.5.0 follow-ups (an optional judge, drift detection, the report gate, verification gates, plumbing a language, MCP-only deployment). Written in the style of the author's [ai4sgfinder](https://ashitpatel.github.io/ai4sgfinder/) and [lesson-scaffold-builder](https://ashitpatel.github.io/lesson-scaffold-builder/) series.
+A 32-part blog series on deixon: what it is, why exhaustive checking earns its keep next to testing, five worked examples, the landscape and trust point, three deep comparisons, the conversation, an evaluation arc, six 0.5.0 follow-ups (an optional judge, drift detection, the report gate, verification gates, plumbing a language, MCP-only deployment), and two Lean gap guides (proof gaps, trust-spot triage). Written in the style of the author's [ai4sgfinder](https://ashitpatel.github.io/ai4sgfinder/) and [lesson-scaffold-builder](https://ashitpatel.github.io/lesson-scaffold-builder/) series.
 
 ## Layout
 

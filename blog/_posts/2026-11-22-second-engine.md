@@ -7,7 +7,7 @@ part: 24
 date: 2026-11-22
 ---
 
-*Part 24 of 30 in a series on deixon. The [previous post]({% post_url 2026-11-20-structural-verdicts %}) closed the Alloy side with measured verdicts. This one opens a second engine on the temporal side: same specs, verdicts where TLC runs out — and the rule that keeps a bounded hold from ever passing as exhaustive. Evidence: [`evidence/engines/`](https://github.com/deixon-dev/deixon-blog/tree/main/evidence/engines).*
+*Part 24 of 32 in a series on deixon. The [previous post]({% post_url 2026-11-20-structural-verdicts %}) closed the Alloy side with measured verdicts. This one opens a second engine on the temporal side: same specs, verdicts where TLC runs out — and the rule that keeps a bounded hold from ever passing as exhaustive. Evidence: [`evidence/engines/`](https://github.com/deixon-dev/deixon-blog/tree/main/evidence/engines).*
 
 ## Where TLC runs out
 
