@@ -7,7 +7,7 @@ part: 4
 date: 2026-11-11
 ---
 
-*Part 4 of 34 in a series on deixon. [Part 3]({% post_url 2026-11-11-greenfield-pool %}) specified a system before it existed. This post guards a feature commit to a system with millions of users. Evidence: the run records (kept privately).*
+*Part 4 of 35 in a series on deixon. [Part 3]({% post_url 2026-11-11-greenfield-pool %}) specified a system before it existed. This post guards a feature commit to a system with millions of users. Evidence: the run records (kept privately).*
 
 *Level L1 · Needs: part 1. A story with one code sketch.*
 

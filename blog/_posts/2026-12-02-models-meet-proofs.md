@@ -7,7 +7,7 @@ part: 34
 date: 2026-12-02
 ---
 
-*Part 34 of 34 in a series on deixon. The honest centrepiece: per gap class, what model checking adds over proof — and the limits of each method, stated beside its power.*
+*Part 34 of 35 in a series on deixon. The honest centrepiece: per gap class, what model checking adds over proof — and the limits of each method, stated beside its power.*
 
 The short version first: bounded checking mitigates every gap below; it eliminates none. A model checker explores behaviours exhaustively *within a bound* and says nothing beyond it. Keep that sentence beside everything that follows.
 

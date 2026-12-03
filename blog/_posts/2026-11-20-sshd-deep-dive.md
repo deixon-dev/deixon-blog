@@ -7,7 +7,7 @@ part: 15
 date: 2026-11-11
 ---
 
-*Part 15 of 34 in a series on deixon. [Part 14]({% post_url 2026-11-20-evidence-overview %}) opened the file drawer. This post reads one drawer all the way through: the Java half. Evidence: the run records (kept privately).*
+*Part 15 of 35 in a series on deixon. [Part 14]({% post_url 2026-11-20-evidence-overview %}) opened the file drawer. This post reads one drawer all the way through: the Java half. Evidence: the run records (kept privately).*
 
 *Level L2 · Needs: comfort reading short Java excerpts. One project, file by file.*
 

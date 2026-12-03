@@ -7,7 +7,7 @@ part: 31
 date: 2026-12-02
 ---
 
-*Part 31 of 34 in a series on deixon. A decision guide for Lean team leads: every gap a proof leaves, what goes wrong visibly, and what deixon reports — text-read, weak: proposes, never confirms.*
+*Part 31 of 35 in a series on deixon. A decision guide for Lean team leads: every gap a proof leaves, what goes wrong visibly, and what deixon reports — text-read, weak: proposes, never confirms.*
 
 New to Lean? Start with [part 33]({% post_url 2026-12-02-lean-proof-trust-base %}), then come back.
 

@@ -7,7 +7,7 @@ part: 16
 date: 2026-11-11
 ---
 
-*Part 16 of 34 in a series on deixon. [Part 15]({% post_url 2026-11-20-sshd-deep-dive %}) read the Java drawer. This post reads the Python one. Evidence: the run records (kept privately).*
+*Part 16 of 35 in a series on deixon. [Part 15]({% post_url 2026-11-20-sshd-deep-dive %}) read the Java drawer. This post reads the Python one. Evidence: the run records (kept privately).*
 
 *Level L2 · Needs: comfort reading short Python excerpts. One project, file by file.*
 
