@@ -86,9 +86,9 @@ A stale expired entry therefore triggers the eviction of a live unexpired item �
 
 Celery blanked FR2's fix-matching entirely (sshd's mirror image): the hub unlocked-add, both Redis defects, and the autoscale desync matched nowhere in eight packets. FR3's greenlet-drainer hang went 0 for 4. The pattern is systematic, and it matches the kombu/huey run's recall-zero autopsy (run 15): broker-bound state the ranking step never surfaces, event-loop and greenlet shapes it frames as threads, a GC-finalizer re-entrancy no detector covers. Two near-misses sharpen the other edge: a top-50 tester skipped the rank-2 slice covering its labelled fix as weaker, and a full-read survivor covering its labelled fix sat at judgement place 41 of 77, below the bar. Kept but unmodelled — the bar buries keeps, and the record keeps the burials.
 
-## Sixteen posts in
+## Twenty-three posts in
 
-The gap, the machinery, five worked examples, the neighbors, the trust point, three deep comparisons, the conversation — and now the evidence arc: an overview and two projects read end to end. The three sentences from part 21 still hold: precise at depth, noisy at the surface, demonstrated at the core. Everything above is checkable from the evidence folders beside the posts. Don't trust it. Check it.
+The gap, the machinery, a first run and the conversation, the neighbors and three deep comparisons, four worked examples, the trust point, the gates, the judge and a second engine — and now the evidence arc: an overview and two projects read end to end. The three sentences from part 21 still hold: precise at depth, noisy at the surface, demonstrated at the core. Everything above is checkable from the evidence folders beside the posts. Don't trust it. Check it.
 
 *Series note (2026-11-13): the series has since continued with [Part 24]({% post_url 2026-11-20-reactor-deep-dive %}), which reopens the drawer for one adversarial project.*
 

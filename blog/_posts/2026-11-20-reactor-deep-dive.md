@@ -42,7 +42,9 @@ Own fixes: 0 for 8 — a flatMap race, a switchOnFirst rewrite, UsingWhen, FluxG
 
 ## The drawer, filed
 
-Twenty-three posts: everything part 23 listed, plus one adversarial drawer — a new family, 8 packets, 29 findings, 31 of 34 subclaims real, precision holding where recall blanked. The three sentences from part 21 hold with an amendment: precise at depth (91%), noisy at the surface (0/8 own recall — the frontier is now the proposer, not the checker), demonstrated nowhere on this rung by design. Everything above is checkable from the evidence folders beside the posts. Don't trust it. Check it.
+Twenty-three posts: everything part 23 listed, plus one adversarial drawer — a new family, 8 packets, 29 findings, 31 of 34 subclaims real, precision holding where recall blanked. The three sentences from part 21 hold with an amendment: precise at depth (91%), noisy at the surface (0/8 own recall — the frontier is now depth choice, not the proposer), demonstrated nowhere on this rung by design. Everything above is checkable from the evidence folders beside the posts. Don't trust it. Check it.
+
+*Series note (2026-12-03): corrected the closing parenthetical above — with proposer recall at 7/8 and depth going elsewhere, the frontier is depth choice, not the proposer (post 21 states it this way).*
 
 {% include series.html %}
 
