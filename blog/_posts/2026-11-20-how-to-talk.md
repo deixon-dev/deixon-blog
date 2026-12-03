@@ -58,11 +58,13 @@ The general version, worth memorizing: an `@req` gap means a requirement is mode
 
 ## The series, in one paragraph
 
-Twelve posts showed the machinery, the examples, the neighbors, and the trust point. This one showed the conversation. The whole series reduces to a loop you can pilot Monday morning — a pilot, with a pilot's rough edges: describe the system badly, answer short rounds honestly, override defaults freely, push back on the interaction, read the scenarios before signing, and let the models stand guard afterwards. Don't trust it. Check it. Corrections welcome as issues — this post's own fixes started exactly that way.
+Three posts showed the idea, the machinery, and a first run. This one showed the conversation. The whole series reduces to a loop you can pilot Monday morning — a pilot, with a pilot's rough edges: describe the system badly, answer short rounds honestly, override defaults freely, push back on the interaction, read the scenarios before signing, and let the models stand guard afterwards. Don't trust it. Check it. Corrections welcome as issues — this post's own fixes started exactly that way.
 
 Further along, the evidence arc opens: [the overview]({% post_url 2026-11-20-evidence-overview %}) calibrates every claim against its run, and the [sshd]({% post_url 2026-11-20-sshd-deep-dive %}) and [celery]({% post_url 2026-11-20-celery-deep-dive %}) deep-dives read two projects file by file — fixed matches, live potentials, and misses, with the code beside them.
 
 *Series note (2026-12-02): since this post, `ask_user` pauses for discussion when the person replies with a question instead of recording it as the answer; nothing is recorded until understanding is confirmed.*
+
+*Series note (2026-12-03): this conversation pattern has since been measured on real prose — see the G1 pilot figures in [part 3]({% post_url 2026-11-11-greenfield-pool %}). Open limitation on this post's advice: the six-round shape comes from one constructed run; real elicitations run longer (31 questions on KIP-98), and the value of the questions to a live user is still unmeasured.*
 
 {% include series.html %}
 
