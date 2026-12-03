@@ -3,11 +3,13 @@ title: "An optional judge: model help that can only propose"
 description: "deixon never calls a model itself by default — and now the person can opt narrow model judgements in behind one interface: hand-back to the agent, a command backend, or a calibrated provider API, where a judge output is a proposal, never a verdict, and MCP sampling is deliberately absent."
 layout: post
 series: deixon
-part: 25
+part: 19
 date: 2026-11-30
 ---
 
-*Part 25 of 35 in a series on deixon. The [previous post]({% post_url 2026-11-22-second-engine %}) opened a second engine on the temporal side. This one covers the judgements no checker can make — screening, triage, fresh readers — and the interface that keeps a model's output from ever becoming a verdict. Evidence: the engine source, quoted by path below (the code repository is private for now; ask the author for access).*
+*Part 19 of 35 in a series on deixon. [Part 20]({% post_url 2026-11-22-second-engine %}) opens a second engine on the temporal side. This one covers the judgements no checker can make — screening, triage, fresh readers — and the interface that keeps a model's output from ever becoming a verdict. Evidence: the engine source, quoted by path below (the code repository is private for now; ask the author for access).*
+
+*Previously part 25 of 35.*
 
 ## The default that never changes
 

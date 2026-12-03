@@ -3,11 +3,13 @@ title: "Verification gates: four refusals that keep the models honest"
 description: "A spec that checks yesterday's code, a property nobody can read, a verdict over writers the model never saw, an opt-out with no reason given: four gates that refuse each one, and the escape hatch each leaves."
 layout: post
 series: deixon
-part: 28
+part: 16
 date: 2026-11-30
 ---
 
-*Part 28 of 35 in a series on deixon. [Part 19]({% post_url 2026-11-20-gate-audit %}) showed that gates move agent behavior where instructions do not. This post walks through four gates I reach for when a model looks too clean: what each refuses, what it accepts instead, and where each still trusts the reader. Evidence: the engine sources named below, in the deixon repository (private for now; ask the author for access).*
+*Part 16 of 35 in a series on deixon. [Part 14]({% post_url 2026-11-20-gate-audit %}) showed that gates move agent behavior where instructions do not. This post walks through four gates I reach for when a model looks too clean: what each refuses, what it accepts instead, and where each still trusts the reader. Evidence: the engine sources named below, in the deixon repository (private for now; ask the author for access).*
+
+*Previously part 28 of 35.*
 
 *Level L2 · Needs: part 2. Four mechanisms, no new verdicts.*
 
@@ -41,11 +43,11 @@ The companion guard is `require_preserved`: a regen that would destroy unmarked 
 
 The lints (`lints/tla.py`) accept several explicit opt-outs, and every one of them needs its reason written beside it. A control configuration carries `\* @control <reason>` in the cfg; a bare `@control` with no reason downgrades nothing, and the refusal says so in those words. An obligation left out of the configuration on purpose carries `\* @not-checked <reason>`. On the requirements side, `@inputs none` must say why no step uses anything outside the system, and `@local` must say why its step does — each in the person's own words, each refused without them.
 
-Note what the lint does not do: it does not judge whether the reason is good. "None" with a confident-sounding paragraph passes the lint the same as "none" with a true one — part 19 showed two wrong "none"s sailing through to a bot playing the person, who confirmed both. The lint guarantees the reason exists and is quotable in the question the person answers. Reading it is still the person's job.
+Note what the lint does not do: it does not judge whether the reason is good. "None" with a confident-sounding paragraph passes the lint the same as "none" with a true one — part 14 showed two wrong "none"s sailing through to a bot playing the person, who confirmed both. The lint guarantees the reason exists and is quotable in the question the person answers. Reading it is still the person's job.
 
 ## What gates cannot do
 
-These four share one limit, and it is the same limit part 19 ended on: every gate here holds until a checker agrees or the person does, except the one that holds until the person reads. Writer coverage can force the uncovered writer into the open, but the `narrow-scope` reason can still be thin. The claim lint can force a sentence above every property, but the sentence can still misdescribe the formula. The revisit gate can force the re-read, but not attention during it.
+These four share one limit, and it is the same limit part 14 ended on: every gate here holds until a checker agrees or the person does, except the one that holds until the person reads. Writer coverage can force the uncovered writer into the open, but the `narrow-scope` reason can still be thin. The claim lint can force a sentence above every property, but the sentence can still misdescribe the formula. The revisit gate can force the re-read, but not attention during it.
 
 That is why each refusal is written to be quoted, not just to stop. The missing writers are named. The unclaimed properties are listed. The drifted elements come with the instruction. A gate that merely says no teaches the agent to try another door; a gate that says exactly what is owed, and to whom, teaches the next draft. The series argued from the start that nothing is called clean until a checker agrees — these four are the part of that argument that runs before the checker ever starts.
 

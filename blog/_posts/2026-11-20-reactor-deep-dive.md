@@ -3,11 +3,13 @@ title: "reactor, examined: precision on a family the tool never trained on"
 description: "Eight blind first-looks at reactor-core: 31 of 34 subclaims real, one open partial match, all eight own fixes missed — the adversarial run, with the misses stated plainly."
 layout: post
 series: deixon
-part: 17
+part: 24
 date: 2026-11-13
 ---
 
-*Part 17 of 35 in a series on deixon. [Part 16]({% post_url 2026-11-20-celery-deep-dive %}) filed the series; this post reopens it for one drawer nobody planned: the first codebase family the tool met with no detector history behind it. Evidence: the run records (kept privately).*
+*Part 24 of 35 in a series on deixon. [Part 23]({% post_url 2026-11-20-celery-deep-dive %}) filed the series; this post reopens it for one drawer nobody planned: the first codebase family the tool met with no detector history behind it. Evidence: the run records (kept privately).*
+
+*Previously part 17 of 35.*
 
 *Level L2 · Needs: comfort reading short Java excerpts. One project, file by file.*
 
@@ -40,7 +42,7 @@ Own fixes: 0 for 8 — a flatMap race, a switchOnFirst rewrite, UsingWhen, FluxG
 
 ## The drawer, filed
 
-Seventeen posts: everything part 16 listed, plus one adversarial drawer — a new family, 8 packets, 29 findings, 31 of 34 subclaims real, precision holding where recall blanked. The three sentences from part 14 hold with an amendment: precise at depth (91%), noisy at the surface (0/8 own recall — the frontier is now the proposer, not the checker), demonstrated nowhere on this rung by design. Everything above is checkable from the evidence folders beside the posts. Don't trust it. Check it.
+Twenty-three posts: everything part 23 listed, plus one adversarial drawer — a new family, 8 packets, 29 findings, 31 of 34 subclaims real, precision holding where recall blanked. The three sentences from part 21 hold with an amendment: precise at depth (91%), noisy at the surface (0/8 own recall — the frontier is now the proposer, not the checker), demonstrated nowhere on this rung by design. Everything above is checkable from the evidence folders beside the posts. Don't trust it. Check it.
 
 {% include series.html %}
 

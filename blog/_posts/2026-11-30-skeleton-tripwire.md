@@ -3,13 +3,15 @@ title: "The tripwire under the guard"
 description: "Goldens guard what was modeled. For everything else: a skeleton tripwire that flags shape drift on both trees, a both-sides differential that judges it, and a queue that graduates it into a blocking baseline."
 layout: post
 series: deixon
-part: 26
+part: 17
 date: 2026-11-30
 ---
 
-*Part 26 of 35 in a series on deixon. [Part 7]({% post_url 2026-11-15-drift-kombu-hikari %}) showed the guard firing on modeled properties. This post covers the rest of the code: what notices when a change alters a slice nobody modeled, and how that notice becomes a baseline. The [next post]({% post_url 2026-11-30-review-report-gate %}) gates the report itself.*
+*Part 17 of 35 in a series on deixon. [Part 12]({% post_url 2026-11-15-drift-kombu-hikari %}) showed the guard firing on modeled properties. This post covers the rest of the code: what notices when a change alters a slice nobody modeled, and how that notice becomes a baseline. The [next post]({% post_url 2026-11-30-review-report-gate %}) gates the report itself.*
 
-*Level L2 · Needs: parts 2 and 7 (skeletons, goldens, the review). Three mechanisms, one queue.*
+*Previously part 26 of 35.*
+
+*Level L2 · Needs: parts 2 and 12 (skeletons, goldens, the review). Three mechanisms, one queue.*
 
 A golden guards a property someone modeled. But only a few slices per change ever get modeled — the rest sit in the proposal lists, screened or unscreened, with no spec and no baseline. A change that alters one's behavior flips no golden, because there is nothing to flip. Three mechanisms cover that gap: a tripwire that flags the drift, a differential that judges it, and a queue that graduates it.
 

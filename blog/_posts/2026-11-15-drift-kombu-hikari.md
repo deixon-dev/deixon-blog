@@ -3,13 +3,15 @@ title: "The guard that fires"
 description: "Two changes that break guarded properties: a probe that un-fixes HikariCP issue #591 trips the temporal gate with BLOCKING, and a rework of kombu's release breaks the structural golden. Both caught at review time."
 layout: post
 series: deixon
-part: 7
+part: 12
 date: 2026-11-11
 ---
 
-*Part 7 of 35 in a series on deixon. The series so far: [the gap]({% post_url 2026-11-09-what-tests-cannot-see %}), [the machinery]({% post_url 2026-11-10-how-it-works %}), [greenfield]({% post_url 2026-11-11-greenfield-pool %}), [a guarded feature]({% post_url 2026-11-12-feature-log4j %}), [a temporal catch]({% post_url 2026-11-13-temporal-stomp %}), [a structural catch]({% post_url 2026-11-14-structural-kombu %}). This post closes the loop: what happens when a change breaks a guarded property.*
+*Part 12 of 35 in a series on deixon. The series so far: [the gap]({% post_url 2026-11-09-what-tests-cannot-see %}), [the machinery]({% post_url 2026-11-10-how-it-works %}), [greenfield]({% post_url 2026-11-11-greenfield-pool %}), [a guarded feature]({% post_url 2026-11-12-feature-log4j %}), [a temporal catch]({% post_url 2026-11-13-temporal-stomp %}), [a structural catch]({% post_url 2026-11-14-structural-kombu %}). This post closes the loop: what happens when a change breaks a guarded property.*
 
-*Level L2 · Needs: parts 2 and 6 (goldens, the kombu model). Two gate firings.*
+*Previously part 7 of 35.*
+
+*Level L2 · Needs: parts 2 and 11 (goldens, the kombu model). Two gate firings.*
 
 A spec that nothing re-checks is documentation with delusions. The tool pins every property that held as a *golden*: a later change that flips one from holding to broken is a regression, and the gate says so — `BLOCKING`, with the property named. This post shows the gate firing twice: once temporal, once structural. Both demonstrations are constructed — a deliberate probe, a hand-authored regression — and this post labels them as such. The mechanism is what's on trial here, and it either fires or it doesn't.
 
@@ -30,7 +32,7 @@ Exit 1. The confirmation behind it is exact about why: on the pre-fix tree the r
 
 ## Structural: reworking kombu's release
 
-The setup is [part 6's model]({% post_url 2026-11-14-structural-kombu %}), trimmed to its golden subset: `NoDoubleHold` — a resource is never both queued and checked out — the property that *held* on the base tree. A golden guards only what held.
+The setup is [part 11's model]({% post_url 2026-11-14-structural-kombu %}), trimmed to its golden subset: `NoDoubleHold` — a resource is never both queued and checked out — the property that *held* on the base tree. A golden guards only what held.
 
 Then the regression, hand-authored and labeled in the code as `BLOG-DEMO constructed regression`: a rework of `release()` that re-queues the resource but loses the discard from `_dirty`:
 

@@ -3,11 +3,13 @@ title: "The landscape: where deixon fits"
 description: "Deixon against its neighbors: Specula's bug-hunting agents, vericoding's proven code, Axiom Math's Lean proofs, Imandra's neurosymbolic reasoning, Google's Elephant-Goldfish Model, AI code review (Qodo, CodeRabbit, Claude Code Review), and more."
 layout: post
 series: deixon
-part: 8
+part: 5
 date: 2026-11-11
 ---
 
-*Part 8 of 35 in a series on deixon. The previous seven posts built the case from the inside: [the gap]({% post_url 2026-11-09-what-tests-cannot-see %}), [the machinery]({% post_url 2026-11-10-how-it-works %}), and five worked examples. This one steps outside and places the tool among its neighbors — all characterizations as of November 2026, from the linked sources.*
+*Part 5 of 35 in a series on deixon. The opening posts built the case from the inside: [the gap]({% post_url 2026-11-09-what-tests-cannot-see %}), [the machinery]({% post_url 2026-11-10-how-it-works %}), [a greenfield run]({% post_url 2026-11-11-greenfield-pool %}), and [the conversation]({% post_url 2026-11-20-how-to-talk %}). This one steps outside and places the tool among its neighbors — all characterizations as of November 2026, from the linked sources.*
+
+*Previously part 8 of 35.*
 
 *Level L2 · Needs: parts 1–2. Thirteen neighbors, one map.*
 
@@ -119,7 +121,7 @@ Two more reviewers fill out that layer.
 
 Neither documents model checking or a dedicated concurrency analysis. Both use races as examples of what they flag, and both decide by a model's reading. CodeRabbit publishes customer acceptance rates; Claude Code Review warns that a clean review is no proof of correct code. (Both were compared from their documentation, 2026-11-13, not from runs.)
 
-This is the complementary layer, not a competitor. AI review judges what reviewers judge — standards, coverage, blast radius, suspicious patterns — at machine speed. Exhausting interleavings isn't its job — review judges the change, it doesn't enumerate schedules; no reviewer, human or artificial, can eyeball whether a freed slot reaches the longest waiter under every schedule. The honest stack is both: an AI reviewer on every PR for the things judgment covers, deixon-style exhaustive checking for the properties judgment can't see. Part 4's Log4j story is the boundary case: a review agent might flag the escaping stream, but only the model says which interleavings break.
+This is the complementary layer, not a competitor. AI review judges what reviewers judge — standards, coverage, blast radius, suspicious patterns — at machine speed. Exhausting interleavings isn't its job — review judges the change, it doesn't enumerate schedules; no reviewer, human or artificial, can eyeball whether a freed slot reaches the longest waiter under every schedule. The honest stack is both: an AI reviewer on every PR for the things judgment covers, deixon-style exhaustive checking for the properties judgment can't see. Part 9's Log4j story is the boundary case: a review agent might flag the escaping stream, but only the model says which interleavings break.
 
 The two layers also meet in the middle. When a reviewer writes "this races with logout", that sentence is a claim about interleavings. It is exactly what deixon's confirm path settles: model the slice, check it, confirm the trace against the code. And they guard against the same thing: Claude Code Review reads its rules only from the base branch, for the same reason deixon's bot-team mode will not count answers the dev bot could have written. What judges a change must not be editable by the change. Deixon's own change review now holds to that (RV1, borrowed from Claude Code Review's protected-branch rule): it reads the head's code but the base's decisions — answers, policy, screen records, scenarios, questions, deployment answers, driver files — and the head's edits to that state surface as `decision_changes`, each applying only once a person accepts it.
 

@@ -32,7 +32,7 @@ The settled text lives in [`requirements.md`](https://github.com/deixon-dev/deix
 
 Notice what happened: the user never saw a temporal operator. They answered plain questions — *FIFO or any-waiter?* — and the answers became the spec's content. The formality is behind the scenes; the judgment stays with the human.
 
-One gap remains in this design: the agent that ran the interview also wrote the specs, so an assumption it never put into the text would reach both. Since this run, deixon can close that gap on request. Fresh agents that never saw the interview read the settled requirements, and Alloy shows where their reading and the drafting agent's differ. The idea is borrowed from Google's [Elephant-Goldfish Model](https://github.com/google/elephant-goldfish-model) ([part 8]({% post_url 2026-11-16-landscape %}) has the story). This pool run predates it and did not use it.
+One gap remains in this design: the agent that ran the interview also wrote the specs, so an assumption it never put into the text would reach both. Since this run, deixon can close that gap on request. Fresh agents that never saw the interview read the settled requirements, and Alloy shows where their reading and the drafting agent's differ. The idea is borrowed from Google's [Elephant-Goldfish Model](https://github.com/google/elephant-goldfish-model) ([part 5]({% post_url 2026-11-16-landscape %}) has the story). This pool run predates it and did not use it.
 
 ## The two specs
 
@@ -79,6 +79,6 @@ Everything above re-verifies end to end. `replay.py` copies the folder to a temp
 
 Five lines of prose in, a checked spec out: 9 numbered requirements, a 31,332-state behavioral check with no errors, a full-size capacity check, and 9 acceptance scenarios. Nothing in the folder is hand-written to look good; the replay is the receipt.
 
-[Part 4]({% post_url 2026-11-12-feature-log4j %}) turns the tool on a real feature commit — one that shipped, and that users hit within a week.
+[Part 9]({% post_url 2026-11-12-feature-log4j %}) turns the tool on a real feature commit — one that shipped, and that users hit within a week.
 
 {% include series.html %}

@@ -7,7 +7,7 @@ part: 29
 date: 2026-11-30
 ---
 
-*Part 29 of 35 in a series on deixon. [Part 20]({% post_url 2026-11-20-node-deep-dive %}) read the Node evidence drawer file by file — bull, eight blind first-looks, two exact own-fix matches. This post steps back from the drawer to the checklist behind it: what it takes to plumb a language through detection, indexing, confirmation, canonicalization, outlines, and review dispatch — worked in Node, the fourth through, and the template the fifth will follow. Evidence: the engine source, quoted by path below (the code repository is private for now; ask the author for access).*
+*Part 29 of 35 in a series on deixon. [Part 26]({% post_url 2026-11-20-node-deep-dive %}) read the Node evidence drawer file by file — bull, eight blind first-looks, two exact own-fix matches. This post steps back from the drawer to the checklist behind it: what it takes to plumb a language through detection, indexing, confirmation, canonicalization, outlines, and review dispatch — worked in Node, the fourth through, and the template the fifth will follow. Evidence: the engine source, quoted by path below (the code repository is private for now; ask the author for access).*
 
 Every language passes the same six stations in the same order. What follows is Node at each one.
 
@@ -45,7 +45,7 @@ The change-review path never special-cases languages because dispatch happens on
 
 The Node walkthrough names what is not there yet, and it still binds: pairing needs a deferral edge (an event handler, timer, or I/O callback with an `await` inside the window — methods that only await, with no handler or timer in the tree, propose nothing); confirmation checks branch conditions only in part, so read the guards yourself; and neither the pattern nor the structural track fires on the walked tree — the Alloy skeleton refuses the class because its fields are untyped, neither containers nor integers, leaving structural depth to own reading.
 
-Four languages through one pipeline, each judged under its own memory model, each reviewable the same way. The drawer in part 20 is what comes out the other end. Read the six sections above as the onboarding list: detect the tree, index it without a toolchain, answer confirmation queries under its memory model, canonicalize its bodies, render its outlines, dispatch review on it. The fifth language fills in the same six blanks.
+Four languages through one pipeline, each judged under its own memory model, each reviewable the same way. The drawer in part 26 is what comes out the other end. Read the six sections above as the onboarding list: detect the tree, index it without a toolchain, answer confirmation queries under its memory model, canonicalize its bodies, render its outlines, dispatch review on it. The fifth language fills in the same six blanks.
 
 *Series note (2026-12-02): "the fifth language fills in the same six blanks" above predates how Lean actually arrived: as a text-weak reader (proposes only, never confirms) rather than through the full six-station pipeline.*
 

@@ -3,13 +3,15 @@ title: "The pool that overfilled"
 description: "Kombu's resource pool through the structural lens: a limit check at line 59, the add at line 99, no lock between — and an Alloy counterexample that reads as five snapshots ending in #dirty = 2 > limit 1."
 layout: post
 series: deixon
-part: 6
+part: 11
 date: 2026-11-11
 ---
 
-*Part 6 of 35 in a series on deixon. [Part 5]({% post_url 2026-11-13-temporal-stomp %}) traced a race through time. This post reads one as a snapshot. Evidence: [`evidence/kombu/Resource-full.als`](https://github.com/deixon-dev/deixon-blog/blob/main/evidence/kombu/Resource-full.als) and its [run log](https://github.com/deixon-dev/deixon-blog/blob/main/evidence/kombu/Resource-full.run.log).*
+*Part 11 of 35 in a series on deixon. [Part 10]({% post_url 2026-11-13-temporal-stomp %}) traced a race through time. This post reads one as a snapshot. Evidence: [`evidence/kombu/Resource-full.als`](https://github.com/deixon-dev/deixon-blog/blob/main/evidence/kombu/Resource-full.als) and its [run log](https://github.com/deixon-dev/deixon-blog/blob/main/evidence/kombu/Resource-full.run.log).*
 
-*Level L2 · Needs: part 5 or equal comfort with code. Snapshots, not traces.*
+*Previously part 6 of 35.*
+
+*Level L2 · Needs: part 10 or equal comfort with code. Snapshots, not traces.*
 
 The defect spans forty lines in kombu's `Resource`, a generic pool behind Celery's connections. `_add_when_empty` tests the limit (`resource.py:59`):
 
@@ -51,6 +53,6 @@ Honestly assessed in the pilot's own record: for these slices, Alloy found nothi
 1. **Snapshots beat traces for shapes.** A limit violation *is* a state, and reading it as one takes seconds. Interleaving-shaped defects want traces; relational ones — disjointness, tiling, holder/count consistency — want snapshots.
 2. **An independent second checker.** The pilot's stop rule: where both checkers speak, they must agree, and a disagreement is itself a finding about the models. The regeneration reproduces the agreement exactly — counterexample where the race is, holds where the code is clean.
 
-The repaired model is now committed where the pilot's wasn't, which sets up the next post. A model that holds is a tripwire waiting for a change — and [part 7]({% post_url 2026-11-15-drift-kombu-hikari %}) springs two of them.
+The repaired model is now committed where the pilot's wasn't, which sets up the next post. A model that holds is a tripwire waiting for a change — and [part 12]({% post_url 2026-11-15-drift-kombu-hikari %}) springs two of them.
 
 {% include series.html %}

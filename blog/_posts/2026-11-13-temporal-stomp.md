@@ -3,11 +3,13 @@ title: "The lost wake-up"
 description: "A latent race in the stomp messaging library, found blind from a 2013 tree, matched exactly to the upstream fix, and demonstrated hanging real code — forced, and 10 times in 3,000 unforced trials."
 layout: post
 series: deixon
-part: 5
+part: 10
 date: 2026-11-11
 ---
 
-*Part 5 of 35 in a series on deixon. [Part 4]({% post_url 2026-11-12-feature-log4j %}) flagged a bug at introduction. This one was already there — sitting in dormant code since 2013. Evidence: the run records (kept privately).*
+*Part 10 of 35 in a series on deixon. [Part 9]({% post_url 2026-11-12-feature-log4j %}) flagged a bug at introduction. This one was already there — sitting in dormant code since 2013. Evidence: the run records (kept privately).*
+
+*Previously part 5 of 35.*
 
 *Level L2 · Needs: comfort reading short code excerpts. The race, line by line.*
 
@@ -49,7 +51,7 @@ The full adjudication — import stand-ins, simulation setup (a local socket pai
 
 Three properties make it the series' temporal centerpiece. It was **found blind** — no labels, no fix, the way a user would find it. It **matched the upstream fix exactly** — the model said what the maintainers later did. And it was **demonstrated on real code** — forced and unforced — with the trigger conditions nailed down.
 
-[Part 6]({% post_url 2026-11-14-structural-kombu %}) turns to the other checker: an Alloy counterexample — a different race, in kombu's resource pool — that you read as a snapshot instead of a trace.
+[Part 11]({% post_url 2026-11-14-structural-kombu %}) turns to the other checker: an Alloy counterexample — a different race, in kombu's resource pool — that you read as a snapshot instead of a trace.
 
 {% include series.html %}
 

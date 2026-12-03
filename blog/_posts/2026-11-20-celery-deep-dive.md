@@ -3,11 +3,13 @@ title: "celery, examined: the flush defect, found unlabelled, then matched"
 description: "Twelve blind first-looks at celery: an event-loss race found by ten testers across two runs, matched exactly to its upstream fix, plus a timer race and a structural LimitedSet catch still present at HEAD."
 layout: post
 series: deixon
-part: 16
+part: 23
 date: 2026-11-11
 ---
 
-*Part 16 of 35 in a series on deixon. [Part 15]({% post_url 2026-11-20-sshd-deep-dive %}) read the Java drawer. This post reads the Python one. Evidence: the run records (kept privately).*
+*Part 23 of 35 in a series on deixon. [Part 22]({% post_url 2026-11-20-sshd-deep-dive %}) read the Java drawer. This post reads the Python one. Evidence: the run records (kept privately).*
+
+*Previously part 16 of 35.*
 
 *Level L2 · Needs: comfort reading short Python excerpts. One project, file by file.*
 
@@ -86,9 +88,9 @@ Celery blanked FR2's fix-matching entirely (sshd's mirror image): the hub unlock
 
 ## Sixteen posts in
 
-The gap, the machinery, five worked examples, the neighbors, the trust point, three deep comparisons, the conversation — and now the evidence arc: an overview and two projects read end to end. The three sentences from part 14 still hold: precise at depth, noisy at the surface, demonstrated at the core. Everything above is checkable from the evidence folders beside the posts. Don't trust it. Check it.
+The gap, the machinery, five worked examples, the neighbors, the trust point, three deep comparisons, the conversation — and now the evidence arc: an overview and two projects read end to end. The three sentences from part 21 still hold: precise at depth, noisy at the surface, demonstrated at the core. Everything above is checkable from the evidence folders beside the posts. Don't trust it. Check it.
 
-*Series note (2026-11-13): the series has since continued with [Part 17]({% post_url 2026-11-20-reactor-deep-dive %}), which reopens the drawer for one adversarial project.*
+*Series note (2026-11-13): the series has since continued with [Part 24]({% post_url 2026-11-20-reactor-deep-dive %}), which reopens the drawer for one adversarial project.*
 
 {% include series.html %}
 

@@ -3,11 +3,13 @@ title: "The commit that Log4j would have flagged"
 description: "A real feature commit — 'Removes weak references from LoggerRepository' — run through the change guard: 40 touched symbols, 31 flags, the bug's flag first. It shipped in 2.24.2; users hit it within a week."
 layout: post
 series: deixon
-part: 4
+part: 9
 date: 2026-11-11
 ---
 
-*Part 4 of 35 in a series on deixon. [Part 3]({% post_url 2026-11-11-greenfield-pool %}) specified a system before it existed. This post guards a feature commit to a system with millions of users. Evidence: the run records (kept privately).*
+*Part 9 of 35 in a series on deixon. [Part 3]({% post_url 2026-11-11-greenfield-pool %}) specified a system before it existed. This post guards a feature commit to a system with millions of users. Evidence: the run records (kept privately).*
+
+*Previously part 4 of 35.*
 
 *Level L1 · Needs: part 1. A story with one code sketch.*
 
@@ -41,7 +43,7 @@ Three caveats, all from the record itself:
 2. **Change-triggered flags catch change-introduced bugs.** Both bugs here came in with a change, and the flag works when that's true. It does not work for a latent race sitting in dormant code — as with all four bugs in the study's companion half. Neither half replaces the other.
 3. **The bug's own fix played no part.** The guard saw only the introducing commit and its parent — the verdict predates the incident, not the other way round.
 
-That second caveat points at the next post. The guard catches what a change brings in. [Part 5]({% post_url 2026-11-13-temporal-stomp %}) is about what was already there: a race sitting in a messaging library since 2013, found by a tester who knew nothing about it.
+That second caveat points at the next post. The guard catches what a change brings in. [Part 10]({% post_url 2026-11-13-temporal-stomp %}) is about what was already there: a race sitting in a messaging library since 2013, found by a tester who knew nothing about it.
 
 {% include series.html %}
 
