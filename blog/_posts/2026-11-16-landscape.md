@@ -182,7 +182,7 @@ One picture for the whole landscape. The rows are what each neighbor contributes
 
 The last row is this series' claim to a seat: a tool that starts from plain prose or from existing code alike, confirms its findings statically against the real code, without running it, and then stands guard over later changes to what it modeled. The neighbors each do something it doesn't; it does something none of them do. By bloodline: the deductive half proves functions; the model-checking half exhausts behaviors; the neurosymbolic entries — Imandra, Petra, Bedrock, Harness², and this tool — all pair a proposer with a judge.
 
-One post remains: [slices]({{ site.baseurl }}{% post_url 2026-11-17-slices %}) — what gets checked, what might not, and how to watch the gaps.
+Next: [part 6]({{ site.baseurl }}{% post_url 2026-11-18-specula-deep-dive %}) opens three deep comparisons with the closest neighbors — then worked examples from part 9.
 
 *Series note (2026-12-02): "not any language (Python, Java, Go and Node)" above predates Lean: the engine now reads Lean too (text-weak, graded weak — proposes only, never confirms), so the count is five.*
 
