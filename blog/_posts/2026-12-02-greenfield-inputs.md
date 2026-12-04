@@ -51,4 +51,6 @@ On-call engineers miss email at night. Add SMS for critical failures.
 
 Numbered, that becomes roughly three requirements — the email behavior kept, the SMS behavior added, one retry rule — except the two files disagree: email retries "up to 3 times with backoff", SMS "exactly 5 times, no backoff". The flow cannot write one retry rule before that disagreement is resolved, so it surfaces as a question in the approval round instead of sliding into two specs that contradict. (The offer and ingest above are quoted from a real run; the numbering and the question show the flow's shape.) The tasks file informs the agent and is never executed as instructions.
 
+*Series note (2026-12-03): limits sharpened — in the current engine the what/how split above rests on the agent reading the labeled text: plan/design/tasks concatenate with specs, duplicate FR ids across features collide silently, and there is no drift record once numbered. The numbering approval and done gates are what catch mistakes. The example is unchanged.*
+
 {% include series.html %}
