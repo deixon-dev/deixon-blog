@@ -7,7 +7,7 @@ part: 3
 date: 2026-11-11
 ---
 
-*Part 3 of 35 in a series on deixon. [Part 2]({% post_url 2026-11-10-how-it-works %}) toured the machinery. This post runs it from scratch. Evidence: [`evidence/pool/`](https://github.com/deixon-dev/deixon-blog/tree/main/evidence/pool).*
+*Part 3 of 35 in a series on deixon. [Part 2]({{ site.baseurl }}{% post_url 2026-11-10-how-it-works %}) toured the machinery. This post runs it from scratch. Evidence: [`evidence/pool/`](https://github.com/deixon-dev/deixon-blog/tree/main/evidence/pool).*
 
 *Level L1 · Needs: part 1. A story with explained excerpts.*
 
@@ -32,7 +32,7 @@ The settled text lives in [`requirements.md`](https://github.com/deixon-dev/deix
 
 Notice what happened: the user never saw a temporal operator. They answered plain questions — *FIFO or any-waiter?* — and the answers became the spec's content. The formality is behind the scenes; the judgment stays with the human.
 
-One gap remains in this design: the agent that ran the interview also wrote the specs, so an assumption it never put into the text would reach both. Since this run, deixon can close that gap on request. Fresh agents that never saw the interview read the settled requirements, and Alloy shows where their reading and the drafting agent's differ. The idea is borrowed from Google's [Elephant-Goldfish Model](https://github.com/google/elephant-goldfish-model) ([part 5]({% post_url 2026-11-16-landscape %}) has the story). This pool run predates it and did not use it.
+One gap remains in this design: the agent that ran the interview also wrote the specs, so an assumption it never put into the text would reach both. Since this run, deixon can close that gap on request. Fresh agents that never saw the interview read the settled requirements, and Alloy shows where their reading and the drafting agent's differ. The idea is borrowed from Google's [Elephant-Goldfish Model](https://github.com/google/elephant-goldfish-model) ([part 5]({{ site.baseurl }}{% post_url 2026-11-16-landscape %}) has the story). This pool run predates it and did not use it.
 
 ## The two specs
 
@@ -79,7 +79,7 @@ Everything above re-verifies end to end. `replay.py` copies the folder to a temp
 
 Five lines of prose in, a checked spec out: 9 numbered requirements, a 31,332-state behavioral check with no errors, a full-size capacity check, and 9 acceptance scenarios. Nothing in the folder is hand-written to look good; the replay is the receipt.
 
-[Part 9]({% post_url 2026-11-12-feature-log4j %}) turns the tool on a real feature commit — one that shipped, and that users hit within a week.
+[Part 9]({{ site.baseurl }}{% post_url 2026-11-12-feature-log4j %}) turns the tool on a real feature commit — one that shipped, and that users hit within a week.
 
 *Series note (2026-12-03): this elicitation has since been measured on real prose. A paired-prose pilot ran requirements mode clean-room on frozen KIP-98 (4 implementations, 19 trawled fixes, blind dual labels): 31 questions, 15 assumptions, TLC-clean specs; question recall 8/11 against agreed requirement fixes (misses: racing, normalization, expiry — genuinely unasked); label agreement 15/19 (κ = 0.548, below the 0.6 gate, so the guide is being revised); reader fidelity 1/5 with the model inside the readers' spread. Limits: one family, older-tier prose the models may have seen, drivers answering instead of live users. The pool run itself is unchanged.*
 

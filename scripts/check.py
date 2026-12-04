@@ -42,8 +42,12 @@ for p in POSTS:
         fail(f"{p.name}: missing series nav include")
 
 names = {p.stem for p in POSTS}
-for p in POSTS:
-    for ref in re.findall(r"post_url ([\d\-a-z]+)", p.read_text()):
+LINKED = POSTS + [ROOT / "blog" / "index.md", ROOT / "blog" / "about.md"]
+for p in LINKED:
+    text = p.read_text()
+    for m in re.finditer(r"(?<!\{\{ site\.baseurl \}\})\{% post_url ([\d\-a-z]+) %\}", text):
+        fail(f"{p.name}: bare post_url {m.group(1)} (missing {{{{ site.baseurl }}}} prefix)")
+    for ref in re.findall(r"post_url ([\d\-a-z]+)", text):
         if ref not in names:
             fail(f"{p.name}: post_url {ref} resolves to nothing")
 

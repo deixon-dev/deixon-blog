@@ -15,7 +15,7 @@ On November 28 I deleted the shell CLIs. Every engine tool — 113 of them, each
 
 The rule is written down as Rule 11 in `GOVERNANCE.md` ("Engine tools are served over MCP only"), and it is enforced, not just stated: `tests/test_mcp_only.py` fails CI on any shell entry point outside the allowlist, and on any mention of a removed CLI in the skills or the user manual. Skills never teach a removed CLI again.
 
-Why one surface: every gate in [part 15]({% post_url 2026-11-20-code-mode-closes %}) is a conversation between an agent, a checker verdict, and the person's yes — and each of those travels over elicitation, which only the protocol speaks. A second client surface would need its own asking mechanism, its own refusal semantics, its own audit trail. The `/dev/tty` prompts were exactly that second mechanism growing, and deleting the CLIs deleted the question with it.
+Why one surface: every gate in [part 15]({{ site.baseurl }}{% post_url 2026-11-20-code-mode-closes %}) is a conversation between an agent, a checker verdict, and the person's yes — and each of those travels over elicitation, which only the protocol speaks. A second client surface would need its own asking mechanism, its own refusal semantics, its own audit trail. The `/dev/tty` prompts were exactly that second mechanism growing, and deleting the CLIs deleted the question with it.
 
 ## Headless means through the protocol
 

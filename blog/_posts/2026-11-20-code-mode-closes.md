@@ -7,11 +7,11 @@ part: 15
 date: 2026-11-11
 ---
 
-*Part 15 of 35 in a series on deixon. [Part 14]({% post_url 2026-11-20-gate-audit %}) audited the requirements mode's gates and closed four routes an agent could take alone. This post asks the same question of the code mode, where the stakes are bugs in someone's existing code. Evidence: the round records (kept privately; ask the author for access).*
+*Part 15 of 35 in a series on deixon. [Part 14]({{ site.baseurl }}{% post_url 2026-11-20-gate-audit %}) audited the requirements mode's gates and closed four routes an agent could take alone. This post asks the same question of the code mode, where the stakes are bugs in someone's existing code. Evidence: the round records (kept privately; ask the author for access).*
 
 *Previously part 21 of 35.*
 
-*Level L2 · Needs: the code mode from [part 2]({% post_url 2026-11-10-how-it-works %}) and the gate audit in [part 14]({% post_url 2026-11-20-gate-audit %}). No formal methods.*
+*Level L2 · Needs: the code mode from [part 2]({{ site.baseurl }}{% post_url 2026-11-10-how-it-works %}) and the gate audit in [part 14]({{ site.baseurl }}{% post_url 2026-11-20-gate-audit %}). No formal methods.*
 
 ## The question, again
 
@@ -76,11 +76,11 @@ The test suite and the seeded bugs found five things in the code around the clos
 
 ## What this does not show
 
-The closes are tested by seeded bugs, not by agents. No trial has shown agents taking these routes less, or the person catching more. The state files the engine writes, such as the findings log or the freeze record, can still be hand-edited. Like part 14, the audit set that aside as forgery, which the signed driver envelope from [part 4]({% post_url 2026-11-20-how-to-talk %}) guards against. In a bot-driven run, a bug cannot be withdrawn and a guard property cannot be dropped at all, because the envelope has no place for those answers yet. That fails safe, but it is a gap.
+The closes are tested by seeded bugs, not by agents. No trial has shown agents taking these routes less, or the person catching more. The state files the engine writes, such as the findings log or the freeze record, can still be hand-edited. Like part 14, the audit set that aside as forgery, which the signed driver envelope from [part 4]({{ site.baseurl }}{% post_url 2026-11-20-how-to-talk %}) guards against. In a bot-driven run, a bug cannot be withdrawn and a guard property cannot be dropped at all, because the envelope has no place for those answers yet. That fails safe, but it is a gap.
 
 And the closing point of part 14 still holds. More of these gates now hold until the person says yes. Each question quotes what the person is agreeing to: the bug and the reason, the property's claim, the narrower scan. Reading it is still the person's job.
 
-*Series note: the series has since continued with [Part 27]({% post_url 2026-11-20-services-first-run %}), which reopens the evidence drawer for services, and [Part 28]({% post_url 2026-11-20-structural-verdicts %}), which closes the Alloy side.*
+*Series note: the series has since continued with [Part 27]({{ site.baseurl }}{% post_url 2026-11-20-services-first-run %}), which reopens the evidence drawer for services, and [Part 28]({{ site.baseurl }}{% post_url 2026-11-20-structural-verdicts %}), which closes the Alloy side.*
 
 *Series note (2026-11-21): "the run is a shell" above now reads "headless shell" — shells with a terminal prompt on `/dev/tty` since the November 20 release.*
 

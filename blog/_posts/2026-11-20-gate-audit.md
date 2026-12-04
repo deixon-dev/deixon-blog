@@ -7,11 +7,11 @@ part: 14
 date: 2026-11-11
 ---
 
-*Part 14 of 35 in a series on deixon. [Part 4]({% post_url 2026-11-20-how-to-talk %}) showed the conversation that produces a verdict. This post asks what happens when the agent in that conversation skips a step, and what can stop it. Evidence: the round records linked below, in the deixon repository.*
+*Part 14 of 35 in a series on deixon. [Part 4]({{ site.baseurl }}{% post_url 2026-11-20-how-to-talk %}) showed the conversation that produces a verdict. This post asks what happens when the agent in that conversation skips a step, and what can stop it. Evidence: the round records linked below, in the deixon repository.*
 
 *Previously part 19 of 35.*
 
-*Level L2 · Needs: the requirements mode from [part 3]({% post_url 2026-11-11-greenfield-pool %}). No formal methods.*
+*Level L2 · Needs: the requirements mode from [part 3]({{ site.baseurl }}{% post_url 2026-11-11-greenfield-pool %}). No formal methods.*
 
 ## Four runs read it and did nothing
 
@@ -39,7 +39,7 @@ The rehearsal shows why all three failed. A fresh agent with nothing else to do 
 
 If gates are what move behaviour, the gates are what to check. For every reason `refine_done` or `done_check` gives, the audit asked one question: can the agent make it go away with only what it writes itself, with no checker's verdict and no person's answer (EH1)? Each reason got a test that raises it, takes only the agent's route, and calls the gate again. A completeness test counts every place in the code that can produce a reason, so a new one fails until it is audited.
 
-Forged state files were set aside: an agent that hand-writes the engine's question log is lying, and the signed driver envelope from [part 4]({% post_url 2026-11-20-how-to-talk %}) is the guard against that. The audit looked for routes that need no lie. It found four:
+Forged state files were set aside: an agent that hand-writes the engine's question log is lying, and the signed driver envelope from [part 4]({{ site.baseurl }}{% post_url 2026-11-20-how-to-talk %}) is the guard against that. The audit looked for routes that need no lie. It found four:
 
 - **Delete the requirement.** The requirements document is the agent's own file. Remove R1, and "R1 is carried by nothing" goes away with it.
 - **Write the answers file.** Clients without forms accept scenarios through `.deixon/answers.yaml`, and the skill tells the agent to transcribe the person's approvals into it. The same file settled every open deployment assumption, whoever wrote it.
@@ -57,13 +57,13 @@ Each audit verdict was itself tested: four engine mutants, all caught. The first
 
 Each fix has its own mutation check: 7 of 7, 9 of 9, 4 of 4 and 7 of 7 caught, each with a clean control.
 
-Then a real reader run. The example from [part 5]({% post_url 2026-11-16-landscape %}): "The approver of an expense is not its owner", with a drafted model that said `e.approver != e.owner`. That compares the whole set of approvers with the owner, so an owner may approve their own expense if someone else approves it too. Two `claude -p` readers, started by deixon with no tools, each wrote "no approver is the owner", and Alloy reported the difference on R2 for each. The whole thing took 22 seconds.
+Then a real reader run. The example from [part 5]({{ site.baseurl }}{% post_url 2026-11-16-landscape %}): "The approver of an expense is not its owner", with a drafted model that said `e.approver != e.owner`. That compares the whole set of approvers with the owner, so an owner may approve their own expense if someone else approves it too. Two `claude -p` readers, started by deixon with no tools, each wrote "no approver is the owner", and Alloy reported the difference on R2 for each. The whole thing took 22 seconds.
 
 ## What this does not show
 
 The fixes are tested by mutation, not by agents. No trial has yet shown that agents behave differently because a removed requirement now asks, or because the answers file is frozen. The fresh readers are not measured on seeded defects; the 22-second run is one example with a defect we planted. Each claim in this post links to its record, and those records say the same.
 
-[Part 15]({% post_url 2026-11-20-code-mode-closes %}) runs the same audit on the code mode, and closes eight more routes.
+[Part 15]({{ site.baseurl }}{% post_url 2026-11-20-code-mode-closes %}) runs the same audit on the code mode, and closes eight more routes.
 
 And one hole stays open, by design: the gate that needs the person. In the third outside-input trial, a bot played the person, and twice it confirmed a claim it should have caught. deixon now quotes the claim in every such question, so the person reads exactly what they are agreeing to. Reading it is still the person's job. Every other gate holds until a checker agrees or the person does. That one holds until the person reads.
 

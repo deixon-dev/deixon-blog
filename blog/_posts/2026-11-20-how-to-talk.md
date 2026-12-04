@@ -13,7 +13,7 @@ date: 2026-11-11
 
 *Level L1 · Needs: nothing. The conversation behind the verdicts.*
 
-[Part 3]({% post_url 2026-11-11-greenfield-pool %}) showed what came out of the pool run. This post shows what went in: the actual questions, the answers, the moments the user pushed back — and what they teach about talking to the tool.
+[Part 3]({{ site.baseurl }}{% post_url 2026-11-11-greenfield-pool %}) showed what came out of the pool run. This post shows what went in: the actual questions, the answers, the moments the user pushed back — and what they teach about talking to the tool.
 
 ## Five lines in, six rounds out
 
@@ -52,7 +52,7 @@ The same rule applies when the one answering is a bot. In a bot team, a driver b
 A disclosure: the envelope's first version checked signatures only on the tool path. Two forgeries got through it: appending acceptance lines to the scenario record, and hand-writing the other decision records. We found both while planning the first bot-team run, before any run, and pinning the key closed both. In that run, the pinned engine stopped all six scripted forgeries (results).
 
 Signatures stop forgery. They don't stop shortcuts that need no lie, such as an agent deleting a requirement it
-couldn't model. [Part 14]({% post_url 2026-11-20-gate-audit %}) audits every gate for those shortcuts and closes four.
+couldn't model. [Part 14]({{ site.baseurl }}{% post_url 2026-11-20-gate-audit %}) audits every gate for those shortcuts and closes four.
 
 The general version, worth memorizing: an `@req` gap means a requirement is modeled nowhere — point at its behavior. A `breaks:` verdict means read the counterexample before touching code. Owed debt is named, not hidden. And "no open questions" is a gate, not a suggestion — skipped questions return, they don't evaporate.
 
@@ -60,11 +60,11 @@ The general version, worth memorizing: an `@req` gap means a requirement is mode
 
 Three posts showed the idea, the machinery, and a first run. This one showed the conversation. The whole series reduces to a loop you can pilot Monday morning — a pilot, with a pilot's rough edges: describe the system badly, answer short rounds honestly, override defaults freely, push back on the interaction, read the scenarios before signing, and let the models stand guard afterwards. Don't trust it. Check it. Corrections welcome as issues — this post's own fixes started exactly that way.
 
-Further along, the evidence arc opens: [the overview]({% post_url 2026-11-20-evidence-overview %}) calibrates every claim against its run, and the [sshd]({% post_url 2026-11-20-sshd-deep-dive %}) and [celery]({% post_url 2026-11-20-celery-deep-dive %}) deep-dives read two projects file by file — fixed matches, live potentials, and misses, with the code beside them.
+Further along, the evidence arc opens: [the overview]({{ site.baseurl }}{% post_url 2026-11-20-evidence-overview %}) calibrates every claim against its run, and the [sshd]({{ site.baseurl }}{% post_url 2026-11-20-sshd-deep-dive %}) and [celery]({{ site.baseurl }}{% post_url 2026-11-20-celery-deep-dive %}) deep-dives read two projects file by file — fixed matches, live potentials, and misses, with the code beside them.
 
 *Series note (2026-12-02): since this post, `ask_user` pauses for discussion when the person replies with a question instead of recording it as the answer; nothing is recorded until understanding is confirmed.*
 
-*Series note (2026-12-03): this conversation pattern has since been measured on real prose — see the G1 pilot figures in [part 3]({% post_url 2026-11-11-greenfield-pool %}). Open limitation on this post's advice: the six-round shape comes from one constructed run; real elicitations run longer (31 questions on KIP-98), and the value of the questions to a live user is still unmeasured.*
+*Series note (2026-12-03): this conversation pattern has since been measured on real prose — see the G1 pilot figures in [part 3]({{ site.baseurl }}{% post_url 2026-11-11-greenfield-pool %}). Open limitation on this post's advice: the six-round shape comes from one constructed run; real elicitations run longer (31 questions on KIP-98), and the value of the questions to a live user is still unmeasured.*
 
 {% include series.html %}
 

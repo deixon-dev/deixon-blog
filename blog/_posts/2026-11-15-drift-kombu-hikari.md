@@ -7,7 +7,7 @@ part: 12
 date: 2026-11-11
 ---
 
-*Part 12 of 35 in a series on deixon. The series so far: [the gap]({% post_url 2026-11-09-what-tests-cannot-see %}), [the machinery]({% post_url 2026-11-10-how-it-works %}), [greenfield]({% post_url 2026-11-11-greenfield-pool %}), [a guarded feature]({% post_url 2026-11-12-feature-log4j %}), [a temporal catch]({% post_url 2026-11-13-temporal-stomp %}), [a structural catch]({% post_url 2026-11-14-structural-kombu %}). This post closes the loop: what happens when a change breaks a guarded property.*
+*Part 12 of 35 in a series on deixon. The series so far: [the gap]({{ site.baseurl }}{% post_url 2026-11-09-what-tests-cannot-see %}), [the machinery]({{ site.baseurl }}{% post_url 2026-11-10-how-it-works %}), [greenfield]({{ site.baseurl }}{% post_url 2026-11-11-greenfield-pool %}), [a guarded feature]({{ site.baseurl }}{% post_url 2026-11-12-feature-log4j %}), [a temporal catch]({{ site.baseurl }}{% post_url 2026-11-13-temporal-stomp %}), [a structural catch]({{ site.baseurl }}{% post_url 2026-11-14-structural-kombu %}). This post closes the loop: what happens when a change breaks a guarded property.*
 
 *Previously part 7 of 35.*
 
@@ -32,7 +32,7 @@ Exit 1. The confirmation behind it is exact about why: on the pre-fix tree the r
 
 ## Structural: reworking kombu's release
 
-The setup is [part 11's model]({% post_url 2026-11-14-structural-kombu %}), trimmed to its golden subset: `NoDoubleHold` — a resource is never both queued and checked out — the property that *held* on the base tree. A golden guards only what held.
+The setup is [part 11's model]({{ site.baseurl }}{% post_url 2026-11-14-structural-kombu %}), trimmed to its golden subset: `NoDoubleHold` — a resource is never both queued and checked out — the property that *held* on the base tree. A golden guards only what held.
 
 Then the regression, hand-authored and labeled in the code as `BLOG-DEMO constructed regression`: a rework of `release()` that re-queues the resource but loses the discard from `_dirty`:
 
@@ -88,7 +88,7 @@ Two labels, kept visible:
 - **Both breaks are constructed.** The HikariCP probe was deliberate: it undid a real fix on the real tree, which is why the flip means something — though nobody's commit was actually caught. The kombu regression is hand-authored. What they demonstrate is the mechanism: held-before/fails-now produces a named, blocking verdict. The mechanism fires.
 - **The tool's own guard has never fired.** A post-commit hook runs the same review on the deixon repository itself: 598 guarded commits, zero `BLOCKING`. Either the codebase is clean of temporal and structural regressions in that window, or nothing tripped the pinned properties. (Three of the 598 runs errored instead of verdicting — counted, not hidden.) No accidental fire has been caught yet — and the series won't pretend otherwise.
 
-That closes the loop the series opened: tests sample instances; these models exhaust shapes and interleavings; findings are confirmed against the real code or they don't ship; and the models stand guard afterwards. One post remains: [the landscape]({% post_url 2026-11-16-landscape %}) — where this all fits among Specula, vericoding, Axiom Math, Imandra, Qodo, Intent Lab, &Truth, Petra, SDD, and the tradition they share.
+That closes the loop the series opened: tests sample instances; these models exhaust shapes and interleavings; findings are confirmed against the real code or they don't ship; and the models stand guard afterwards. Next: [part 13]({{ site.baseurl }}{% post_url 2026-11-17-slices %}) opens the trust point — what earns a verdict at all — then the gates, the evidence drawer, and [the landscape]({{ site.baseurl }}{% post_url 2026-11-16-landscape %}) — where this all fits among Specula, vericoding, Axiom Math, Imandra, Qodo, Intent Lab, &Truth, Petra, SDD, and the tradition they share.
 
 *Series note (2026-11-21): the guard count above is refreshed to 598, still zero `BLOCKING`.*
 

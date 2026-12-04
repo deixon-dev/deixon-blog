@@ -7,7 +7,7 @@ part: 17
 date: 2026-11-30
 ---
 
-*Part 17 of 35 in a series on deixon. [Part 12]({% post_url 2026-11-15-drift-kombu-hikari %}) showed the guard firing on modeled properties. This post covers the rest of the code: what notices when a change alters a slice nobody modeled, and how that notice becomes a baseline. The [next post]({% post_url 2026-11-30-review-report-gate %}) gates the report itself.*
+*Part 17 of 35 in a series on deixon. [Part 12]({{ site.baseurl }}{% post_url 2026-11-15-drift-kombu-hikari %}) showed the guard firing on modeled properties. This post covers the rest of the code: what notices when a change alters a slice nobody modeled, and how that notice becomes a baseline. The [next post]({{ site.baseurl }}{% post_url 2026-11-30-review-report-gate %}) gates the report itself.*
 
 *Previously part 26 of 35.*
 
@@ -48,6 +48,6 @@ Two limits, kept visible:
 - **A flag is not a finding.** The tripwire flags shape drift; it never judges. An entry that says `drifted` says the spec text would change, not that a behavior broke. The lazy check is what looks.
 - **The queue is owed work, not verdicts.** A long pending list means drift nobody has graduated yet. It says nothing about whether any of it is a bug — that is what graduation is for.
 
-That is the full loop beneath the guard: the tripwire notices, the differential judges, the queue remembers, and graduation pins. The [next post]({% post_url 2026-11-30-review-report-gate %}) turns the same treatment on the review's own output: the sentences the agent owes the person, and the gate that checks them.
+That is the full loop beneath the guard: the tripwire notices, the differential judges, the queue remembers, and graduation pins. The [next post]({{ site.baseurl }}{% post_url 2026-11-30-review-report-gate %}) turns the same treatment on the review's own output: the sentences the agent owes the person, and the gate that checks them.
 
 {% include series.html %}

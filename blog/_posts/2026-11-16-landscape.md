@@ -7,7 +7,7 @@ part: 5
 date: 2026-11-11
 ---
 
-*Part 5 of 35 in a series on deixon. The opening posts built the case from the inside: [the gap]({% post_url 2026-11-09-what-tests-cannot-see %}), [the machinery]({% post_url 2026-11-10-how-it-works %}), [a greenfield run]({% post_url 2026-11-11-greenfield-pool %}), and [the conversation]({% post_url 2026-11-20-how-to-talk %}). This one steps outside and places the tool among its neighbors — all characterizations as of November 2026, from the linked sources.*
+*Part 5 of 35 in a series on deixon. The opening posts built the case from the inside: [the gap]({{ site.baseurl }}{% post_url 2026-11-09-what-tests-cannot-see %}), [the machinery]({{ site.baseurl }}{% post_url 2026-11-10-how-it-works %}), [a greenfield run]({{ site.baseurl }}{% post_url 2026-11-11-greenfield-pool %}), and [the conversation]({{ site.baseurl }}{% post_url 2026-11-20-how-to-talk %}). This one steps outside and places the tool among its neighbors — all characterizations as of November 2026, from the linked sources.*
 
 *Previously part 8 of 35.*
 
@@ -184,7 +184,7 @@ One picture for the whole landscape. The rows are what each neighbor contributes
 
 The last row is this series' claim to a seat: a tool that starts from plain prose or from existing code alike, confirms its findings statically against the real code, without running it, and then stands guard over later changes to what it modeled. The neighbors each do something it doesn't; it does something none of them do. By bloodline: the deductive half proves functions; the model-checking half exhausts behaviors; the neurosymbolic entries — Imandra, Petra, Bedrock, Harness², and this tool — all pair a proposer with a judge.
 
-One post remains: [slices]({% post_url 2026-11-17-slices %}) — what gets checked, what might not, and how to watch the gaps.
+One post remains: [slices]({{ site.baseurl }}{% post_url 2026-11-17-slices %}) — what gets checked, what might not, and how to watch the gaps.
 
 *Series note (2026-12-02): "not any language (Python, Java, Go and Node)" above predates Lean: the engine now reads Lean too (text-weak, graded weak — proposes only, never confirms), so the count is five.*
 

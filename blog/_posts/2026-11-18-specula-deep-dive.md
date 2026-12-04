@@ -7,7 +7,7 @@ part: 6
 date: 2026-11-11
 ---
 
-*Part 6 of 35 in a series on deixon. The [landscape]({% post_url 2026-11-16-landscape %}) named Specula the closest neighbor. This post earns that claim line by line.*
+*Part 6 of 35 in a series on deixon. The [landscape]({{ site.baseurl }}{% post_url 2026-11-16-landscape %}) named Specula the closest neighbor. This post earns that claim line by line.*
 
 *Previously part 10 of 35.*
 
@@ -45,6 +45,6 @@ Specula's own paper supplies the exhibit both sides share (§3.3.1, Figure 6). O
 
 Deixon's mirror image is the kombu control: the race verdict stands because the atomic-acquire control is TLC-clean *and* a defect-injected variant violates in two steps. Same moral from the other side — a clean means nothing without the demonstration that the check can fail. Both systems learned, independently, that a verifier needs an adversary, and both built the adversary in: Specula as opposing checks, deixon as falsification-first gates. The difference is what happens next — Specula files the test; deixon also pins the property, so the guard can't be quietly loosened without failing the gate.
 
-Next: [Imandra vs deixon]({% post_url 2026-11-19-imandra-deep-dive %}) — ask the logician, or set the tripwire.
+Next: [Imandra vs deixon]({{ site.baseurl }}{% post_url 2026-11-19-imandra-deep-dive %}) — ask the logician, or set the tripwire.
 
 {% include series.html %}

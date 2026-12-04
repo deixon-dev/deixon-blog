@@ -7,7 +7,7 @@ part: 29
 date: 2026-11-30
 ---
 
-*Part 29 of 35 in a series on deixon. [Part 26]({% post_url 2026-11-20-node-deep-dive %}) read the Node evidence drawer file by file — bull, eight blind first-looks, two exact own-fix matches. This post steps back from the drawer to the checklist behind it: what it takes to plumb a language through detection, indexing, confirmation, canonicalization, outlines, and review dispatch — worked in Node, the fourth through, and the template the fifth will follow. Evidence: the engine source, quoted by path below (the code repository is private for now; ask the author for access).*
+*Part 29 of 35 in a series on deixon. [Part 26]({{ site.baseurl }}{% post_url 2026-11-20-node-deep-dive %}) read the Node evidence drawer file by file — bull, eight blind first-looks, two exact own-fix matches. This post steps back from the drawer to the checklist behind it: what it takes to plumb a language through detection, indexing, confirmation, canonicalization, outlines, and review dispatch — worked in Node, the fourth through, and the template the fifth will follow. Evidence: the engine source, quoted by path below (the code repository is private for now; ask the author for access).*
 
 Every language passes the same six stations in the same order. What follows is Node at each one.
 

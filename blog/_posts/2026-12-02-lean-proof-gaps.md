@@ -11,7 +11,7 @@ date: 2026-12-02
 
 *Previously part 31 of 35.*
 
-New to Lean? Start with [part 32]({% post_url 2026-12-02-lean-proof-trust-base %}), then come back.
+New to Lean? Start with [part 32]({{ site.baseurl }}{% post_url 2026-12-02-lean-proof-trust-base %}), then come back.
 
 A Lean proof says the logic holds. It says nothing about the `sorry` holding it up, the axiom it trusts, the `partial` definition that may hang, the `unsafe` block the checker cannot see, the oracle behind `native_decide`, the interleavings of `IO.Ref` and `Task`, the C behind `@[extern]`, or whether the artifact that ships is the model that was proved. The table below is the whole map; the same table lives in [the user manual](https://github.com/deixon-dev/deixon/blob/main/docs/user-manual/lean-audit.md#what-a-lean-proof-doesnt-cover), which is the reference copy.
 
@@ -45,7 +45,7 @@ deixon reports `sorry` at line 7 in `total_empty`, the axiom `magicAdd` at line 
 
 Seam checks, confirmation, and drift need elaborated facts — a person-exported file that does not exist yet — so on text reads they refuse out loud instead of passing quietly. The seam check on the demo's `@[extern]` says so directly: the facts were read as text, and it needs elaborated extern rows. A refusal is the product working: the alternative is a vacuous pass.
 
-[Part 34]({% post_url 2026-12-02-lean-trust-triage %}) runs the triage: what to do about each spot, and what the reader cannot see.
+[Part 34]({{ site.baseurl }}{% post_url 2026-12-02-lean-trust-triage %}) runs the triage: what to do about each spot, and what the reader cannot see.
 
 ## Sources
 

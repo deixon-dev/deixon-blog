@@ -7,7 +7,7 @@ part: 18
 date: 2026-11-30
 ---
 
-*Part 18 of 35 in a series on deixon. [Part 12]({% post_url 2026-11-15-drift-kombu-hikari %}) added plain-words implications to every break and restore, and the [previous post]({% post_url 2026-11-30-skeleton-tripwire %}) covered drift in unmodeled slices. This one closes the last hole in the review: the sentences themselves, and what checks them.*
+*Part 18 of 35 in a series on deixon. [Part 12]({{ site.baseurl }}{% post_url 2026-11-15-drift-kombu-hikari %}) added plain-words implications to every break and restore, and the [previous post]({{ site.baseurl }}{% post_url 2026-11-30-skeleton-tripwire %}) covered drift in unmodeled slices. This one closes the last hole in the review: the sentences themselves, and what checks them.*
 
 *Previously part 27 of 35.*
 
@@ -37,6 +37,6 @@ The skill flow is a loop, not a suggestion: write the sentence, call `check_revi
 
 One limit, kept visible: the gate checks quotation and coverage, by exact-string comparison. It verifies that the sentence cites the scenario and quotes the claim — not that the domain wording is apt. Whether the words are the right words is still the person's call when they read the report. What the gate guarantees is narrower and still worth having: every break and restore has its sentence, every sentence is anchored to the review's own output, and the pass is on record.
 
-That closes the arc [part 12]({% post_url 2026-11-15-drift-kombu-hikari %}) opened: the guard fires, the tripwire notices what the guard cannot see, and now the report itself is checked. Models exhaust shapes and interleavings, findings are confirmed against the real code or they don't ship, and every sentence the review owes is either written and anchored — or listed as missing.
+That closes the arc [part 12]({{ site.baseurl }}{% post_url 2026-11-15-drift-kombu-hikari %}) opened: the guard fires, the tripwire notices what the guard cannot see, and now the report itself is checked. Models exhaust shapes and interleavings, findings are confirmed against the real code or they don't ship, and every sentence the review owes is either written and anchored — or listed as missing.
 
 {% include series.html %}

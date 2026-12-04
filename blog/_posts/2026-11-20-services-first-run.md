@@ -7,7 +7,7 @@ part: 27
 date: 2026-11-19
 ---
 
-*Part 27 of 35 in a series on deixon. [Part 15]({% post_url 2026-11-20-code-mode-closes %}) closed the gate audit. This one reopens the evidence drawer for the first run on services instead of libraries. Evidence: the run records (kept privately).*
+*Part 27 of 35 in a series on deixon. [Part 15]({{ site.baseurl }}{% post_url 2026-11-20-code-mode-closes %}) closed the gate audit. This one reopens the evidence drawer for the first run on services instead of libraries. Evidence: the run records (kept privately).*
 
 *Previously part 22 of 35.*
 

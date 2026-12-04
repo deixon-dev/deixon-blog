@@ -7,7 +7,7 @@ part: 23
 date: 2026-11-11
 ---
 
-*Part 23 of 35 in a series on deixon. [Part 22]({% post_url 2026-11-20-sshd-deep-dive %}) read the Java drawer. This post reads the Python one. Evidence: the run records (kept privately).*
+*Part 23 of 35 in a series on deixon. [Part 22]({{ site.baseurl }}{% post_url 2026-11-20-sshd-deep-dive %}) read the Java drawer. This post reads the Python one. Evidence: the run records (kept privately).*
 
 *Previously part 16 of 35.*
 
@@ -90,7 +90,7 @@ Celery blanked FR2's fix-matching entirely (sshd's mirror image): the hub unlock
 
 The gap, the machinery, a first run and the conversation, the neighbors and three deep comparisons, four worked examples, the trust point, the gates, the judge and a second engine — and now the evidence arc: an overview and two projects read end to end. The three sentences from part 21 still hold: precise at depth, noisy at the surface, demonstrated at the core. Everything above is checkable from the evidence folders beside the posts. Don't trust it. Check it.
 
-*Series note (2026-11-13): the series has since continued with [Part 24]({% post_url 2026-11-20-reactor-deep-dive %}), which reopens the drawer for one adversarial project.*
+*Series note (2026-11-13): the series has since continued with [Part 24]({{ site.baseurl }}{% post_url 2026-11-20-reactor-deep-dive %}), which reopens the drawer for one adversarial project.*
 
 {% include series.html %}
 

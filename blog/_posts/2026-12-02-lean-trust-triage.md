@@ -11,9 +11,9 @@ date: 2026-12-02
 
 *Previously part 32 of 35.*
 
-New to Lean? Start with [part 32]({% post_url 2026-12-02-lean-proof-trust-base %}).
+New to Lean? Start with [part 32]({{ site.baseurl }}{% post_url 2026-12-02-lean-proof-trust-base %}).
 
-[Part 33]({% post_url 2026-12-02-lean-proof-gaps %}) mapped every gap a Lean proof leaves. This one runs the triage: the demo package reports, and each report gets a disposition. The repeatable form lives as a checklist in [the user manual](https://github.com/deixon-dev/deixon/blob/main/docs/user-manual/lean-audit.md#triage-checklist).
+[Part 33]({{ site.baseurl }}{% post_url 2026-12-02-lean-proof-gaps %}) mapped every gap a Lean proof leaves. This one runs the triage: the demo package reports, and each report gets a disposition. The repeatable form lives as a checklist in [the user manual](https://github.com/deixon-dev/deixon/blob/main/docs/user-manual/lean-audit.md#triage-checklist).
 
 ## Markers: fix, justify, fence, audit
 

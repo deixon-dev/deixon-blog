@@ -7,7 +7,7 @@ part: 26
 date: 2026-11-11
 ---
 
-*Part 26 of 35 in a series on deixon. [Part 21]({% post_url 2026-11-20-evidence-overview %}) opened the file drawer. This post reads the Node drawer all the way through: the first project in a fourth language. Evidence: the run records (kept privately).*
+*Part 26 of 35 in a series on deixon. [Part 21]({{ site.baseurl }}{% post_url 2026-11-20-evidence-overview %}) opened the file drawer. This post reads the Node drawer all the way through: the first project in a fourth language. Evidence: the run records (kept privately).*
 
 *Previously part 20 of 35.*
 
@@ -84,6 +84,6 @@ Eight packets, 25 findings filed (2 withdrawn), 23 live subclaims in 15 groups, 
 
 *Evidence note (2026-11-23): the run records this post cites are kept privately; ask the author for access.*
 
-*Series note (2026-11-30): the series has since continued with [Part 29]({% post_url 2026-11-30-plumbing-a-language %}), how a language gets plumbed through — worked in Node, the drawer above.*
+*Series note (2026-11-30): the series has since continued with [Part 29]({{ site.baseurl }}{% post_url 2026-11-30-plumbing-a-language %}), how a language gets plumbed through — worked in Node, the drawer above.*
 
 *Series note (2026-12-03): one Node miss shape postdates this drawer. Dispatcher-shaped code — state behind computed keys and symbol-keyed methods — extracts read-only with collapsed method names, so multi-writer counting never fires: a dedicated undici bench recalls 0/8 at every cutoff, and a constructed acquire/release race draws 0 proposals. Measured on the current engine; the drawer above is unchanged.*

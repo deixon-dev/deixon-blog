@@ -11,7 +11,7 @@ date: 2026-12-02
 
 *Previously part 35 of 35.*
 
-[Part 3]({% post_url 2026-11-11-greenfield-pool %}) built a system from prose: interview, specs, contract, replay. But many teams arrive with specs already in the repo, written in a spec-driven-development workflow — [GitHub Spec Kit](https://github.com/github/spec-kit), [Kiro](https://kiro.dev), [OpenSpec](https://github.com/Fission-AI/OpenSpec). ([Part 5]({% post_url 2026-11-16-landscape %}) drew the boundary: those specs steer generation; deixon verifies behavior. They stack.) This post is the how: what deixon looks for, what it reads, and how the text becomes checked requirements.
+[Part 3]({{ site.baseurl }}{% post_url 2026-11-11-greenfield-pool %}) built a system from prose: interview, specs, contract, replay. But many teams arrive with specs already in the repo, written in a spec-driven-development workflow — [GitHub Spec Kit](https://github.com/github/spec-kit), [Kiro](https://kiro.dev), [OpenSpec](https://github.com/Fission-AI/OpenSpec). ([Part 5]({{ site.baseurl }}{% post_url 2026-11-16-landscape %}) drew the boundary: those specs steer generation; deixon verifies behavior. They stack.) This post is the how: what deixon looks for, what it reads, and how the text becomes checked requirements.
 
 ## The offer: detected, asked once, recorded
 

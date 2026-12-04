@@ -7,7 +7,7 @@ part: 10
 date: 2026-11-11
 ---
 
-*Part 10 of 35 in a series on deixon. [Part 9]({% post_url 2026-11-12-feature-log4j %}) flagged a bug at introduction. This one was already there — sitting in dormant code since 2013. Evidence: the run records (kept privately).*
+*Part 10 of 35 in a series on deixon. [Part 9]({{ site.baseurl }}{% post_url 2026-11-12-feature-log4j %}) flagged a bug at introduction. This one was already there — sitting in dormant code since 2013. Evidence: the run records (kept privately).*
 
 *Previously part 5 of 35.*
 
@@ -51,7 +51,7 @@ The full adjudication — import stand-ins, simulation setup (a local socket pai
 
 Three properties make it the series' temporal centerpiece. It was **found blind** — no labels, no fix, the way a user would find it. It **matched the upstream fix exactly** — the model said what the maintainers later did. And it was **demonstrated on real code** — forced and unforced — with the trigger conditions nailed down.
 
-[Part 11]({% post_url 2026-11-14-structural-kombu %}) turns to the other checker: an Alloy counterexample — a different race, in kombu's resource pool — that you read as a snapshot instead of a trace.
+[Part 11]({{ site.baseurl }}{% post_url 2026-11-14-structural-kombu %}) turns to the other checker: an Alloy counterexample — a different race, in kombu's resource pool — that you read as a snapshot instead of a trace.
 
 {% include series.html %}
 
