@@ -7,7 +7,7 @@ part: 8
 date: 2026-11-11
 ---
 
-*Part 8 of 35 in a series on deixon. The [landscape]({{ site.baseurl }}{% post_url 2026-11-16-landscape %}) placed Harness² as kin with a fork. This is the finale: the fork, drawn all the way.*
+*Part 8 of 35 in a series on deixon. The [landscape]({{ site.baseurl }}{% post_url 2026-11-16-landscape %}) placed Harness² as kin with a fork. This is the last of the three comparisons: the fork, drawn all the way.*
 
 *Needs: [part 5]({{ site.baseurl }}{% post_url 2026-11-16-landscape %}) (the landscape). Who grades the grader.*
 
@@ -42,6 +42,6 @@ The exhibit both sides share comes from Specula's runs (see [part 6]({{ site.bas
 
 That outside-the-optimization check is what deixon's architecture is built around. Its falsification gates — this mutant must violate, this control must pass, this property must be shown able to fail — are not proposals the loop can trade away for a greener board; they are refusals the loop cannot override. Where Harness² asks "what harness scores highest?", deixon asks "what verdict survives every attempt to break it?" — and the Kudu-Raft guard is the parable for why both questions need different machinery.
 
-That covers the three closest neighbors. One post remains: [how to talk to the tool]({{ site.baseurl }}{% post_url 2026-11-20-how-to-talk %}) — the conversation behind the verdicts, reconstructed from the pool run's real record.
+That covers the three closest neighbors. Next: [part 9]({{ site.baseurl }}{% post_url 2026-11-12-feature-log4j %}) puts the tool on a real feature commit — one that shipped, and that users hit within a week.
 
 {% include series.html %}
