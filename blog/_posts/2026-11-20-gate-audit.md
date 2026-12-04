@@ -11,7 +11,7 @@ date: 2026-11-11
 
 *Previously part 19 of 35.*
 
-*Level L2 · Needs: the requirements mode from [part 3]({{ site.baseurl }}{% post_url 2026-11-11-greenfield-pool %}). No formal methods.*
+*Needs: the requirements mode from [part 3]({{ site.baseurl }}{% post_url 2026-11-11-greenfield-pool %}). No formal methods.*
 
 ## Four runs read it and did nothing
 

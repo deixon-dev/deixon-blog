@@ -9,7 +9,7 @@ date: 2026-11-10
 
 *Part 2 of 35 in a series on deixon. [Part 1]({{ site.baseurl }}{% post_url 2026-11-09-what-tests-cannot-see %}) named the gap: tests sample instances, while concurrency and structure bugs hide in interleavings and shapes no test constructs.*
 
-*Level L1 · Needs: part 1 (or nothing, at a skim). The machinery tour.*
+*Needs: [part 1]({{ site.baseurl }}{% post_url 2026-11-09-what-tests-cannot-see %}) (the idea) — or nothing, at a skim. The machinery tour.*
 
 ## Four doors into one workflow
 

@@ -11,7 +11,7 @@ date: 2026-11-11
 
 *Previously part 13 of 35.*
 
-*Level L1 · Needs: nothing. The conversation behind the verdicts.*
+*Needs: nothing — start here. The conversation behind the verdicts.*
 
 [Part 3]({{ site.baseurl }}{% post_url 2026-11-11-greenfield-pool %}) showed what came out of the pool run. This post shows what went in: the actual questions, the answers, the moments the user pushed back — and what they teach about talking to the tool.
 

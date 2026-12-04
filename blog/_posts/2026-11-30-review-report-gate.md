@@ -11,7 +11,7 @@ date: 2026-11-30
 
 *Previously part 27 of 35.*
 
-*Level L2 · Needs: part 12 (implications). One gate.*
+*Needs: [part 12]({{ site.baseurl }}{% post_url 2026-11-15-drift-kombu-hikari %}) (the guard firing). One gate.*
 
 `review_diff` asks the agent for one sentence per broken or restored property, in the person's domain words, citing its scenario. Until now nothing checked that the sentence exists: the review kept no record of the agent's report, and the skill said so. `check_review_report` is the record and the check.
 

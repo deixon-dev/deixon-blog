@@ -11,7 +11,7 @@ date: 2026-11-11
 
 *Previously part 7 of 35.*
 
-*Level L2 · Needs: parts 2 and 11 (goldens, the kombu model). Two gate firings.*
+*Needs: [part 2]({{ site.baseurl }}{% post_url 2026-11-10-how-it-works %}) (the machinery) and [part 11]({{ site.baseurl }}{% post_url 2026-11-14-structural-kombu %}) (the kombu model). Two gate firings.*
 
 A spec that nothing re-checks is documentation with delusions. The tool pins every property that held as a *golden*: a later change that flips one from holding to broken is a regression, and the gate says so — `BLOCKING`, with the property named. This post shows the gate firing twice: once temporal, once structural. Both demonstrations are constructed — a deliberate probe, a hand-authored regression — and this post labels them as such. The mechanism is what's on trial here, and it either fires or it doesn't.
 

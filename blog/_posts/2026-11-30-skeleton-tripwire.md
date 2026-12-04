@@ -11,7 +11,7 @@ date: 2026-11-30
 
 *Previously part 26 of 35.*
 
-*Level L2 · Needs: parts 2 and 12 (skeletons, goldens, the review). Three mechanisms, one queue.*
+*Needs: [part 2]({{ site.baseurl }}{% post_url 2026-11-10-how-it-works %}) (the machinery) and [part 12]({{ site.baseurl }}{% post_url 2026-11-15-drift-kombu-hikari %}) (the guard firing). Three mechanisms, one queue.*
 
 A golden guards a property someone modeled. But only a few slices per change ever get modeled — the rest sit in the proposal lists, screened or unscreened, with no spec and no baseline. A change that alters one's behavior flips no golden, because there is nothing to flip. Three mechanisms cover that gap: a tripwire that flags the drift, a differential that judges it, and a queue that graduates it.
 

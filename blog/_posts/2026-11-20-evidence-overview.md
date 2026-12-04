@@ -11,7 +11,7 @@ date: 2026-11-11
 
 *Previously part 14 of 35.*
 
-*Level L1 · Needs: part 1. The calibrated whole.*
+*Needs: [part 1]({{ site.baseurl }}{% post_url 2026-11-09-what-tests-cannot-see %}) (the idea). Every run behind the stories, with its numbers.*
 
 The series has shown you a lost wake-up, an overfilled pool, and two gates that fire. A fair reader asks: how much testing stands behind those stories, and what did the runs show when nothing worked? This post answers with the runs themselves — over a dozen evaluations on real Java, Python and Go projects. Names used below, in one place: a **run** is one preregistered evaluation; a **packet** is one tester's sealed session — one code tree, the engine, the brief, no labels. **FR2** ran 16 packets on sshd and celery; **FR3** ran 8 on the same projects with new fixes (FR = **full read**, the reading-mode experiment series). Each run tested two reading modes: arm A reads the top-50 ranked suggestions, arm B reads everything. **Depth** is the expensive end — modelling a slice, running the checkers, confirming against code; the **proposer** is the cheap ranking step that decides what reaches it. A **labelled** bug is one with a known upstream fix used as ground truth; a **match** (exact or partial) is the blind matcher's verdict that a finding describes it; **adjudicated** means judged real-or-not by an independent blind pass. **Cleanroom** is the methodology tying it together: blinded testers, preregistration, frozen scores, independent adjudication (part 2's methodology section).
 

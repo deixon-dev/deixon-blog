@@ -11,7 +11,7 @@ date: 2026-11-11
 
 *Previously part 20 of 35.*
 
-*Level L2 · Needs: comfort reading short JavaScript excerpts. One project, file by file.*
+*Needs: comfort reading short JavaScript excerpts. One project (bull), file by file.*
 
 {% include series.html %}
 

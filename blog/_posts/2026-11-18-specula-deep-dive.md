@@ -11,7 +11,7 @@ date: 2026-11-11
 
 *Previously part 10 of 35.*
 
-*Level L2 · Needs: part 5 or 13. The closest-neighbor comparison.*
+*Needs: [part 5]({{ site.baseurl }}{% post_url 2026-11-16-landscape %}) (the landscape) or [part 13]({{ site.baseurl }}{% post_url 2026-11-17-slices %}) (the trust point). The closest-neighbor comparison.*
 
 ## What Specula is
 

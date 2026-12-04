@@ -11,7 +11,7 @@ date: 2026-11-11
 
 *Previously part 4 of 35.*
 
-*Level L1 · Needs: part 1. A story with one code sketch.*
+*Needs: [part 1]({{ site.baseurl }}{% post_url 2026-11-09-what-tests-cannot-see %}) (the idea). A story with one code sketch.*
 
 On November 18, 2024, a Log4j commit titled "Removes weak references from `LoggerRepository`" (`a1dfa853c9`) added a new method, `InternalLoggerRegistry.getLoggers()`. It returned a lazy stream — one that escaped the read lock. The change shipped in 2.24.2, and within a week users were filing `ConcurrentModificationException` reports: `Configurator.setLevel` racing logger creation at application start ([issue #3234](https://github.com/apache/logging-log4j2/issues/3234), followed by [#3283](https://github.com/apache/logging-log4j2/issues/3283) — "was just about to report this"). Report to fix: three weeks.
 

@@ -9,7 +9,7 @@ date: 2026-11-09
 
 *Part 1 of 35 in a series on deixon (Greek δεῖξον, "show!", said DAYK-son), a tool that turns requirements or code into checkable Alloy and TLA+ guardrails. Every example links to its evidence.*
 
-*Level L1 · Needs: nothing. The idea in plain words.*
+*Needs: nothing — start here. The idea in plain words.*
 
 A test suite can pass three thousand times and still miss the bug. In one case below, a messaging library's `send()` hung — but only when two threads interleaved inside a five-line window, which happened in 10 trials out of 3,000. The suite was green. The bug was real. The coverage number is no comfort to a user staring at a frozen connection.
 

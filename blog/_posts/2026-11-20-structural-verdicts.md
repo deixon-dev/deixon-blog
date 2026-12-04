@@ -11,7 +11,7 @@ date: 2026-11-20
 
 *Previously part 23 of 35.*
 
-*Level L2 · Needs: comfort reading short Alloy and Python excerpts. Six rounds, file by file.*
+*Needs: comfort reading short Alloy and Python excerpts. Six structural rounds, file by file.*
 
 ## The ladder: a counterexample becomes a verdict
 

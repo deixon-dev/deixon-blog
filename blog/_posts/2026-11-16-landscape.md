@@ -11,7 +11,7 @@ date: 2026-11-11
 
 *Previously part 8 of 35.*
 
-*Level L2 · Needs: parts 1–2. Thirteen neighbors, one map.*
+*Needs: [part 1]({{ site.baseurl }}{% post_url 2026-11-09-what-tests-cannot-see %}) and [part 2]({{ site.baseurl }}{% post_url 2026-11-10-how-it-works %}) (the idea, the machinery). Thirteen neighboring tools compared on one map.*
 
 Everyone in this post agrees on the premise: AI now writes code faster than humans can check it, and "trust me, the AI wrote it" is not a verification strategy. They differ on what checking means. That difference is the landscape. But first, where the landscape came from.
 

@@ -11,7 +11,7 @@ date: 2026-11-11
 
 *Previously part 5 of 35.*
 
-*Level L2 · Needs: comfort reading short code excerpts. The race, line by line.*
+*Needs: comfort reading short code excerpts. The race, line by line.*
 
 The tester knew nothing. That is the protocol. A blinded agent receives a 2013 tree of the `stomp` messaging library — pre-fix, no labels, no hints — and is asked to model the riskiest slice and report what the checkers find. Its first finding read, in full:
 

@@ -11,7 +11,7 @@ date: 2026-11-11
 
 *Previously part 11 of 35.*
 
-*Level L2 · Needs: part 5. Answers versus verdicts.*
+*Needs: [part 5]({{ site.baseurl }}{% post_url 2026-11-16-landscape %}) (the landscape). Answers versus verdicts.*
 
 ## What Imandra is
 

@@ -11,7 +11,7 @@ date: 2026-11-13
 
 *Previously part 17 of 35.*
 
-*Level L2 · Needs: comfort reading short Java excerpts. One project, file by file.*
+*Needs: comfort reading short Java excerpts. One project (reactor-core), file by file.*
 
 Reactor-core is a Java reactive-streams library: Flux/Mono publishers, sinks, schedulers, operators — lock-free volatile/atomic races across callbacks, a shape no earlier run covered. Run 34 set eight blinded testers on eight of its fixes (#2628–#3707, distinct PRs), frozen engine, static-only, no person to ask. The engine moved from v1 to v2 first: v1 outgrew the 16 GB host on these trees (one packet reached 44 GB), and the bounded v2 completed every packet in minutes. Same bounds as the sshd post: statically confirmed plus blind-adjudicated, never demonstrated, sharing assumed where the verdicts say so. The headline is the split: 31 of 34 subclaims real — and 0 of 8 own fixes matched.
 

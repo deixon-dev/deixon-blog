@@ -11,7 +11,7 @@ date: 2026-11-11
 
 *Previously part 21 of 35.*
 
-*Level L2 · Needs: the code mode from [part 2]({{ site.baseurl }}{% post_url 2026-11-10-how-it-works %}) and the gate audit in [part 14]({{ site.baseurl }}{% post_url 2026-11-20-gate-audit %}). No formal methods.*
+*Needs: the code mode from [part 2]({{ site.baseurl }}{% post_url 2026-11-10-how-it-works %}) and the gate audit in [part 14]({{ site.baseurl }}{% post_url 2026-11-20-gate-audit %}). No formal methods.*
 
 ## The question, again
 

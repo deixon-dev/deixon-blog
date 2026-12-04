@@ -9,7 +9,7 @@ date: 2026-11-11
 
 *Part 3 of 35 in a series on deixon. [Part 2]({{ site.baseurl }}{% post_url 2026-11-10-how-it-works %}) toured the machinery. This post runs it from scratch. Evidence: [`evidence/pool/`](https://github.com/deixon-dev/deixon-blog/tree/main/evidence/pool).*
 
-*Level L1 · Needs: part 1. A story with explained excerpts.*
+*Needs: [part 1]({{ site.baseurl }}{% post_url 2026-11-09-what-tests-cannot-see %}) (the idea). A story with explained excerpts.*
 
 The entire input is five lines of prose:
 

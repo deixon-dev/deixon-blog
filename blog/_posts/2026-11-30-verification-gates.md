@@ -11,7 +11,7 @@ date: 2026-11-30
 
 *Previously part 28 of 35.*
 
-*Level L2 · Needs: part 2. Four mechanisms, no new verdicts.*
+*Needs: [part 2]({{ site.baseurl }}{% post_url 2026-11-10-how-it-works %}) (the machinery). Four mechanisms, no new verdicts.*
 
 A model is a claim about code, and claims rot four ways: the code moves under them, nobody writes down what they mean, they quietly cover less than they claim, or they opt out of the hard parts without saying so. Each of the four gates below refuses one of those — not warns, refuses — and each leaves exactly one escape hatch, because a gate with no legal way through gets routed around instead.
 

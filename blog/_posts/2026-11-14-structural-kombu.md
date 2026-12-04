@@ -11,7 +11,7 @@ date: 2026-11-11
 
 *Previously part 6 of 35.*
 
-*Level L2 · Needs: part 10 or equal comfort with code. Snapshots, not traces.*
+*Needs: [part 10]({{ site.baseurl }}{% post_url 2026-11-13-temporal-stomp %}) (the temporal catch) or equal comfort with code. Snapshots, not traces.*
 
 The defect spans forty lines in kombu's `Resource`, a generic pool behind Celery's connections. `_add_when_empty` tests the limit (`resource.py:59`):
 
