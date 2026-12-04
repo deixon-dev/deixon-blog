@@ -9,8 +9,6 @@ date: 2026-12-02
 
 *Part 32 of 35 in a series on deixon. Start here if Lean is new: what the language is, what its proofs cover, and everything they quietly trust.*
 
-*Previously part 33 of 35.*
-
 Lean is an [open-source programming language and proof assistant](https://lean-lang.org/) in one: the same language writes programs and machine-checked proofs about them. A proof in Lean is logic, checked by a small trusted kernel: if the kernel accepts it, the logic holds — *given* everything the proof stands on. That list is longer than newcomers expect, and it is the subject of this arc.
 
 **What the kernel checks.** Every definition and theorem elaborates to Lean's core language, which the kernel type-checks. The reference manual's [validation guide](https://lean-lang.org/doc/reference/4.36.0/ValidatingProofs/) tells honest provers how to audit a proof: run `#print axioms` on a theorem and confirm it depends only on the built-ins (`propext`, `Classical.choice`, `Quot.sound`). If `sorryAx` shows up, the theorem or something it uses contains `sorry` — an admitted hole — and is incomplete. The guide draws the line that matters here: honest attempts need protection against mistakes, while misleading ones need auditing, because the kernel checks logic, not intent.

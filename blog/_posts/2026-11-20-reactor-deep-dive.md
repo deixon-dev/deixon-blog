@@ -9,8 +9,6 @@ date: 2026-11-13
 
 *Part 24 of 35 in a series on deixon. [Part 23]({{ site.baseurl }}{% post_url 2026-11-20-celery-deep-dive %}) filed the series; this post reopens it for one drawer nobody planned: the first codebase family the tool met with no detector history behind it. Evidence: the run records (kept privately).*
 
-*Previously part 17 of 35.*
-
 *Needs: comfort reading short Java excerpts. One project (reactor-core), file by file.*
 
 Reactor-core is a Java reactive-streams library: Flux/Mono publishers, sinks, schedulers, operators — lock-free volatile/atomic races across callbacks, a shape no earlier run covered. Run 34 set eight blinded testers on eight of its fixes (#2628–#3707, distinct PRs), frozen engine, static-only, no person to ask. The engine moved from v1 to v2 first: v1 outgrew the 16 GB host on these trees (one packet reached 44 GB), and the bounded v2 completed every packet in minutes. Same bounds as the sshd post: statically confirmed plus blind-adjudicated, never demonstrated, sharing assumed where the verdicts say so. The headline is the split: 31 of 34 subclaims real — and 0 of 8 own fixes matched.

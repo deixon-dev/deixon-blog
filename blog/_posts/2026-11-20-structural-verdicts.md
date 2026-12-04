@@ -9,8 +9,6 @@ date: 2026-11-20
 
 *Part 28 of 35 in a series on deixon. The [previous post]({{ site.baseurl }}{% post_url 2026-11-20-services-first-run %}) ran the first service eval. This one closes the Alloy side: every structural verdict can now travel from proposal to a confirmed defect — and every step was measured first. Evidence: the ST1–ST6 preregs and results, and the frozen labels and scores, are kept privately.*
 
-*Previously part 23 of 35.*
-
 *Needs: comfort reading short Alloy and Python excerpts. Six structural rounds, file by file.*
 
 ## The ladder: a counterexample becomes a verdict

@@ -9,8 +9,6 @@ date: 2026-11-11
 
 *Part 14 of 35 in a series on deixon. [Part 4]({{ site.baseurl }}{% post_url 2026-11-20-how-to-talk %}) showed the conversation that produces a verdict. This post asks what happens when the agent in that conversation skips a step, and what can stop it. Evidence: the round records linked below, in the deixon repository.*
 
-*Previously part 19 of 35.*
-
 *Needs: the requirements mode from [part 3]({{ site.baseurl }}{% post_url 2026-11-11-greenfield-pool %}). No formal methods.*
 
 ## Four runs read it and did nothing

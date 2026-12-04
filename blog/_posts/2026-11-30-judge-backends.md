@@ -9,8 +9,6 @@ date: 2026-11-30
 
 *Part 19 of 35 in a series on deixon. [Part 20]({{ site.baseurl }}{% post_url 2026-11-22-second-engine %}) opens a second engine on the temporal side. This one covers the judgements no checker can make — screening, triage, fresh readers — and the interface that keeps a model's output from ever becoming a verdict. Evidence: the engine source, quoted by path below (the code repository is private for now; ask the author for access).*
 
-*Previously part 25 of 35.*
-
 ## The default that never changes
 
 Today deixon never calls a model itself. Every judgement step runs in the person's agent, guided by the skills. There is exactly one exception, and it is the pattern everything below generalises: `run_fresh_readers` runs the person's reader command itself, one run per reader, in an empty folder with only the brief as the prompt. The engine owns the brief and the isolation; the person owns the credential (their CLI sign-in); the setting lives in the server's environment, where the agent cannot change it. That shape — engine-owned prompt, person-owned credential, agent-proof setting — is the whole design, repeated per backend.

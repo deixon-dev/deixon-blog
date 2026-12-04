@@ -9,8 +9,6 @@ date: 2026-12-02
 
 *Part 35 of 35 in a series on deixon. The honest centrepiece: per gap class, what model checking adds over proof — and the limits of each method, stated beside its power.*
 
-*Previously part 34 of 35.*
-
 The short version first: bounded checking mitigates every gap below; it eliminates none. A model checker explores behaviours exhaustively *within a bound* and says nothing beyond it. Keep that sentence beside everything that follows.
 
 **Concurrency: TLC earns its keep.** Proofs say nothing about interleavings; a TLA+ spec of the same protocol says nothing else. TLC explores every reachable interleaving of a finite instance — fixed constants, explicit state constraints, counted states (the shape the [official tutorial](https://conf.tlapl.us/2023/tutorial-merz.pdf) walks) — and prints the exact trace that breaks a property. This is the industrial record, not a hope: at AWS, TLA+ found subtle bugs its engineers are sure no other method would have caught, past deep design reviews, code reviews, static analysis, stress testing, and fault-injection testing ([CACM](https://cacm.acm.org/research/how-amazon-web-services-uses-formal-methods/)). The limit beside the power: the instance is finite, so a clean verdict covers the checked scope, not all deployments. (TLA+ itself, in its author's one line, is for "eliminating fundamental design errors, which are hard to find and expensive to correct in code" — [home page](https://lamport.azurewebsites.net/tla/tla.html).)

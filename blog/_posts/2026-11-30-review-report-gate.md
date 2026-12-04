@@ -9,8 +9,6 @@ date: 2026-11-30
 
 *Part 18 of 35 in a series on deixon. [Part 12]({{ site.baseurl }}{% post_url 2026-11-15-drift-kombu-hikari %}) added plain-words implications to every break and restore, and the [previous post]({{ site.baseurl }}{% post_url 2026-11-30-skeleton-tripwire %}) covered drift in unmodeled slices. This one closes the last hole in the review: the sentences themselves, and what checks them.*
 
-*Previously part 27 of 35.*
-
 *Needs: [part 12]({{ site.baseurl }}{% post_url 2026-11-15-drift-kombu-hikari %}) (the guard firing). One gate.*
 
 `review_diff` asks the agent for one sentence per broken or restored property, in the person's domain words, citing its scenario. Until now nothing checked that the sentence exists: the review kept no record of the agent's report, and the skill said so. `check_review_report` is the record and the check.

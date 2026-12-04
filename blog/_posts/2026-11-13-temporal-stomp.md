@@ -9,8 +9,6 @@ date: 2026-11-11
 
 *Part 10 of 35 in a series on deixon. [Part 9]({{ site.baseurl }}{% post_url 2026-11-12-feature-log4j %}) flagged a bug at introduction. This one was already there — sitting in dormant code since 2013. Evidence: the run records (kept privately).*
 
-*Previously part 5 of 35.*
-
 *Needs: comfort reading short code excerpts. The race, line by line.*
 
 The tester knew nothing. That is the protocol. A blinded agent receives a 2013 tree of the `stomp` messaging library — pre-fix, no labels, no hints — and is asked to model the riskiest slice and report what the checkers find. Its first finding read, in full:

@@ -9,8 +9,6 @@ date: 2026-11-11
 
 *Part 15 of 35 in a series on deixon. [Part 14]({{ site.baseurl }}{% post_url 2026-11-20-gate-audit %}) audited the requirements mode's gates and closed four routes an agent could take alone. This post asks the same question of the code mode, where the stakes are bugs in someone's existing code. Evidence: the round records (kept privately; ask the author for access).*
 
-*Previously part 21 of 35.*
-
 *Needs: the code mode from [part 2]({{ site.baseurl }}{% post_url 2026-11-10-how-it-works %}) and the gate audit in [part 14]({{ site.baseurl }}{% post_url 2026-11-20-gate-audit %}). No formal methods.*
 
 ## The question, again

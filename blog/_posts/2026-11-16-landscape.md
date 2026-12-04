@@ -9,8 +9,6 @@ date: 2026-11-11
 
 *Part 5 of 35 in a series on deixon. The opening posts built the case from the inside: [the gap]({{ site.baseurl }}{% post_url 2026-11-09-what-tests-cannot-see %}), [the machinery]({{ site.baseurl }}{% post_url 2026-11-10-how-it-works %}), [a greenfield run]({{ site.baseurl }}{% post_url 2026-11-11-greenfield-pool %}), and [the conversation]({{ site.baseurl }}{% post_url 2026-11-20-how-to-talk %}). This one steps outside and places the tool among its neighbors — all characterizations as of November 2026, from the linked sources.*
 
-*Previously part 8 of 35.*
-
 *Needs: [part 1]({{ site.baseurl }}{% post_url 2026-11-09-what-tests-cannot-see %}) and [part 2]({{ site.baseurl }}{% post_url 2026-11-10-how-it-works %}) (the idea, the machinery). Thirteen neighboring tools compared on one map.*
 
 Everyone in this post agrees on the premise: AI now writes code faster than humans can check it, and "trust me, the AI wrote it" is not a verification strategy. They differ on what checking means. That difference is the landscape. But first, where the landscape came from.

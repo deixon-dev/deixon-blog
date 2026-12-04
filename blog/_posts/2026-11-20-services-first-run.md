@@ -9,8 +9,6 @@ date: 2026-11-19
 
 *Part 27 of 35 in a series on deixon. [Part 15]({{ site.baseurl }}{% post_url 2026-11-20-code-mode-closes %}) closed the gate audit. This one reopens the evidence drawer for the first run on services instead of libraries. Evidence: the run records (kept privately).*
 
-*Previously part 22 of 35.*
-
 *Needs: comfort reading short Python excerpts. Two projects (Saleor, Healthchecks), file by file.*
 
 Every clean-room target so far was a library, checked under the `library` profile. That left three spec-production paths with nothing behind them: platform modules (0 specs on real code), interfaces with refinement and composition (0 calls), and the Alloy data model (candidate asserts on one project, no kept verdict). Run 43 put services in front of the frozen engine to see whether those paths fire: Saleor, the Django e-commerce app (5 packets, 2016–2023), and Healthchecks, the cron monitor (3 packets, 2022–2023). Eight blinded testers, one tree each, static-only; fifteen blind adjudicators plus an independent label matcher scored the 31 findings. The run was pre-registered (predictions P40–P47 for the service paths); scores froze before analysis.

@@ -9,8 +9,6 @@ date: 2026-11-11
 
 *Part 8 of 35 in a series on deixon. The [landscape]({{ site.baseurl }}{% post_url 2026-11-16-landscape %}) placed Harness² as kin with a fork. This is the finale: the fork, drawn all the way.*
 
-*Previously part 12 of 35.*
-
 *Needs: [part 5]({{ site.baseurl }}{% post_url 2026-11-16-landscape %}) (the landscape). Who grades the grader.*
 
 ## What Harness² is

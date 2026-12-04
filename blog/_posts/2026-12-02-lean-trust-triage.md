@@ -9,8 +9,6 @@ date: 2026-12-02
 
 *Part 34 of 35 in a series on deixon. A worked triage run over a four-file demo package: what each spot means, what to do about it, and what the reader cannot see.*
 
-*Previously part 32 of 35.*
-
 New to Lean? Start with [part 32]({{ site.baseurl }}{% post_url 2026-12-02-lean-proof-trust-base %}).
 
 [Part 33]({{ site.baseurl }}{% post_url 2026-12-02-lean-proof-gaps %}) mapped every gap a Lean proof leaves. This one runs the triage: the demo package reports, and each report gets a disposition. The repeatable form lives as a checklist in [the user manual](https://github.com/deixon-dev/deixon/blob/main/docs/user-manual/lean-audit.md#triage-checklist).

@@ -9,8 +9,6 @@ date: 2026-12-02
 
 *Part 33 of 35 in a series on deixon. A decision guide for Lean team leads: every gap a proof leaves, what goes wrong visibly, and what deixon reports — text-read, weak: proposes, never confirms.*
 
-*Previously part 31 of 35.*
-
 New to Lean? Start with [part 32]({{ site.baseurl }}{% post_url 2026-12-02-lean-proof-trust-base %}), then come back.
 
 A Lean proof says the logic holds. It says nothing about the `sorry` holding it up, the axiom it trusts, the `partial` definition that may hang, the `unsafe` block the checker cannot see, the oracle behind `native_decide`, the interleavings of `IO.Ref` and `Task`, the C behind `@[extern]`, or whether the artifact that ships is the model that was proved. The table below is the whole map; the same table lives in [the user manual](https://github.com/deixon-dev/deixon/blob/main/docs/user-manual/lean-audit.md#what-a-lean-proof-doesnt-cover), which is the reference copy.

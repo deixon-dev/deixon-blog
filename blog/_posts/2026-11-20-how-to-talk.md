@@ -9,8 +9,6 @@ date: 2026-11-11
 
 *Part 4 of 35 in a series on deixon. A verdict isn't the whole story — it's the conversation that produces one, reconstructed from the pool run's real record. Evidence: [`evidence/pool/`](https://github.com/deixon-dev/deixon-blog/tree/main/evidence/pool).*
 
-*Previously part 13 of 35.*
-
 *Needs: nothing — start here. The conversation behind the verdicts.*
 
 [Part 3]({{ site.baseurl }}{% post_url 2026-11-11-greenfield-pool %}) showed what came out of the pool run. This post shows what went in: the actual questions, the answers, the moments the user pushed back — and what they teach about talking to the tool.

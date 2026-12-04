@@ -4,7 +4,7 @@ layout: home
 
 A series on deixon (Greek δεῖξον, "show!", said DAYK-son) — lightweight neurosymbolic verification and regression guarding for coding agents: what it is, why exhaustive checking might earn its keep next to testing, five worked examples, the neighbor landscape, the evidence file drawer by drawer, two gate audits, the structural track measured end to end, a second engine for the temporal side, an optional model judge that can only propose, drift detection for unmodeled slices, a gate on the review's own report, four verification gates, how a language gets plumbed through, MCP-only deployment, two Lean gap guides, the Lean trust-base and models-meet-proofs posts, and a greenfield-from-SDD guide. Every example links to its evidence in this repository. The tool's own code repository is private for now; ask the author for access.
 
-Read it as a funnel — five stages, in order. Part numbers are frozen: new posts append at the end, never re-sort. (Posts moved in the December 2026 reorder carry a "previously part N" note.)
+Read it as a funnel — five stages, in order. Part numbers are frozen: new posts append at the end, never re-sort.
 
 - **Start here** (the curious skeptic — is this for me?) — [part 1]({{ site.baseurl }}{% post_url 2026-11-09-what-tests-cannot-see %}) (the idea: what tests cannot see), [part 2]({{ site.baseurl }}{% post_url 2026-11-10-how-it-works %}) (the machinery).
 - **Try it** (the hands-on evaluator — run it on my code) — [part 3]({{ site.baseurl }}{% post_url 2026-11-11-greenfield-pool %}) (a system specified before it exists), [part 4]({{ site.baseurl }}{% post_url 2026-11-20-how-to-talk %}) (the conversation behind the verdicts).

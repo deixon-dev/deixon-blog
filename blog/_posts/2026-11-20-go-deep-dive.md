@@ -9,8 +9,6 @@ date: 2026-11-11
 
 *Part 25 of 35 in a series on deixon. [Part 21]({{ site.baseurl }}{% post_url 2026-11-20-evidence-overview %}) opened the file drawer. This post reads the Go drawer all the way through: the first project in a third language. Evidence: the run records (kept privately).*
 
-*Previously part 18 of 35.*
-
 *Needs: comfort reading short Go excerpts. One project (caddy), file by file.*
 
 Caddy is a Go web server: HTTP apps, reverse proxying, file serving, TLS, an admin API with live config reloads. The tool looked at it four times. Run 35 is a cleanroom experiment that set blinded testers on unlabelled code trees — four caddy packets (plus four on nats-server, the run's other half); each tester session gets one tree, the engine, and the brief. Each blinded, each on a tree fixed before any tester ran, each working static-only — reading code, never running it. That last clause first, because it bounds everything below: caddy verdicts are statically confirmed plus blind-adjudicated, never demonstrated on running code, and the deployment models are unconfirmed guesses at how the code is called, so multi-goroutine sharing is assumed where the verdicts say so. With that stated: the four testers filed nine findings, clustered into five claim groups, every subclaim judged real by a fresh blind adjudicator — one exact own-fix match, one exact open-fix family found three times, and a fatal race upstream would not fix for years.

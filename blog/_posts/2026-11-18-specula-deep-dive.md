@@ -9,8 +9,6 @@ date: 2026-11-11
 
 *Part 6 of 35 in a series on deixon. The [landscape]({{ site.baseurl }}{% post_url 2026-11-16-landscape %}) named Specula the closest neighbor. This post earns that claim line by line.*
 
-*Previously part 10 of 35.*
-
 *Needs: [part 5]({{ site.baseurl }}{% post_url 2026-11-16-landscape %}) (the landscape) or [part 13]({{ site.baseurl }}{% post_url 2026-11-17-slices %}) (the trust point). The closest-neighbor comparison.*
 
 ## What Specula is
