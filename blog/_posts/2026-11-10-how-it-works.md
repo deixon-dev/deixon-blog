@@ -37,7 +37,7 @@ And size itself is not ignored: the 32-boundary the TLA+ model can't afford is c
 
 ## The loop: falsify first
 
-The loop below is the neurosymbolic core of the tool: the agent and the engine propose the models, and real model checkers judge them. A model-level finding is not a bug on its own. It is a hypothesis, and the tool treats it as one. The loop around the checkers exists to falsify hypotheses:
+The loop below is the [neurosymbolic](https://arxiv.org/html/2501.05435v1) core of the tool — neural learning composed with symbolic reasoning: the agent and the engine propose the models, and real model checkers judge them. A model-level finding is not a bug on its own. It is a hypothesis, and the tool treats it as one. The loop around the checkers exists to falsify hypotheses:
 
 1. **Propose.** Static analysis ranks slices of the system by risk — shared state, lock shapes, history — and the riskiest get modeled first.
 2. **Model.** From code, skeleton generators draft the spec's structure; from prose, the agent writes the spec from the numbered requirements. Either way the judgment — what the operations mean, what must hold — is authored, then checked.
@@ -59,7 +59,7 @@ A spec written once and never re-checked is documentation with delusions. So eve
 The examples in this series come from benchmark runs with rules borrowed from experimental science, because the author didn't trust his own tool either:
 
 - **Blinded testers.** The agent modeling a slice works from the code alone: no labels, no fix commits, no hints about where the bug is. What it finds, it finds the way a user would.
-- **Preregistration.** Predictions are written down before the checkers run — which properties should fail, which should hold — so a surprising verdict can't be quietly redefined as expected.
+- **[Preregistration](https://help.osf.io/article/330-welcome-to-registrations).** Predictions are written down before the checkers run — which properties should fail, which should hold — so a surprising verdict can't be quietly redefined as expected.
 - **Frozen verdicts.** Once adjudicated, a verdict doesn't change because a later tool version disagrees. Disagreements become new records, not edits.
 - **Adjudication.** An independent pass replays the evidence — re-running confirmations, re-reading the code — and verdicts like *real race, demonstrated* are its words, not the tester's.
 
