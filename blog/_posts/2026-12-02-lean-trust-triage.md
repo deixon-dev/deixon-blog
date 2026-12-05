@@ -7,7 +7,7 @@ part: 34
 date: 2026-12-02
 ---
 
-*Part 34 of 35 in a series on deixon. A worked triage run over a four-file demo package: what each spot means, what to do about it, and what the reader cannot see.*
+*Part 34 of 35 in a series on deixon. A worked triage run over a four-file demo package: what each spot means, what to do about it, and what the reader cannot see. Experimental — a worked demo; Lean proposes, never confirms.*
 
 New to Lean? Start with [part 32]({{ site.baseurl }}{% post_url 2026-12-02-lean-proof-trust-base %}).
 

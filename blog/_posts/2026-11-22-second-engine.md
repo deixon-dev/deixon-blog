@@ -19,7 +19,7 @@ it dies having generated 72 million states against a billion-plus reachable,
 queue still growing. Apalache verdicts the 10^9 point in 0.9 s and takes the 10^3 point in 1.7 s:
 symbolic integers do not enumerate. The shape is a
 crossover, not a uniform win — TLC faster tiny, Apalache reaching
-orders beyond. Induction (base case plus step, per concrete bound) behaves the same way: the invariant's base
+orders beyond (internal measurement on small specs). Induction (base case plus step, per concrete bound) behaves the same way: the invariant's base
 and step check in about a second at Max=3 and at Max=10^9 alike.
 
 ## The adoption rule

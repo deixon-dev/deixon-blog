@@ -63,7 +63,7 @@ A spec written once and never re-checked is documentation with delusions. So eve
 
 ## The methodology that keeps the tool honest
 
-The examples in this series come from benchmark runs with rules borrowed from experimental science, because the author didn't trust his own tool either:
+The examples in this series come from internal runs under rules borrowed from experimental science, because the author didn't trust his own tool either. The methodology is public; the runs are not public benchmarks:
 
 - **Blinded testers.** The agent modeling a slice works from the code alone: no labels, no fix commits, no hints about where the bug is. What it finds, it finds the way a user would.
 - **[Preregistration](https://help.osf.io/article/330-welcome-to-registrations).** Predictions are written down before the checkers run — which properties should fail, which should hold — so a surprising verdict can't be quietly redefined as expected.

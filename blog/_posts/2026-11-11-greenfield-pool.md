@@ -7,7 +7,7 @@ part: 3
 date: 2026-11-11
 ---
 
-*Part 3 of 35 in a series on deixon. [Part 2]({{ site.baseurl }}{% post_url 2026-11-10-how-it-works %}) toured the machinery. This post runs it from scratch. Evidence: [`evidence/pool/`](https://github.com/deixon-dev/deixon-blog/tree/main/evidence/pool).*
+*Part 3 of 35 in a series on deixon. [Part 2]({{ site.baseurl }}{% post_url 2026-11-10-how-it-works %}) toured the machinery. This post runs it from scratch — a worked example (Demonstrated), not a measurement. Evidence: [`evidence/pool/`](https://github.com/deixon-dev/deixon-blog/tree/main/evidence/pool).*
 
 *Needs: [part 1]({{ site.baseurl }}{% post_url 2026-11-09-what-tests-cannot-see %}) (the idea). A story with explained excerpts.*
 

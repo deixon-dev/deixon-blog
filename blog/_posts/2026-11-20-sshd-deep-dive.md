@@ -7,7 +7,7 @@ part: 22
 date: 2026-11-11
 ---
 
-*Part 22 of 35 in a series on deixon. [Part 21]({{ site.baseurl }}{% post_url 2026-11-20-evidence-overview %}) opened the file drawer. This post reads one drawer all the way through: the Java half. Evidence: the run records (kept privately).*
+*Part 22 of 35 in a series on deixon. [Part 21]({{ site.baseurl }}{% post_url 2026-11-20-evidence-overview %}) opened the file drawer. This post reads one drawer all the way through: the Java half. Evidence: the run records (kept privately) — a Demonstrated case at internal measurement.*
 
 *Needs: comfort reading short Java excerpts. One project (MINA SSHD), file by file.*
 

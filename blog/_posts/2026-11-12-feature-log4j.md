@@ -7,7 +7,7 @@ part: 9
 date: 2026-11-11
 ---
 
-*Part 9 of 35 in a series on deixon. [Part 3]({{ site.baseurl }}{% post_url 2026-11-11-greenfield-pool %}) specified a system before it existed. This post guards a feature commit to a system with millions of users. Evidence: the run records (kept privately).*
+*Part 9 of 35 in a series on deixon. [Part 3]({{ site.baseurl }}{% post_url 2026-11-11-greenfield-pool %}) specified a system before it existed. This post guards a feature commit to a system with millions of users — a mechanism demonstration. Evidence: the run records (kept privately).*
 
 *Needs: [part 1]({{ site.baseurl }}{% post_url 2026-11-09-what-tests-cannot-see %}) (the idea). A story with one code sketch.*
 
