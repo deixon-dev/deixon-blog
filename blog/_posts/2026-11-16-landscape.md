@@ -89,9 +89,9 @@ them, an owner who is one of three approvers, and that became a question for the
 start from an EGM design doc and write its checked constraints back for EGM's reviewers.
 
 A fresh reader is only fresh if nobody can hand you a reading it didn't write. An audit of deixon's own gates
-(EH1) found
+([EH1]({{ site.baseurl }}{% post_url 2026-11-20-gate-audit %}#auditing-the-gates-instead)) found
 exactly that hole: the drafting agent could restate its own model as "a reading", and the gate cleared. The fix
-(FR3) moves the readers
+([FR3]({{ site.baseurl }}{% post_url 2026-11-20-gate-audit %}#four-fixes-each-chosen-by-the-owner)) moves the readers
 out of the agent's hands. When the person names a reader command, such as `claude -p`, `codex exec` or `gemini -p`,
 deixon starts each reader itself in an empty folder with nothing but its instructions, and counts only those
 readings. Without one, the readings still count, labelled "recorded, not proven fresh". On the approver example above,
@@ -99,7 +99,7 @@ two `claude -p` readers found the same difference in 22 seconds. That is one see
 still not measured on seeded defects.
 
 We also tried EGM's own review on deixon's agent instructions, where agent trials had already found two defects
-(EG2). It found
+([EG2]({{ site.baseurl }}{% post_url 2026-11-20-gate-audit %}#three-cheap-checks-that-would-not-have-warned-us)). It found
 real problems of form, such as undefined terms and contradicting limits, but missed both defects. That was expected:
 EGM is built to review designs, not to predict what an agent will skip.
 

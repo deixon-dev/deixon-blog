@@ -32,7 +32,7 @@ date: 2026-11-11
 ## How to use each
 
 - *Imandra:* sign up for Imandra Universe (their platform, at [universe.imandra.ai](https://universe.imandra.ai/)), point CodeLogician at a codebase, and ask semantic questions — what this function does at edge inputs, where a decision boundary lies, whether two regions overlap. Best for: understanding complex logic before changing it.
-- *deixon:* install the wheel, open an agent session, and run verify-then-guard: model the slice, confirm the finding against the code, pin the property. Best for in a pilot: checking a property holds and keeping it held.
+- *deixon:* install the wheel, open an agent session, and run verify-then-guard: model the slice, confirm the finding against the code, pin the property. Best in a pilot for: checking a property holds and keeping it held.
 
 Use Imandra before the change ("what does this actually do?") and deixon across it ("check it still holds, then guard it").
 

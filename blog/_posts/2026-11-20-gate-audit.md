@@ -7,7 +7,7 @@ part: 14
 date: 2026-11-11
 ---
 
-*Part 14 of 35 in a series on deixon. [Part 4]({{ site.baseurl }}{% post_url 2026-11-20-how-to-talk %}) showed the conversation that produces a verdict. This post asks what happens when the agent in that conversation skips a step, and what can stop it. Evidence: the round records linked below, in the deixon repository.*
+*Part 14 of 35 in a series on deixon. [Part 4]({{ site.baseurl }}{% post_url 2026-11-20-how-to-talk %}) showed the conversation that produces a verdict. This post asks what happens when the agent in that conversation skips a step, and what can stop it. Evidence: the round records, kept privately (see the evidence note at the end).*
 
 *Needs: the requirements mode from [part 3]({{ site.baseurl }}{% post_url 2026-11-11-greenfield-pool %}). No formal methods.*
 
@@ -15,9 +15,9 @@ date: 2026-11-11
 
 deixon's requirements mode has a step for outside inputs. While the agent writes the TLA+ spec, it tags every step that depends on something outside the system, such as a database connection or a payment, and deixon then asks the person what should happen when that thing fails. The instruction is one paragraph in the skill the agent follows.
 
-We gave the step to agents in a blinded trial: two runs on a connection pool and two on expense approvals, eight outside inputs between them, with a bot playing the person (results). Every run read the paragraph. No run tagged a single input, and no run mentioned outside inputs at all. All four finished with `done: true`, because nothing in the gate depended on the tag. The gate could not see a judgement the agent never made.
+We gave the step to agents in a blinded trial: two runs on a connection pool and two on expense approvals, eight outside inputs between them, with a bot playing the person. Every run read the paragraph. No run tagged a single input, and no run mentioned outside inputs at all. All four finished with `done: true`, because nothing in the gate depended on the tag. The gate could not see a judgement the agent never made.
 
-The next version added a gate: until the spec tags an input or declares `@inputs none: <why>`, `refine_done` refuses. The pool runs now tagged the database (results). Two of three expenses runs took the cheaper way out and wrote a "none" for a system that pays people. The version after that made the person confirm the claim. The confirmation reached the bot playing the person, and it confirmed both wrong "none"s (results).
+The next version added a gate: until the spec tags an input or declares `@inputs none: <why>`, `refine_done` refuses. The pool runs now tagged the database. Two of three expenses runs took the cheaper way out and wrote a "none" for a system that pays people. The version after that made the person confirm the claim. The confirmation reached the bot playing the person, and it confirmed both wrong "none"s.
 
 So the text was not enough, the gate moved behaviour, and the person's yes is a gate only as good as the person reading it. Hold that last point; it comes back at the end.
 
@@ -29,7 +29,7 @@ Each agent trial costs about thirty agent sessions. A cheaper check that caught 
 
 **A lint.** Every must-do in a skill should say what checks it, `**checked**` or `**no check**`, and a lint can list those that say neither (SL1). It flagged the skipped sentence. But it caught only 12 of 20 seeded mutants and 2 of 4 earlier cases where agents had skipped an instruction. deixon's skills state rules as commands, as statements ("one input carries the same name on each step"), and as asides ("is yours to get right"), and no sentence pattern sees all of them. About half of what it flags is real. It is kept as a reading list, not a check.
 
-**A rehearsal.** Give one fresh agent the skill and the same prose, with no engine and no person, and see what it writes (RH1, results). This one failed most usefully. Both rehearsals of the first version tagged the database, where every trial run had tagged nothing. Two even tagged the approver's role, which no trial ever reached. Eight runs, about $6.40, and one of four cells agreed with the trials.
+**A rehearsal.** Give one fresh agent the skill and the same prose, with no engine and no person, and see what it writes (RH1). This one failed most usefully. Both rehearsals of the first version tagged the database, where every trial run had tagged nothing. Two even tagged the approver's role, which no trial ever reached. Eight runs, about $6.40, and one of four cells agreed with the trials.
 
 The rehearsal shows why all three failed. A fresh agent with nothing else to do follows the paragraph. The trial agents read the same paragraph in the middle of hours of engine output and questions, and passed over it. The failure was load, not wording, and no check of the wording can reproduce load.
 
@@ -59,7 +59,7 @@ Then a real reader run. The example from [part 5]({{ site.baseurl }}{% post_url 
 
 ## What this does not show
 
-The fixes are tested by mutation, not by agents. No trial has yet shown that agents behave differently because a removed requirement now asks, or because the answers file is frozen. The fresh readers are not measured on seeded defects; the 22-second run is one example with a defect we planted. Each claim in this post links to its record, and those records say the same.
+The fixes are tested by mutation, not by agents. No trial has yet shown that agents behave differently because a removed requirement now asks, or because the answers file is frozen. The fresh readers are not measured on seeded defects; the 22-second run is one example with a defect we planted. Each claim in this post is backed by its record, and those records say the same.
 
 [Part 15]({{ site.baseurl }}{% post_url 2026-11-20-code-mode-closes %}) runs the same audit on the code mode, and closes eight more routes.
 

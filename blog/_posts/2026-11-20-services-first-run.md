@@ -52,7 +52,7 @@ Interfaces are the standing zero: no publish, no refinement, no composition call
 
 Frozen scores: run43 `b0164b4e…`.
 
-*Series note: this post extends the series past its planned 21 parts. Numbering, the series README, and the index update are the owner's call.*
+*Series note (2026-12-04): numbering has since settled at 35 parts with the hub index and the freeze; this note replaces the 21-part planning note.*
 
 *Series note (2026-12-02): "queues and replicas stayed dark" and the standing zero on interfaces predate two arrivals: skeleton INSTANCE of queue/replica platform modules, and review covering interface-only changes including deletion.*
 

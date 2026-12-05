@@ -32,7 +32,7 @@ date: 2026-11-11
 ## How to use each
 
 - *Harness²:* clone the repo, define your task and its scoring, run the loop, adopt the harness that scores. Best for: squeezing agent performance on repeated task families where you can measure outcomes.
-- *deixon:* install the wheel, open an agent session, and run verify-then-guard on the code that must not break. Best for in a pilot: checking properties of concurrent, stateful systems and pinning them.
+- *deixon:* install the wheel, open an agent session, and run verify-then-guard on the code that must not break. Best in a pilot for: checking properties of concurrent, stateful systems and pinning them.
 
 They stack in that order: Harness²-optimize the coding agent, then deixon-verify its output with fixed, non-self-modifying gates. The optimizer tunes the worker; the grader holds the rubric fixed.
 

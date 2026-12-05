@@ -33,7 +33,7 @@ date: 2026-11-11
 ## How to use each
 
 - *Specula:* point it at a codebase (a research system; follow its repo's setup), get back reproduced concurrency bugs as timed tests. Best for: auditing unfamiliar concurrent code fast.
-- *deixon:* install the wheel, open an agent session with the server enabled, and start from prose (new system), a feature description, or a codebase. Best for in a pilot: building with guardrails from day one, or auditing with the verdicts pinned afterwards.
+- *deixon:* install the wheel, open an agent session with the server enabled, and start from prose (new system), a feature description, or a codebase. Best in a pilot for: building with guardrails from day one, or auditing with the verdicts pinned afterwards.
 
 Use both when auditing: Specula's breadth for the first sweep, deixon's depth — composition, goldens, the separate structural track — for what matters.
 

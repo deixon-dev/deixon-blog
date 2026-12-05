@@ -94,6 +94,8 @@ Beyond the cleanroom, 13 more projects:
 | [kafkajs](https://github.com/tulios/kafkajs) | directed Node end-to-end (N3) + recall bench | recall 1/9 (K07@12); 14 proposals at HEAD |
 | [fastify](https://github.com/fastify/fastify) | directed Node end-to-end (N3) | 0 proposals at HEAD (hook lifecycle, no await-RMW) |
 
+Parenthetical codes (J3b, H, G3c, G3d, N3) label the directed trial wave each row ran under; finding IDs read P01@2 as finding 01 proposed at rank 2.
+
 Directed waves and instrument variants revisit projects already counted. That is the extent: 70 projects, four languages.
 
 ## The funnel: where precision actually lives
