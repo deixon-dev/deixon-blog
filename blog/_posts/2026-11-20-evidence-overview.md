@@ -108,7 +108,7 @@ The misses are records, not conjectures. Labelled-fix recall at depth runs from 
 
 ## Smaller runs, same discipline
 
-Two instrument experiments on the same sshd/celery trees: prompt+gate authoring held 2 of 2 filed, both judged real blind, and the severity-reserve slot (a slot reserved for severe findings) engaged friction-free but picked at 2/4 precision, so it stays opt-in. The tool's own repository guard stands at 598 post-commit reviews with zero `BLOCKING` as of 2026-11-21 — and three runs that errored instead of verdicting, counted here, not hidden.
+Two instrument experiments on the same sshd/celery trees: prompt+gate authoring held 2 of 2 filed, both judged real blind, and the severity-reserve slot (a slot reserved for severe findings) engaged friction-free but picked at 2/4 precision, so it stays opt-in. The tool's own repository guard stands at 598 post-commit reviews with zero `BLOCKING` as of 2026-11-21 — advisory on every commit, against golden specs stale since 0.2.0 with one refuted property still pinned (no top-3 specs, no merge gate; refresh pending) — and three runs that errored instead of verdicting, counted here, not hidden.
 
 ## How to read the next posts
 

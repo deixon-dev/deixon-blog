@@ -7,7 +7,7 @@ deixon (Ancient Greek **δεῖξον**, *"show!"*, said DAYK-son) is lightweigh
 
 The worked examples' evidence (the pool, kombu and engine-spike files) is in [this blog's repository](https://github.com/deixon-dev/deixon-blog/tree/main/evidence). The benchmark and run records behind the evaluation posts are kept privately; ask the author for access.
 
-Stage: proof of concept / pilot. The tool has not been deployed to any production system; the evidence in this series comes from benchmark runs on open-source code, a constructed greenfield run, and the tool guarding its own repository.
+Stage: working pre-release, not yet deployed. The tool has not been deployed to any production system — but it works as documented, at the grades this series states; the evidence in this series comes from internal runs on open-source code, a constructed greenfield run, and the tool guarding its own repository (advisory on every commit, against golden specs stale since 0.2.0 — refresh pending).
 
 This series walks through the idea, five worked examples, the landscape, the trust point, three deep comparisons, the conversation, the evidence arc, and six 0.5.0 follow-ups:
 
