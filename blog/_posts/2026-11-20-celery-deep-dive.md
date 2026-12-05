@@ -82,7 +82,7 @@ A stale expired entry therefore triggers the eviction of a live unexpired item �
 
 ## The misses on the same trees
 
-Celery blanked FR2's fix-matching entirely (sshd's mirror image): the hub unlocked-add, both Redis defects, and the autoscale desync matched nowhere in eight packets. FR3's greenlet-drainer hang went 0 for 4. The pattern is systematic, and it matches the kombu/huey run's recall-zero autopsy (run 15): broker-bound state the ranking step never surfaces, event-loop and greenlet shapes it frames as threads, a GC-finalizer re-entrancy no detector covers. Two near-misses sharpen the other edge: a top-50 tester skipped the rank-2 slice covering its labelled fix as weaker, and a full-read survivor covering its labelled fix sat at judgement place 41 of 77, below the bar. Kept but unmodelled — the bar buries keeps, and the record keeps the burials.
+Celery blanked FR2's fix-matching entirely (sshd's mirror image): the hub unlocked-add, both Redis defects, and the autoscale desync matched nowhere in eight packets. FR3's greenlet-drainer hang went 0 for 4. The pattern is systematic, and it matches the kombu/huey run's recall-zero autopsy (run 15): broker-bound state the ranking step never surfaces, event-loop and greenlet shapes it frames as threads, a GC-finalizer re-entrancy no detector covers. Two near-misses sharpen the other edge: a top-50 tester skipped the rank-2 slice covering its labelled fix as weaker, and a full-read survivor covering its labelled fix sat at judgement place 41 of 77, below the bar. Kept but unmodelled — the bar buries [keeps]({{ site.baseurl }}/#glossary), and the record keeps the burials.
 
 ## Twenty-three posts in
 

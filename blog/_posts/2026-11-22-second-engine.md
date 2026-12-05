@@ -25,7 +25,7 @@ and step check in about a second at Max=3 and at Max=10^9 alike.
 ## The adoption rule
 
 TLC stays the default everywhere. Apalache engages two ways: automatic
-escalation when TLC times out on a spec carrying Snowcat `@type`
+escalation when TLC times out on a spec carrying [Snowcat]({{ site.baseurl }}/#glossary) `@type`
 annotations, or explicit request (`backend="apalache"` on `module_check`,
 with `apalache_length` and `apalache_timeout` budgets). The constant
 initializer generates mechanically from the bound configuration; the
@@ -40,7 +40,7 @@ even dressed as a hold.
 ## The handoff proof
 
 An adopted violation still has to survive confirmation, which walks
-TLC-shaped traces. So the adapter converts Apalache's ITF trace to the
+TLC-shaped traces. So the adapter converts Apalache's [ITF]({{ site.baseurl }}/#glossary) trace to the
 same step list the checker consumes: values rendered as TLA literals,
 threads attributed by program-counter delta, actions matched against
 primed-variable frames expanded through `INSTANCE` calls — and any
@@ -73,7 +73,7 @@ re-proof. Temporal properties and deadlock are out of scope for this
 path; liveness stays with TLC. Annotations were measured on small
 specs; the block-placement footgun (types floating above the keyword
 are silently ignored) is documented, linted later. Escalation re-runs
-on confirmation, so a deep timeout gets paid twice. And z3 rides along
+on confirmation, so a deep timeout gets paid twice. And [z3]({{ site.baseurl }}/#glossary) rides along
 as a soft dependency — probed at use, never at install.
 
 What changes for users: nothing, unless a slice times out. Then

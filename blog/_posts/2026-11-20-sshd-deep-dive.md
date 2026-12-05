@@ -23,7 +23,7 @@ The window is three spans. The field is plain (`AbstractSession.java:163`):
 protected KeyExchange kex;
 ```
 
-The state flips to RUN before the field is assigned — `doKexNegotiation` CASes at line 891 and queues the actual initialization as a future listener (lines 918–928), which runs `performKexNegotiation` and only there assigns and inits `kex` (lines 948–949). And the message handler validates the state but not the field (`handleKexMessage`, lines 767–771):
+The state flips to RUN before the field is assigned — `doKexNegotiation` [CASes]({{ site.baseurl }}/#glossary) at line 891 and queues the actual initialization as a future listener (lines 918–928), which runs `performKexNegotiation` and only there assigns and inits `kex` (lines 948–949). And the message handler validates the state but not the field (`handleKexMessage`, lines 767–771):
 
 ```java
 protected void handleKexMessage(int cmd, Buffer buffer) throws Exception {

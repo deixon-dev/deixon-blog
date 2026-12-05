@@ -46,3 +46,18 @@ Read it as a funnel — five stages, in order. Part numbers are frozen: new post
 - **vacuous** — true for no reason (an empty check passing). First used in [part 6]({{ site.baseurl }}{% post_url 2026-11-18-specula-deep-dive %}).
 - **claim groups / subclaims** — findings clustered into groups; subclaims are the individually judged parts. First used in [part 22]({{ site.baseurl }}{% post_url 2026-11-20-sshd-deep-dive %}).
 - **spurious** — an apparent violation produced by the abstraction rather than the code (e.g. thread symmetry yielding a liveness counterexample the code can't follow); refuted on confirmation. First used in [part 3]({{ site.baseurl }}{% post_url 2026-11-11-greenfield-pool %}).
+- **GIL** — Python's Global Interpreter Lock: only one thread runs Python code at a time, so switches happen at defined points. First used in [part 7]({{ site.baseurl }}{% post_url 2026-11-19-imandra-deep-dive %}).
+- **FYI** — a verdict category covering drifted and vanished slices only; fixes surface in change review instead. First used in [part 12]({{ site.baseurl }}{% post_url 2026-11-15-drift-kombu-hikari %}).
+- **keeps / kept** — findings kept by the bar but left unmodelled; the record keeps the burials. First used in [part 23]({{ site.baseurl }}{% post_url 2026-11-20-celery-deep-dive %}).
+- **TOCTOU** — time-of-check-time-of-use: a race between checking a condition and acting on it. First used in [part 27]({{ site.baseurl }}{% post_url 2026-11-20-services-first-run %}).
+- **happens-before** — the ordering relation between events in concurrent executions: one event necessarily precedes another. First used in [part 33]({{ site.baseurl }}{% post_url 2026-12-02-lean-proof-gaps %}).
+- **over-approximated** — a model covering more behaviors than the code admits: sound, but possibly spurious. First used in [part 33]({{ site.baseurl }}{% post_url 2026-12-02-lean-proof-gaps %}).
+- **TypeOK** — the standard TLA+ invariant name for "every variable holds a well-shaped value". First used in [part 16]({{ site.baseurl }}{% post_url 2026-11-30-verification-gates %}).
+- **CAS** — compare-and-swap: an atomic read-modify-write primitive. First used in [part 22]({{ site.baseurl }}{% post_url 2026-11-20-sshd-deep-dive %}).
+- **tree-sitter** — an incremental parsing library; deixon uses pinned grammars for JS/TS extraction. First used in [part 28]({{ site.baseurl }}{% post_url 2026-11-20-structural-verdicts %}).
+- **LiteLLM** — a library unifying LLM API calls; one of the judge backends. First used in [part 19]({{ site.baseurl }}{% post_url 2026-11-30-judge-backends %}).
+- **Snowcat** — the TLA+ type checker behind `@type` annotations; a spec it rejects is the caller's problem. First used in [part 20]({{ site.baseurl }}{% post_url 2026-11-22-second-engine %}).
+- **ITF** — Informal Trace Format: Apalache's JSON trace format, converted to TLC-shaped step lists. First used in [part 20]({{ site.baseurl }}{% post_url 2026-11-22-second-engine %}).
+- **z3** — an SMT solver (Microsoft Research); a soft dependency, probed at use, never at install. First used in [part 20]({{ site.baseurl }}{% post_url 2026-11-22-second-engine %}).
+- **κ (kappa)** — chance-corrected agreement between labellers: 1 is perfect, 0 is chance. First used in [part 3]({{ site.baseurl }}{% post_url 2026-11-11-greenfield-pool %}).
+- **locksets** — the set of locks held at a program point; slice-ranking evidence. First used in [part 13]({{ site.baseurl }}{% post_url 2026-11-17-slices %}).

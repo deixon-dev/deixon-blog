@@ -17,7 +17,7 @@ A spec that nothing re-checks is documentation with delusions. The tool pins eve
 
 The setup is real. HikariCP's connection pool had a race on its statement list, fixed upstream as issue #591: at HEAD, `trackStatement`, `untrackStatement`, and `closeStatements` are all `synchronized` on the connection. The golden property, `FastListTracked`, models the two sharing callers — each step carrying a `@code` tag naming the function that shares the instance (`ProxyConnection.trackStatement`, `untrackStatement`). The tagging was learned the hard way: a variant tagged at the container instead confirmed falsely on the fixed code.
 
-The golden's meaning at approval: the defect is *refuted* on this code — the fix holds, and the baseline guards against the bug coming back. (Goldens on still-broken code mean the opposite: they record open findings. A fix shows as silence in the gate — `golden_run` emits no item for one, since FYI covers only drifted and vanished slices — and surfaces instead in the change review, as a restore. The record states both semantics plainly.)
+The golden's meaning at approval: the defect is *refuted* on this code — the fix holds, and the baseline guards against the bug coming back. (Goldens on still-broken code mean the opposite: they record open findings. A fix shows as silence in the gate — `golden_run` emits no item for one, since [FYI]({{ site.baseurl }}/#glossary) covers only drifted and vanished slices — and surfaces instead in the change review, as a restore. The record states both semantics plainly.)
 
 Then the probe: a throwaway commit, since deleted, that removed `synchronized` from `trackStatement` — un-fixing #591. Run the gate over base versus probe:
 

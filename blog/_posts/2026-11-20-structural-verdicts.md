@@ -27,7 +27,7 @@ The same round evaluated the ladder's gate: six hand models over the two reals p
 
 With labels frozen, three generation fences shipped against them: merged-only groups, single-writer pairs, and doc/shape claims with no co-write evidence now score quarter. Both reals stayed eligible; precision moved 2/19 to 2/10 — every preregistered target hit exactly.
 
-Then the miss, reported as data: mechanical extraction of `Op_` bodies from method code is verified-correct (every mismatch demotes to a hand stub, never a wrong op) but covers ~3% of methods on real trees and 0% on the triage classes — real methods call helpers, loop, and await. Hand model-writing stays the bottleneck; no unsound widening was attempted to chase the coverage number. Mechanical extraction has since extended to Java, Go, and JS/TS through pinned tree-sitter grammars — verified-correct, coverage unchanged — so the bottleneck stands.
+Then the miss, reported as data: mechanical extraction of `Op_` bodies from method code is verified-correct (every mismatch demotes to a hand stub, never a wrong op) but covers ~3% of methods on real trees and 0% on the triage classes — real methods call helpers, loop, and await. Hand model-writing stays the bottleneck; no unsound widening was attempted to chase the coverage number. Mechanical extraction has since extended to Java, Go, and JS/TS through pinned [tree-sitter]({{ site.baseurl }}/#glossary) grammars — verified-correct, coverage unchanged — so the bottleneck stands.
 
 ## Corners, a blind run, and the scale verdict
 

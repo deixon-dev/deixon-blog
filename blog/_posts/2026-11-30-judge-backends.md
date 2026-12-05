@@ -19,7 +19,7 @@ Each judgement the engine needs becomes a judge call (`src/deixon_engine/judge/_
 
 - `hand-back` returns the brief to the person's agent, as today. Always available, the default, needing no key.
 - `command` runs the person's agent CLI (`DEIXON_JUDGE_COMMAND`, else the readers' alias `DEIXON_READER_COMMAND`) in a new empty folder with only the brief. A mistyped command refuses loudly rather than silently disabling itself.
-- `api` calls the provider named in the policy through the LiteLLM judge extra (minimum 1.111) with the person's key. The key itself never sits in config or env: `DEIXON_JUDGE_KEY` names a file holding it, read fresh per call, never logged, recorded, or echoed — and scrubbed out of any provider error before it is reported.
+- `api` calls the provider named in the policy through the [LiteLLM]({{ site.baseurl }}/#glossary) judge extra (minimum 1.111) with the person's key. The key itself never sits in config or env: `DEIXON_JUDGE_KEY` names a file holding it, read fresh per call, never logged, recorded, or echoed — and scrubbed out of any provider error before it is reported.
 
 One call, one backend order, tried in turn. Sampling controls (`temperature`, `seed`) ride per call only: the api backend passes set values through and omits unset ones, the command backend cannot honor them (the caller's command owns sampling), and there are deliberately no policy defaults — variance is each caller's tactic, not a project constraint.
 
