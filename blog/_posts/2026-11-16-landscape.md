@@ -27,9 +27,9 @@ Where deixon stands, then: an engine that checks behavior the way Turing framed 
 
 [Specula](https://www.aiinsiders.net/article/speculas-bug-hunting-agent-impresses-a-reviewer-but-not) (August 2026) is the nearest thing to deixon's from-code door: an agentic system that writes TLA+ specifications from code, validates them against observed traces, model-checks for concurrency bugs, and reproduces every confirmed bug as a timed integration test. Applied to slices of 48 concurrent and distributed systems — MongoDB, etcd, SONiC, libgomp among them — it surfaced 249 bugs, 207 previously unknown, across seven languages, at a median $57 in tokens per system.
 
-Same core loop, same checker, and the same rule that a counterexample must fit the real code — though Specula demands a reproducing test, and deixon a static confirmation. The informative part is where the two designs diverge, because reviewer Murat Demirbas's [objections to Specula](https://muratbuffalo.blogspot.com/2026/08/specula-scaling-formal-specifications.html) — on his Metadata blog — read like deixon's requirements list:
+Same core loop, same checker, and the same rule that a counterexample must fit the real code — though Specula demands a reproducing test, and deixon a static confirmation. The informative part is where the two designs diverge, because reviewer [Murat Demirbas's](https://muratbuffalo.blogspot.com/2026/08/specula-scaling-formal-specifications.html) [objections to Specula](https://muratbuffalo.blogspot.com/2026/08/specula-scaling-formal-specifications.html) — on his Metadata blog — read like deixon's requirements list:
 
-- *Circularity.* 87% of Specula's invariants come from the implementation code and its comments, risking encoding an existing bug as intended behavior. Deixon's greenfield door answers by deriving specs from prose plus interview — independent of any code — and its from-code door adds falsification controls (mutants that must violate, controls that must pass) so a vacuous model can't survive.
+- *Circularity.* 87% of Specula's invariants come from the implementation code and its comments, risking encoding an existing bug as intended behavior. Deixon's greenfield door answers by deriving specs from prose plus interview — independent of any code — and its from-code door adds falsification controls (mutants that must trip the check, a control run that must pass) so a vacuous model can't survive.
 - *Composition.* Specula builds one model per module and mocks the interactions rather than reasoning about the whole system. Deixon composes module specs through published, version-pinned interfaces, re-checking clients when an interface changes.
 
 Specula proves the from-code loop works at scale; deixon's wager is that the loop needs the two things Specula leaves out — independent requirements and composition — plus a second checker (Alloy) and tripwires afterwards. Closest kin, honest differences.
@@ -58,7 +58,7 @@ They stack rather than compete: SDD upstream (intent → plan → code), deixon 
 
 [The Elephant-Goldfish Model](https://github.com/google/elephant-goldfish-model) (EGM; Google, open-sourced in
 [October 2026](https://opensource.googleblog.com/2026/10/introducing-elephant-goldfish-model-plugin.html), Apache 2.0)
-grew out of Dave Rensin's essay
+grew out of [Dave Rensin's](https://research.google/pubs/elephants-goldfish-and-the-new-golden-age-of-software-engineering/) essay
 [*Elephants, Goldfish and the New Golden Age of Software Engineering*](https://research.google/pubs/elephants-goldfish-and-the-new-golden-age-of-software-engineering/).
 Its tagline is *"Design with an elephant. Review with a goldfish."* It is a plugin for coding agents:
 - **The Elephant** is a long conversation in which the person and an agent build up context and write a design doc
@@ -125,7 +125,7 @@ The two layers also meet in the middle. When a reviewer writes "this races with 
 
 ## Intent Lab: fellow TLA+ travelers
 
-[Intent Lab](https://intentlab.ai/) (Yangqing Jia's team) builds an autonomous "fleet" that turns rough human intent into production systems. Notably, it uses TLA+ to build mission-critical infrastructure like their Agent FS filesystem, checking millions of states and working to ensure the TLA+-to-Rust/C conversion doesn't weaken end-to-end correctness.
+[Intent Lab](https://intentlab.ai/) ([Yangqing Jia's](https://intentlab.ai/) team) builds an autonomous "fleet" that turns rough human intent into production systems. Notably, it uses TLA+ to build mission-critical infrastructure like their Agent FS filesystem, checking millions of states and working to ensure the TLA+-to-Rust/C conversion doesn't weaken end-to-end correctness.
 
 This is convergent evolution, and the series takes it as corroboration: a frontier lab, aiming at full autonomy, independently lands on TLA+ as the load-bearing verification for the parts that must not break. The difference is product shape: Intent Lab wields TLA+ inside a system-building fleet; deixon packages the verification half — interview to spec to guardrail — as the tool itself, usable on systems the fleet didn't build. Same checker, different seat at the table.
 

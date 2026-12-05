@@ -44,7 +44,7 @@ TLC-shaped traces. So the adapter converts Apalache's ITF trace to the
 same step list the checker consumes: values rendered as TLA literals,
 threads attributed by program-counter delta, actions matched against
 primed-variable frames expanded through `INSTANCE` calls — and any
-ambiguity refuses instead of guessing. On the shop inventory's lost
+ambiguity refuses instead of guessing. In plain words: values are printed in TLA+ syntax, threads are told apart by whose program counter moved, and actions are matched against after-state (primed-variable) patterns, including patterns reused from other modules (`INSTANCE`). On the shop inventory's lost
 update, the converted trace matches TLC's step for step: Read(1),
 Read(2), Write(1), Write(2), identical changed sets. Both traces are in
 the drawer; the compared step lists are in the design report.
@@ -59,10 +59,11 @@ initial-state snapshots instead of traces — verdicts without a story,
 one runner feature away from usable. Tamarin proved secrecy and
 injective agreement on an SSH key-exchange model the agent authored —
 methods only, no verdicts about any real codebase. History checkers
-work and a TLA+-derived oracle bridge is feasible pending one
-annotation convention. Capacity needs no tool at all: bounded
-counters, explicit loss actions, and exact conservation ghosts, all
-checked through the standard path. Each verdict below links its report.
+(verdicts from recorded histories) work, and a bridge using TLA+
+verdicts as a test oracle is feasible pending one annotation
+convention. Capacity needs no tool at all: bounded counters, explicit
+loss actions, and exact conservation ghosts (ghost variables tracking
+what must be conserved), all checked through the standard path. Each verdict is backed by its report in the run records.
 
 ## Limits, stated plainly
 

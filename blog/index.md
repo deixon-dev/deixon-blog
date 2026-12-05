@@ -45,3 +45,4 @@ Read it as a funnel — five stages, in order. Part numbers are frozen: new post
 - **owed debt** — known gaps named in the open instead of hidden. First used in [part 4]({{ site.baseurl }}{% post_url 2026-11-20-how-to-talk %}).
 - **vacuous** — true for no reason (an empty check passing). First used in [part 6]({{ site.baseurl }}{% post_url 2026-11-18-specula-deep-dive %}).
 - **claim groups / subclaims** — findings clustered into groups; subclaims are the individually judged parts. First used in [part 22]({{ site.baseurl }}{% post_url 2026-11-20-sshd-deep-dive %}).
+- **spurious** — an apparent violation produced by the abstraction rather than the code (e.g. thread symmetry yielding a liveness counterexample the code can't follow); refuted on confirmation. First used in [part 3]({{ site.baseurl }}{% post_url 2026-11-11-greenfield-pool %}).
