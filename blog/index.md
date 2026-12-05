@@ -25,3 +25,23 @@ Read it as a funnel — five stages, in order. Part numbers are frozen: new post
 - **adjudication** — independent re-judgment of each claimed finding against its evidence. Explained in [part 21]({{ site.baseurl }}{% post_url 2026-11-20-evidence-overview %}).
 - **EGM** — the Elephant-Goldfish Model, a model judge used as a comparison point. Explained in [part 5]({{ site.baseurl }}{% post_url 2026-11-16-landscape %}).
 - **SDD** — spec-driven development: specs in Spec Kit, Kiro, or OpenSpec format, ingested as greenfield input. Explained in [part 31]({{ site.baseurl }}{% post_url 2026-12-02-greenfield-inputs %}).
+- **Alloy** — a relational modeling language and analyzer; deixon uses it for structural (shape) properties. Explained in [part 2]({{ site.baseurl }}{% post_url 2026-11-10-how-it-works %}).
+- **TLA+** — a temporal specification language for concurrent systems. Explained in [part 2]({{ site.baseurl }}{% post_url 2026-11-10-how-it-works %}).
+- **TLC** — the TLA+ model checker: explores reachable states for violations. First used in [part 2]({{ site.baseurl }}{% post_url 2026-11-10-how-it-works %}).
+- **counterexample** — a concrete trace or snapshot the checker produces showing a property failing. First used in [part 1]({{ site.baseurl }}{% post_url 2026-11-09-what-tests-cannot-see %}).
+- **slices** — one behavior plus the state it owns: the unit deixon models and checks. Explained in [part 13]({{ site.baseurl }}{% post_url 2026-11-17-slices %}).
+- **MCP** — Model Context Protocol; deixon ships as an MCP server with no shell. Detailed in [part 30]({{ site.baseurl }}{% post_url 2026-11-30-mcp-only-deployment %}).
+- **gates** — checks that refuse to proceed on failure (BLOCKING/PASS verdicts), distinct from advisory warnings. First used in [part 2]({{ site.baseurl }}{% post_url 2026-11-10-how-it-works %}).
+- **guardrails / guard** — pinned properties plus checks that stand watch over later changes; development-time guards, not runtime constraints. First used in [part 1]({{ site.baseurl }}{% post_url 2026-11-09-what-tests-cannot-see %}).
+- **SAT** — satisfiability solving: deciding whether logical constraints admit a solution. First used in [part 5]({{ site.baseurl }}{% post_url 2026-11-16-landscape %}).
+- **SMT** — satisfiability modulo theories: SAT extended with background theories (arithmetic, arrays). First used in [part 5]({{ site.baseurl }}{% post_url 2026-11-16-landscape %}).
+- **screen / screening** — the human-review shortlist: top-ranked proposals a tester actually examines. Explained in [part 13]({{ site.baseurl }}{% post_url 2026-11-17-slices %}).
+- **own / open (matches)** — an own match hits the packet's labelled fix; an open match hits another known fix. Explained in [part 21]({{ site.baseurl }}{% post_url 2026-11-20-evidence-overview %}).
+- **packet** — one evaluation tree plus brief handed to a tester session. Explained in [part 21]({{ site.baseurl }}{% post_url 2026-11-20-evidence-overview %}).
+- **verdicts** — bug: confirmed against the real code; deterministic defect: reproducible single-threaded, not an ordering issue; structural defect: shape violation found by Alloy; model-level finding: holds in the model only, unconfirmed. Used in [part 7]({{ site.baseurl }}{% post_url 2026-11-19-imandra-deep-dive %}).
+- **fairness** — assumptions about scheduled threads getting turns (strong vs weak). First used in [part 3]({{ site.baseurl }}{% post_url 2026-11-11-greenfield-pool %}).
+- **liveness / safety** — safety: nothing bad ever happens; liveness: something good eventually happens. First used in [part 3]({{ site.baseurl }}{% post_url 2026-11-11-greenfield-pool %}).
+- **blinded** — run without labels or answers visible (testers, matchers, adjudicators). First used in [part 1]({{ site.baseurl }}{% post_url 2026-11-09-what-tests-cannot-see %}).
+- **owed debt** — known gaps named in the open instead of hidden. First used in [part 4]({{ site.baseurl }}{% post_url 2026-11-20-how-to-talk %}).
+- **vacuous** — true for no reason (an empty check passing). First used in [part 6]({{ site.baseurl }}{% post_url 2026-11-18-specula-deep-dive %}).
+- **claim groups / subclaims** — findings clustered into groups; subclaims are the individually judged parts. First used in [part 22]({{ site.baseurl }}{% post_url 2026-11-20-sshd-deep-dive %}).

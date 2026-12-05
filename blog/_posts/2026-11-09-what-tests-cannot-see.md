@@ -7,7 +7,7 @@ part: 1
 date: 2026-11-09
 ---
 
-*Part 1 of 35 in a series on deixon (Greek δεῖξον, "show!", said DAYK-son), a tool that turns requirements or code into checkable Alloy and TLA+ guardrails. Every example links to its evidence.*
+*Part 1 of 35 in a series on deixon (Greek δεῖξον, "show!", said DAYK-son), a tool that turns requirements or code into checkable [Alloy]({{ site.baseurl }}/#glossary) and [TLA+]({{ site.baseurl }}/#glossary) [guardrails]({{ site.baseurl }}/#glossary). Every example links to its evidence.*
 
 *Needs: nothing — start here. The idea in plain words.*
 
@@ -20,7 +20,7 @@ That is the gap this series is about. Tests check *instances*: this input, this 
 
 The industry's answer has mostly been *more instances*: more tests, stress runs, fuzzers, chaos engineering. All of them sample. The alternative is to stop sampling and start *exhausting*: write down what the system may do as a precise model, then check every reachable state of that model, at small scope, by machine. A model checker does not run your code three thousand times. It examines every interleaving the model allows — tens of thousands of states in seconds — and either proves the property holds within the bound or hands you the exact trace that breaks it.
 
-That is what deixon does, and this series shows it working. The tool takes requirements in plain prose, or existing code, and builds two kinds of model behind the scenes: an Alloy model of the system's *shapes* (what states are legal) and a TLA+ model of its *behavior* (what interleavings are possible). It checks both, confirms each counterexample against the real code, and then keeps the models as guardrails: every later change is re-checked against them, and a change that breaks a guarded property is flagged at review time.
+That is what deixon does, and this series shows it working. The tool takes requirements in plain prose, or existing code, and builds two kinds of model behind the scenes: an Alloy model of the system's *shapes* (what states are legal) and a TLA+ model of its *behavior* (what interleavings are possible). It checks both, confirms each [counterexample]({{ site.baseurl }}/#glossary) against the real code, and then keeps the models as guardrails: every later change is re-checked against them, and a change that breaks a guarded property is flagged at review time.
 
 Five worked examples follow, each with its evidence in this repository:
 
@@ -30,7 +30,7 @@ Five worked examples follow, each with its evidence in this repository:
 - [The pool that overfilled]({{ site.baseurl }}{% post_url 2026-11-14-structural-kombu %}) — a race through the structural lens: an Alloy counterexample you can read as a snapshot instead of a trace.
 - [The guard that fires]({{ site.baseurl }}{% post_url 2026-11-15-drift-kombu-hikari %}) — two changes that break guarded properties, one temporal and one structural, both caught at review time.
 
-Before those, the next post walks through [how the tool works]({{ site.baseurl }}{% post_url 2026-11-10-how-it-works %}): the two checkers, the loop around them, and the methodology that keeps the tool honest — blinded testers, preregistered predictions, and a rule that nothing is called a bug until it reproduces on real code. In reading order the series runs as a funnel: try it (posts 3–4), [the landscape]({{ site.baseurl }}{% post_url 2026-11-16-landscape %}) (post 5: Specula, vericoding, Imandra, and the rest) with deep comparisons (posts 6–8), worked examples (posts 9–12), gates (posts 14–20), the evidence drawer (posts 21–28), and advanced posts (29–35).
+Before those, the next post walks through [how the tool works]({{ site.baseurl }}{% post_url 2026-11-10-how-it-works %}): the two checkers, the loop around them, and the methodology that keeps the tool honest — [blinded]({{ site.baseurl }}/#glossary) testers, [preregistered]({{ site.baseurl }}/#glossary) predictions, and a rule that nothing is called a bug until it reproduces on real code. In reading order the series runs as a funnel: try it (posts 3–4), [the landscape]({{ site.baseurl }}{% post_url 2026-11-16-landscape %}) (post 5: Specula, vericoding, Imandra, and the rest) with deep comparisons (posts 6–8), worked examples (posts 9–12), gates (posts 14–20), the evidence drawer (posts 21–28), and advanced posts (29–35).
 
 Two posts to know by name: [slices]({{ site.baseurl }}{% post_url 2026-11-17-slices %}) (post 13, the trust point — what gets checked and how to watch the gaps) and [the evidence overview]({{ site.baseurl }}{% post_url 2026-11-20-evidence-overview %}) (post 21, every run calibrated with its numbers).
 

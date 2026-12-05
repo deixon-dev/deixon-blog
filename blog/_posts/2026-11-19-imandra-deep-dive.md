@@ -24,7 +24,7 @@ date: 2026-11-11
 
 ## Differences
 
-- **Answers vs verdicts.** CodeLogician answers semantic questions ("what does this code do at this boundary?"). Deixon returns verdicts: bug / deterministic defect / structural defect / model-level finding, each with its confirmation and evidence bar — and then pins goldens that warn on future changes through an advisory pre-push hook, blocking only when `golden_run` is asked with `gate` set. Consultation versus tripwire.
+- **Answers vs verdicts.** CodeLogician answers semantic questions ("what does this code do at this boundary?"). Deixon returns [verdicts]({{ site.baseurl }}/#glossary): bug / deterministic defect / structural defect / model-level finding, each with its confirmation and evidence bar — and then pins goldens that warn on future changes through an advisory pre-push hook, blocking only when `golden_run` is asked with `gate` set. Consultation versus tripwire.
 - **Breadth vs specialization.** Imandra reasons about program logic broadly — types, states, relations, control flow. Deixon specializes in two defect families (temporal, structural) and goes deep: fairness conditions, GIL switch windows, composition interfaces.
 - **Question-asking vs gatekeeping.** Imandra's loop centers on the model answering well; deixon's loop centers on the model being *falsifiable* — mutants must violate, controls must pass, unrefuted properties ship nothing.
 - **After the answer.** A CodeLogician session ends with understanding. A deixon run ends with artifacts that keep working: pinned properties, change guards, scenario digests. Understanding is the input; enforcement is the output.

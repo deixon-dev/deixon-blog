@@ -18,7 +18,7 @@ if self.limit and len(self._dirty) >= self.limit:
     raise self.LimitExceeded(self.limit)
 ```
 
-…but `_dirty.add` happens later, in `acquire` (line 99), with no lock in between. With `limit=1`, two threads can both pass the check before either adds: each creates and takes a resource, and the pool holds 2 against a limit of 1. The temporal packet confirmed it as a real race (the evaluation also reproduced it on the running code; deixon itself never runs code) — and, just as telling, confirmed the neighboring property *clean*: each resource still goes to exactly one holder. The defect is the limit, not double-checkout.
+…but `_dirty.add` happens later, in `acquire` (line 99), with no lock in between. With `limit=1`, two threads can both pass the check before either adds: each creates and takes a resource, and the pool holds 2 against a limit of 1. The temporal [packet]({{ site.baseurl }}/#glossary) confirmed it as a real race (the evaluation also reproduced it on the running code; deixon itself never runs code) — and, just as telling, confirmed the neighboring property *clean*: each resource still goes to exactly one holder. The defect is the limit, not double-checkout.
 
 A later pilot asked whether Alloy could mirror that verdict structurally. It could — `NoOverLimit` counterexample, `NoDoubleHold` holds, no disagreement with TLA+ anywhere both checkers spoke. But the pilot's model texts lived in `/tmp` and were never committed. The record quotes the outcomes; the models themselves are gone. That gap bothered the author enough to repair it for this post: what follows is a regeneration with today's skeleton generator, committed beside the post.
 

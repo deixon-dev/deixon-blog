@@ -52,7 +52,7 @@ A disclosure: the envelope's first version checked signatures only on the tool p
 Signatures stop forgery. They don't stop shortcuts that need no lie, such as an agent deleting a requirement it
 couldn't model. [Part 14]({{ site.baseurl }}{% post_url 2026-11-20-gate-audit %}) audits every gate for those shortcuts and closes four.
 
-The general version, worth memorizing: an `@req` gap means a requirement is modeled nowhere — point at its behavior. A `breaks:` verdict means read the counterexample before touching code. Owed debt is named, not hidden. And "no open questions" is a gate, not a suggestion — skipped questions return, they don't evaporate.
+The general version, worth memorizing: an `@req` gap means a requirement is modeled nowhere — point at its behavior. A `breaks:` verdict means read the counterexample before touching code. [Owed debt]({{ site.baseurl }}/#glossary) is named, not hidden. And "no open questions" is a gate, not a suggestion — skipped questions return, they don't evaporate.
 
 ## The series, in one paragraph
 
