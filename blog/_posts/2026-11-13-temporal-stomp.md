@@ -28,7 +28,7 @@ The receiver, in `Connection.__notify`, acquires the condition, notifies, releas
 
 If the woken sender reacquires the lock and re-checks the dict inside that window, it finds no receipt and waits again. Nothing ever notifies it. `send()` blocks forever — unless some later, unrelated receipt frame happens to arrive and wake it by accident.
 
-The TLA+ model of the slice found the interleaving; the confirmation step checked it against the code. With the GIL, a thread switch is possible in that window: `release()` is a C call, and the receiver can be switched out when it returns, before line 668. GIL-reachable, not free-threaded-only.
+The TLA+ model of the slice found the interleaving; the confirmation step checked it against the code. With the GIL, a thread switch is possible in that window: `release()` is a C call, and the receiver can be switched out when it returns, before line 668. GIL-reachable, not free-threaded-only (no-GIL builds).
 
 ## The match
 

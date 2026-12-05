@@ -13,7 +13,7 @@ date: 2026-11-10
 
 ## Four doors into one workflow
 
-The tool meets you where you are. There are four ways to start, one question asked once per project ("What are we doing?"), and every door opens onto the same workflow: requirements and specs, a hand-off the coding agent sees, a drift check, resolution with you, and a golden copy of curated properties that guards every later change.
+The tool meets you where you are. There are four ways to start, one question asked once per project ("What are we doing?"), and every door opens onto the same workflow: requirements and specs, a written hand-off the coding agent sees, a drift check, resolution with you, and a golden copy of curated properties that guards every later change.
 
 1. **A new system.** You describe what you want in plain prose — five lines is enough to start — and the tool interviews you about what the prose leaves open, then builds the specs. The worked example is [part 3]({{ site.baseurl }}{% post_url 2026-11-11-greenfield-pool %}): a connection pool specified before a line of it exists.
 2. **A change with stated intent.** A bug report, a capability, a feature for an existing codebase. The tool grounds the delta — the report becomes a requirement and a property — then runs the same stages as a new system. [Part 9]({{ site.baseurl }}{% post_url 2026-11-12-feature-log4j %}) runs a real feature commit through this guard.
@@ -33,7 +33,7 @@ The two checkers overlap deliberately. Where both speak about the same defect, t
 
 Small scope deserves a sentence, because it sounds like a cheat. The pool in part 3 is checked with 2 connections and 2 threads, not the real 32 and hundreds. The bet is old and explicit: interleaving bugs are about *shapes of interaction* — two threads racing through one window — and those shapes already appear at the smallest scope that fits them. More threads add states, not shapes.
 
-And size itself is not ignored: the 32-boundary the TLA+ model can't afford is checked at full size in Alloy, where counting is cheap. Each checker carries what it's good at.
+And size itself is not ignored: the 32-boundary (the real 32 connections) the TLA+ model can't afford is checked at full size in Alloy, where counting is cheap. Each checker carries what it's good at.
 
 ## The loop: falsify first
 
@@ -70,7 +70,7 @@ The examples in this series come from benchmark runs with rules borrowed from ex
 - **Frozen verdicts.** Once adjudicated, a verdict doesn't change because a later tool version disagrees. Disagreements become new records, not edits.
 - **Adjudication.** An independent pass replays the evidence — re-running confirmations, re-reading the code — and verdicts like *real race, demonstrated* are its words, not the tester's.
 
-Each benchmark run keeps its preregistration, its match table, and its per-claim adjudication files beside each other. The stomp story in part 10 cites all three.
+Each benchmark run keeps its preregistration, its match table (finding-to-fix matches), and its per-claim adjudication files beside each other. The stomp story in part 10 cites all three.
 
 ## What it won't do
 

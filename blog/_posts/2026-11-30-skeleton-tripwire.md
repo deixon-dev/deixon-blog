@@ -15,7 +15,7 @@ A golden guards a property someone modeled. But only a few slices per change eve
 
 ## The tripwire: skeletons regenerated on both trees
 
-Skeleton generation is deterministic and proposal ids are content-stable, so the review stores no baselines. Instead it regenerates every flagged proposal's skeleton on both trees and diffs the two texts. The diff catches shape drift the proposal's code hash cannot see — deployment, locks, scaffold inputs — in spec terms. Only flagged proposals cost anything: untouched, pre-existing proposals regenerate identically by construction.
+Skeleton generation is deterministic and proposal ids are content-stable, so the review stores no baselines. Instead it regenerates every flagged proposal's skeleton on both trees and diffs the two texts. The diff catches shape drift the proposal's code hash cannot see — deployment, locks, scaffold inputs (inputs the scaffold supplies) — in spec terms. Only flagged proposals cost anything: untouched, pre-existing proposals regenerate identically by construction.
 
 Each touched entry gets a `skeleton` comparison, and only when there is something to say — silence means identical:
 
@@ -35,7 +35,7 @@ When the change edits the modeled function itself, one spec cannot model both tr
 
 A headless session — the post-commit hook, headless CI — has no agent to complete a drifted slice, so its follow-up is mechanical only: collect the tripwire's drifted entries from the review and record them. The report line reads `skeleton drift: N flagged (M queued, K already queued)`.
 
-The queue lives in `slices/drift.jsonl`: one record per drifted slice, ids never duplicated. `pending` lists what still awaits graduation, and a slice with a screening record — chosen, skipped, screened, or lazy-checked — is graduated and drops out on its own. Re-drift after graduation surfaces in the review's skeleton entries, not in the queue. Nothing here judges: recording and reading are pure bookkeeping.
+The queue lives in `slices/drift.jsonl`: one record per drifted slice, ids never duplicated. `pending` lists what still awaits graduation, and a slice with a screening record — chosen, skipped, screened, or lazy-checked (checked only when needed) — is graduated and drops out on its own. Re-drift after graduation surfaces in the review's skeleton entries, not in the queue. Nothing here judges: recording and reading are pure bookkeeping.
 
 An agent drains the queue in a later session: complete both sides, run the differential, confirm the failing side, then graduate the head spec through `golden_review` and `golden_approve` — after which the once-unmodeled slice holds a blocking baseline like any other.
 

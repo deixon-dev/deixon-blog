@@ -24,14 +24,14 @@ A later pilot asked whether Alloy could mirror that verdict structurally. It cou
 
 ## The regeneration
 
-The generator reads the class and drafts the model's structure: the state fields it holds (`_closed`, `_resource`, `_dirty`), one operation predicate per public method with frame conditions, and a trace fact tying state changes to the operations. The judgment — what the operations *mean* — is authored: `acquire` is split into its check (`Op_add`, the line-59 test plus queueing a fresh resource) and its take (`Op_take`, the line-99 move from queue to checked-out), because the code separates them and the separation is the bug.
+The generator reads the class and drafts the model's structure: the state fields it holds (`_closed`, `_resource`, `_dirty`), one operation predicate (what each method does) per public method with frame conditions (what stays unchanged), and a trace fact tying state changes to the operations. The judgment — what the operations *mean* — is authored: `acquire` is split into its check (`Op_add`, the line-59 test plus queueing a fresh resource) and its take (`Op_take`, the line-99 move from queue to checked-out), because the code separates them and the separation is the bug.
 
 Two asserts, preregistered in spirit from the pilot:
 
 - `NoOverLimit`: the pool never holds more checked-out resources than its limit.
 - `NoDoubleHold`: a resource is never both queued and checked out at once.
 
-The witness is satisfiable, `NoDoubleHold` holds — and `NoOverLimit` comes back with a counterexample that reads as five snapshots:
+The witness (the example instance) is satisfiable, `NoDoubleHold` holds — and `NoOverLimit` comes back with a counterexample that reads as five snapshots:
 
 ```
 State$0: _resource = {};                 _dirty = {}

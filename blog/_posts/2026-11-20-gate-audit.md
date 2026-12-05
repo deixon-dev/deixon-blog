@@ -29,7 +29,7 @@ Each agent trial costs about thirty agent sessions. A cheaper check that caught 
 
 **A lint.** Every must-do in a skill should say what checks it, `**checked**` or `**no check**`, and a lint can list those that say neither (SL1). It flagged the skipped sentence. But it caught only 12 of 20 seeded mutants and 2 of 4 earlier cases where agents had skipped an instruction. deixon's skills state rules as commands, as statements ("one input carries the same name on each step"), and as asides ("is yours to get right"), and no sentence pattern sees all of them. About half of what it flags is real. It is kept as a reading list, not a check.
 
-**A rehearsal.** Give one fresh agent the skill and the same prose, with no engine and no person, and see what it writes (RH1). This one failed most usefully. Both rehearsals of the first version tagged the database, where every trial run had tagged nothing. Two even tagged the approver's role, which no trial ever reached. Eight runs, about $6.40, and one of four cells agreed with the trials.
+**A rehearsal.** Give one fresh agent the skill and the same prose, with no engine and no person, and see what it writes (RH1). This one failed most usefully. Both rehearsals of the first version tagged the database, where every trial run had tagged nothing. Two even tagged the approver's role, which no trial ever reached. Eight runs, about $6.40, and one of four cells (version × system) agreed with the trials.
 
 The rehearsal shows why all three failed. A fresh agent with nothing else to do follows the paragraph. The trial agents read the same paragraph in the middle of hours of engine output and questions, and passed over it. The failure was load, not wording, and no check of the wording can reproduce load.
 

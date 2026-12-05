@@ -23,9 +23,9 @@ For `a1dfa853c9` the numbers came out:
 
 - **40 touched symbols**, yielding **31 flags**.
 - The bug's flag — the proposal on `InternalLoggerRegistry.loggerRefByNameByMessageFactory` — placed **1st of 31**, flagged as "writes its state" through `getLoggers`, `computeIfAbsent`, and `hasLogger`.
-- The visible bar is 10 or better. The bug's flag headed the list.
+- The visible bar is 10 or better — the ten the guard raises in a visible place. The bug's flag headed the list.
 
-The data file carries the full row: pattern track rank 2, the bug's state on top of the first-ten listing. The guard would have raised it, in a visible place, on the commit that introduced it — before a single user had reported it.
+The data file carries the full row: pattern track (the static-pattern ranking) rank 2, the bug's state on top of the first-ten listing. The guard would have raised it, in a visible place, on the commit that introduced it — before a single user had reported it.
 
 ## The sibling
 

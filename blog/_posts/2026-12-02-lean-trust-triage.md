@@ -15,7 +15,7 @@ New to Lean? Start with [part 32]({{ site.baseurl }}{% post_url 2026-12-02-lean-
 
 ## Markers: fix, justify, fence, audit
 
-[Trust.lean](https://github.com/deixon-dev/deixon-blog/blob/main/evidence/lean-gaps/Demo/Trust.lean) reports three spots: `unsafe` on `fastHead`, `partial` on `spinForever`, `native_decide` in `decideSmall` at line 11. Dispositions: audit what the checker cannot see in `fastHead`; bound or fence `spinForever` to inputs that terminate; re-check the `native_decide` call, because the kernel trusts the oracle's answer. The sorry file triages the same way: fix the `sorry` in `total_empty` or fence it, and justify `magicAdd` or remove it — every transitive user stays ungrounded until then.
+[Trust.lean](https://github.com/deixon-dev/deixon-blog/blob/main/evidence/lean-gaps/Demo/Trust.lean) reports three spots: `unsafe` on `fastHead`, `partial` on `spinForever`, `native_decide` in `decideSmall` at line 11. Dispositions: audit what the checker cannot see in `fastHead`; bound or fence `spinForever` to inputs that terminate; re-check the `native_decide` call, because the kernel trusts the oracle's answer. The sorry file triages the same way: fix the `sorry` in `total_empty` or fence it, and justify `magicAdd` or remove it — every transitive user (downstream dependent) stays ungrounded until then.
 
 ## The extern: confirm the symbol, expect the refusal
 
@@ -23,10 +23,10 @@ New to Lean? Start with [part 32]({{ site.baseurl }}{% post_url 2026-12-02-lean-
 
 ## The race: read the proposal, mind the absences
 
-[Race.lean](https://github.com/deixon-dev/deixon-blog/blob/main/evidence/lean-gaps/Demo/Race.lean) proposes the race: one `IO.asTask` start targeting `bumpTwo` at line 9. Read it against the code — and mind what is absent: joins are not rows on text reads, closures and multi-line actions miss, so absence from the list proves nothing.
+[Race.lean](https://github.com/deixon-dev/deixon-blog/blob/main/evidence/lean-gaps/Demo/Race.lean) proposes the race: one `IO.asTask` start targeting `bumpTwo` at line 9. Read it against the code — and mind what is absent: join facts are not rows on text reads, closures and multi-line actions miss, so absence from the list proves nothing.
 
 ## What the reader cannot see
 
-Ref types in parentheses (in `(...)` binders), skipped lines (macro templates, antiquotations), closures and multi-line spawn actions, anonymous blocks and metacommands, generated code. Check all of these by hand; the triage is complete only with them.
+Ref types in parentheses (in `(...)` binders), skipped lines (macro templates, antiquotations — Lean's macro-splicing syntax), closures and multi-line spawn actions, anonymous blocks and metacommands, generated code. Check all of these by hand; the triage is complete only with them.
 
 {% include series.html %}

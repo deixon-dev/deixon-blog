@@ -48,7 +48,7 @@ Thirty of 31 findings adjudicated real (97%), 29 of them matching no label at al
 
 Two more honest entries. The one wrong-direction verdict (H4.1): a tester confirmed shared `Ping.n` through the refresh race, but ping's UPDATE, re-read and INSERT sit in one `transaction.atomic` block whose row lock serializes the interleaving — the confirmation never carried transaction scope. And the curator's own error: the pre-registration says the packet trees hold zero candidate data-model asserts, read off an output key the tool doesn't emit. The models do carry asserts — 7 of 8 packets violated 3–7 each — computed and discussed in five reports but kept as findings nowhere, so P45a fails on "kept", not on "exist". The frozen scores keep their values; the run's analysis records the correction with the mechanism. The drawer stays open for the curator too.
 
-Interfaces are the standing zero: no publish, no refinement, no composition call in 1,286 tester tool calls (one `--help` read, counted then discarded). The skill gap is now measured on services as well as libraries. What the run moves: platform modules go from 0 specs to 38 kept across 5 run directories, and the spec-production ledger is re-counted to match.
+Interfaces are the standing zero: no publish, no refinement, no composition call in 1,286 tester tool calls (one `--help` read, counted then discarded). The skill gap is now measured on services as well as libraries. What the run moves: platform modules go from 0 specs to 38 kept across 5 run directories, and the spec-production ledger (the running count of produced specs) is re-counted to match.
 
 Frozen scores: run43 `b0164b4e…`.
 

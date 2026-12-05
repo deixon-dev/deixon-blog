@@ -20,7 +20,7 @@ A Lean proof says the logic holds. It says nothing about the `sorry` holding it 
 | `partial` (maybe-nonterminating) | definitions that may hang | spotted by keyword |
 | `unsafe` (exempt from kernel checking) | unchecked operations crash or miscompute | spotted by keyword |
 | `native_decide` (a kernel-trusted oracle) | a wrong one means false confidence | spotted with file, line, declaration |
-| `IO.Ref`/`Task` interleavings (shared refs, spawned tasks) | lost updates, races, deadlocks | race slices proposed (receiver-name spelling); joins not rows, no [happens-before]({{ site.baseurl }}/#glossary) edges |
+| `IO.Ref`/`Task` interleavings (shared refs, spawned tasks) | lost updates, races, deadlocks | race slices proposed (matched by receiver-name spelling); joins not rows, no [happens-before]({{ site.baseurl }}/#glossary) edges |
 | `@[extern]` C code (foreign functions) | segfaults, ABI breakage | decl+symbol spotted; seam check refuses on text, needs exported facts |
 | Proved model vs shipped code | the proof holds of a model the artifact drifted from | slices propose from the shipped sources; confirmation needs exported facts |
 

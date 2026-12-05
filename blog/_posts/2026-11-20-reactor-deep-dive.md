@@ -7,7 +7,7 @@ part: 24
 date: 2026-11-13
 ---
 
-*Part 24 of 35 in a series on deixon. [Part 23]({{ site.baseurl }}{% post_url 2026-11-20-celery-deep-dive %}) filed the series; this post reopens it for one drawer nobody planned: the first codebase family the tool met with no detector history behind it. Evidence: the run records (kept privately).*
+*Part 24 of 35 in a series on deixon. [Part 23]({{ site.baseurl }}{% post_url 2026-11-20-celery-deep-dive %}) filed the series away; this post reopens it for one drawer nobody planned: the first codebase family the tool met with no detector history behind it. Evidence: the run records (kept privately).*
 
 *Needs: comfort reading short Java excerpts. One project (reactor-core), file by file.*
 

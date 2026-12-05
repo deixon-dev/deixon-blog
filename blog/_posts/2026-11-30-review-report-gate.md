@@ -15,7 +15,7 @@ date: 2026-11-30
 
 ## What the gate checks
 
-A review report is a small record: which review it answers (`base`, `head`, `service`, `profile`) and one entry per broken or restored property — `spec`, `property`, `effect`, `sentence`, `scenario` — plus a sentence per out-of-clone client and the touched-proposal list.
+A review report is a small record: which review it answers (`base`, `head`, `service`, `profile` — the reviewed service and run profile) and one entry per broken or restored property — `spec`, `property`, `effect`, `sentence`, `scenario` — plus a sentence per out-of-clone client (clients outside the clone boundary) and the touched-proposal list.
 
 The gate re-runs the review from the roots first. It is hermetic: the agent's copy of the output is never trusted, only a fresh review of the two trees. Then, per entry:
 

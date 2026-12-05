@@ -13,12 +13,12 @@ date: 2026-11-11
 
 ## What Harness² is
 
-[Google's Harness²](https://github.com/google-research/harness2) (October 2026, Apache 2.0, [paper](https://arxiv.org/abs/2610.14224)) starts from Agent = Model + Harness: freeze the weights, rewrite everything else — system prompt, guardrails, memory, skills, tool guidance, scripts, subagents, plugins — per task, in a Propose–Probe–Compose loop. Propose harness edits, probe them by running the task, compose what scores into the saved harness plus the lessons behind it. Single-step gains run large: +11.8pp on the LAB legal benchmark, +11.5 on WorkBuddy-Bench, +4.5 on JobBench. Research code (v0.1.0), honest about its edges — Appendix F names the cost of recursive refinement ("additional executions and editor sessions") — with the usual single-paper caveat that the numbers await independent replication.
+[Google's Harness²](https://github.com/google-research/harness2) (October 2026, Apache 2.0, [paper](https://arxiv.org/abs/2610.14224)) starts from Agent = Model + Harness: freeze the weights, rewrite everything else — system prompt, guardrails, memory, skills, tool guidance, scripts, subagents, plugins — per task, in a Propose–Probe–Compose loop. Propose harness edits, probe them by running the task, compose what scores into the saved harness plus the lessons behind it. Single-step gains run large: +11.8pp on the LAB legal benchmark, +11.5 on WorkBuddy-Bench, +4.5 on JobBench (all three task benchmarks). Research code (v0.1.0), honest about its edges — Appendix F names the cost of recursive refinement ("additional executions and editor sessions") — with the usual single-paper caveat that the numbers await independent replication.
 
 ## Capability overlap
 
 - **Same loop shape.** Propose → probe → compose is deixon's propose → confirm → record generalized: hypothesize, test empirically, keep what survives with its rationale attached.
-- **Same enforcement instinct.** Harness²'s plugin component "enforces a behavior rather than instructs it" (Appendix D) — code in the tool loop, not wishes in the prompt. That is deixon's mechanism-where-deterministic principle verbatim: refusals, gates, and verdicts live inside the tools.
+- **Same enforcement instinct.** Harness²'s plugin component "enforces a behavior rather than instructs it" (Appendix D) — code in the tool loop, not wishes in the prompt. That is deixon's mechanism-where-deterministic principle (mechanism where the translation is deterministic) verbatim: refusals, gates, and verdicts live inside the tools.
 - **Same persistence.** Adopted harnesses plus lessons-learned on one side; goldens, preregistrations, and decision records on the other. Both systems treat a run's output as capital for the next run, not exhaust.
 - **Same cost honesty.** Both pay per execution and say so: Harness² in benchmark runs per improvement step, deixon in tokens per system modeled plus checker time.
 

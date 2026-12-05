@@ -42,7 +42,7 @@ The relation to deixon is complementary, along two axes. First, *what* is proven
 
 ## The lightweight tradition
 
-A [1998 CMU survey](https://users.ece.cmu.edu/~koopman/des_s99/formal_methods/) of formal methods — Larch, SML, HOL, Petri nets — ends with a conclusion worth quoting in full: heavyweight methods that try to describe *all* of a system have overreached and generally failed, and "the lightweight approach, which provides a compromise between the necessities of engineering and the goals of formal design, provides a good compromise and is the most productive route for future research."
+A [1998 CMU survey](https://users.ece.cmu.edu/~koopman/des_s99/formal_methods/) of formal methods — Larch, SML, HOL, Petri nets (four earlier notations) — ends with a conclusion worth quoting in full: heavyweight methods that try to describe *all* of a system have overreached and generally failed, and "the lightweight approach, which provides a compromise between the necessities of engineering and the goals of formal design, provides a good compromise and is the most productive route for future research."
 
 Deixon is that route, 28 years later, with one change the survey couldn't foresee: the models are now written by agents, not by engineers trained in type theory. Alloy is the canonical lightweight method (small scopes, automatic counterexamples); TLA+ is its pragmatic sibling (engineers at AWS and elsewhere check real designs with it). The series' honesty section in part 1 — bounded scope, two defect families, verification *complementing* testing rather than replacing it — is the 1998 conclusion restated as a feature list. The bet is the same; the labor economics finally look viable.
 

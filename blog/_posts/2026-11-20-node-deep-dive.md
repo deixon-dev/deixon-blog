@@ -41,7 +41,7 @@ TimerManager.prototype.set = function(name, delay, fn){
 };
 ```
 
-So B's arm orphans A's live timer (which keeps renewing a finished job's lock), and A's completion clears the name out from under B (whose lock then expires mid-processing and whose job gets reprocessed). The blind matcher — shown the finding and the upstream fix, never the tree — ruled it **exact** on [`8212cdde5f`](https://github.com/OptimalBits/bull/commit/8212cdde5fb6899215dbb21dcb9590fd196a9da0) ("Fix failing tests", August 2015): the fix replaces the single-name manager with uuid-identified timers, exactly the collision the finding names. The adjudicator judged both subclaims real (verdict). The packet's engine proposed nothing — zero slices on every track — so the tester read `lib/` by hand, wrote three TLA+ specs with controls, and filed from those. The full report is kept privately.
+So B's arm orphans A's live timer (which keeps renewing a finished job's lock), and A's completion clears the name out from under B (whose lock then expires mid-processing and whose job gets reprocessed). The blind matcher — shown the finding and the upstream fix, never the tree — ruled it **exact** on [`8212cdde5f`](https://github.com/OptimalBits/bull/commit/8212cdde5fb6899215dbb21dcb9590fd196a9da0) ("Fix failing tests", August 2015): the fix replaces the single-name manager with uuid-identified timers, exactly the collision the finding names. The adjudicator judged both subclaims real (verdict). The packet's engine proposed nothing — zero slices on every track (ranking track) — so the tester read `lib/` by hand, wrote three TLA+ specs with controls, and filed from those. The full report is kept privately.
 
 ## The thrice-found wait gap
 
@@ -78,7 +78,7 @@ Five bull packets missed their labels, all the same way: the tester filed real b
 
 ## Numbers
 
-Eight packets, 25 findings filed (2 withdrawn), 23 live subclaims in 15 groups, 23 judged real — 14 races, 9 deterministic. Three label matches (2 own exact, 1 open exact), all blind-matcher verdicts (MATCHES). Zero wrong-direction verdicts, zero isolation violations. Wall time 0.22–0.39 h per packet. Frozen scores: run38 `9388ddbb…`, run41 `44b16beb…`.
+Eight packets, 25 findings filed (2 withdrawn), 23 live subclaims in 15 groups, 23 judged real — 14 races, 9 deterministic. Three label matches (2 own exact, 1 open exact), all blind-matcher verdicts (MATCHES, the match label). Zero wrong-direction verdicts, zero isolation violations. Wall time 0.22–0.39 h per packet. Frozen scores: run38 `9388ddbb…`, run41 `44b16beb…`.
 
 *Evidence note (2026-11-23): the run records this post cites are kept privately; ask the author for access.*
 

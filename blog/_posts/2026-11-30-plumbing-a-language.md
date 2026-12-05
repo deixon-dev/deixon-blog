@@ -19,7 +19,7 @@ No Node toolchain is needed and nothing is installed, built, or run. The engine 
 
 ## Indexing: one extractor, then the language-blind layer
 
-`index/node_extract.py` walks the tree into raw facts — functions, classes, starts, and `vars` rows for top-level bindings (`{module}.{name}`, file, line) — and `facts/raw.py`'s `inputs_from_raw` turns them into the output layer through code that knows no language: dispatch, contexts, closures, pairing, candidates, the index. Package-level variables become `global` symbols there (`raw.py`), so `@code pkg.Var` resolves for Node exactly as it now does for Go. The proposer, the skeleton builder, and the checkers downstream never ask which language they are holding.
+`index/node_extract.py` walks the tree into raw facts — functions, classes, starts, and `vars` rows for top-level bindings (`{module}.{name}`, file, line) — and `facts/raw.py`'s `inputs_from_raw` turns them into the output layer (language-neutral facts) through code that knows no language: dispatch, contexts, closures, pairing, candidates, the index. Package-level variables become `global` symbols there (`raw.py`), so `@code pkg.Var` resolves for Node exactly as it now does for Go. The proposer, the skeleton builder, and the checkers downstream never ask which language they are holding.
 
 ## Confirmation under the Node memory model
 

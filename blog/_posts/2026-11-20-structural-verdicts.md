@@ -15,7 +15,7 @@ date: 2026-11-20
 
 A temporal counterexample gets confirmed against the code — threads, locks, switch points — before anyone calls it a bug. A structural one used to stop at "model-level finding": no machinery related an Alloy instance back to the code, so no structural verdict could ever become more than an advisory.
 
-`confirm_alloy_instance` is that machinery, static throughout: every atom and field in the violating instance must resolve through the model's `-- @code` tags to index symbols; every trace step must fit exactly one `Op_` frame, whose method must exist, write the fields the step changes, and be invocable; a violation needing a write nothing performs, or a state a coded guard forbids, is *refuted*. Six fixtures carried preregistered verdicts — confirmed, two uncertains, two refutes, one refusal — and all six held on first run. A confirmed result files under a new terminal status, `structural defect`, with the same evidence bar as its temporal siblings.
+`confirm_alloy_instance` is that machinery, static throughout: every atom and field in the violating instance must resolve through the model's `-- @code` tags to index symbols; every trace step must fit exactly one `Op_` frame (the operation's code frame), whose method must exist, write the fields the step changes, and be invocable; a violation needing a write nothing performs, or a state a coded guard forbids, is *refuted*. Six fixtures carried preregistered verdicts — confirmed, two uncertains, two refutes, one refusal — and all six held on first run. A confirmed result files under a new terminal status, `structural defect`, with the same evidence bar as its temporal siblings.
 
 ## Calibration fires its own stop rule
 
@@ -25,13 +25,13 @@ The same round evaluated the ladder's gate: six hand models over the two reals p
 
 ## Fences, extraction, and the honest miss
 
-With labels frozen, three generation fences shipped against them: merged-only groups, single-writer pairs, and doc/shape claims with no co-write evidence now score quarter. Both reals stayed eligible; precision moved 2/19 to 2/10 — every preregistered target hit exactly.
+With labels frozen, three generation fences shipped against them: merged-only groups, single-writer pairs, and doc/shape claims with no co-write evidence now score quarter (quarter weight). Both reals stayed eligible; precision moved 2/19 to 2/10 — every preregistered target hit exactly.
 
 Then the miss, reported as data: mechanical extraction of `Op_` bodies from method code is verified-correct (every mismatch demotes to a hand stub, never a wrong op) but covers ~3% of methods on real trees and 0% on the triage classes — real methods call helpers, loop, and await. Hand model-writing stays the bottleneck; no unsound widening was attempted to chase the coverage number. Mechanical extraction has since extended to Java, Go, and JS/TS through pinned [tree-sitter]({{ site.baseurl }}/#glossary) grammars — verified-correct, coverage unchanged — so the bottleneck stands.
 
 ## Corners, a blind run, and the scale verdict
 
-The remaining rounds filled the corners: SQLAlchemy schemas and `.one()` drift asserts, review-time flags for stale `@code` cites, Go parity (the F1 fixture confirms with zero mechanism changes), the subscript-write fix, subclass-writer attribution, throw-path assumptions made explicit — and a blind eval on three unseen trees: 0/15 real — then a second round on four more trees: 1/13 real (C1, a stale `_partition_set` in kazoo), three positives total (T5, T11, C1), re-ablation still deferred.
+The remaining rounds filled the corners: SQLAlchemy schemas and `.one()` drift asserts, review-time flags for stale `@code` cites, Go parity (fixture F1, the Go-parity check, confirms with zero mechanism changes), the subscript-write fix, subclass-writer attribution, throw-path assumptions made explicit — and a blind eval on three unseen trees: 0/15 real — then a second round on four more trees: 1/13 real (C1, a stale `_partition_set` in kazoo), three positives total (T5, T11, C1), re-ablation (re-running the ablation study) still deferred.
 
 The measured economics: ~7 agent-minutes per triage read, ~30–40 per hand model, roughly one agent-hour per confirmed structural defect end to end. Depth-2 stands — at 0.20 fenced precision, deeper budgets buy mostly noise. The lever is generation precision, and now there is a labeled oracle to measure it against.
 

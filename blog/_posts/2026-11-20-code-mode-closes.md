@@ -32,7 +32,7 @@ Seven routes worked:
 - **Write any spec.** A module's owed slice disappeared as soon as a spec existed for it, even one the lint rejected outright. One whose every property could never fail cleared it too, with only a label.
 - **Narrow the scan.** `set_scan_policy(screen_slices=0)` turned off the screen that reads each candidate before choosing what to model. Nothing recorded who chose it.
 - **Drop the guard's property.** A property the person had accepted for the commit guard could be dropped with one argument, and the store forgot it had ever been there.
-- **Accept your own intent item.** The merge gate turned BLOCK into PASS for an item marked "accepted" by any name, "agent" included.
+- **Accept your own intent item.** The merge gate (the gate on landing a change) turned BLOCK into PASS for an item marked "accepted" by any name, "agent" included.
 
 Some routes were the agent's by design, such as its reasons for skipping a candidate. These were kept and labelled, not closed. None of them is silent: each is recorded where the person can find it.
 
@@ -41,7 +41,7 @@ Some routes were the agent's by design, such as its reasons for skipping a candi
 Part 14 found that checks of the skill text could not have predicted what agents skipped. They were run again, on the two largest code-mode skills, because they cost little:
 - **EGM's review** ([Google's Elephant-Goldfish Model](https://github.com/google/elephant-goldfish-model)) ran four times for $5.26. It missed both cases where agents had skipped an instruction in earlier runs. It did find 19 real problems of form, and two real behaviour problems on its own:
   - **the answers-file trust gap,** the same one the audit found;
-  - **a contradiction in model-slice:** one sentence said "if every path runs on one thread or loop, the race is not real", while later sections said callbacks on one loop can be real bugs.
+  - **a contradiction in model-slice** (the slicing skill): one sentence said "if every path runs on one thread or loop, the race is not real", while later sections said callbacks on one loop can be real bugs.
 - **A load measure:** an agent on the first-look path reads about 24,000 tokens of skill text before its first tool call. Almost half of model-slice belongs to a single tool step.
 - **A check for facts in two homes:** 11 passages appear in both a skill and a tool description. One pair disagreed about which proposals may share a spec.
 
@@ -68,7 +68,7 @@ Most closes have the same shape. Where the agent used to decide, the person now 
 The test suite and the seeded bugs found five things in the code around the closes:
 - **The earlier freeze never froze.** When the person had placed an answers file before the run, `begin_run` decided a run was already under way and returned before freezing anything. Part 14's tests had frozen the file by hand, so they never saw it.
 - **The shell lost a tool.** Making `withdraw_finding` ask the person made it async, and the shell runner of the time refused every async tool — so shell users briefly could not withdraw even a finding that needed no question. The runner learned to run the tools that ask only sometimes; the shell CLIs are since deleted (deixon is MCP-only, headless callers going through the protocol), so that whole runner is history.
-- **One seeded bug was caught only by the site count.** No fixture had a spec shared by two modules. An existing test file had one, once its stand-in checker learned the new field.
+- **One seeded bug was caught only by the site count** (the count of modules sharing a spec). No fixture had a spec shared by two modules. An existing test file had one, once its stand-in checker learned the new field.
 - **One seeded bug survived.** The person backs a value, the agent moves it to the default, then puts the old value back on its own. The old yes would back it. A test for that sequence was added, and the second run caught it.
 - **Three tests passed by luck.** They called the now-async guard tool without awaiting it, so the call never ran, and their assertions happened to hold anyway.
 
