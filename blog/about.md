@@ -11,7 +11,7 @@ Stage: proof of concept / pilot. The tool has not been deployed to any productio
 
 This series walks through the idea, five worked examples, the landscape, the trust point, three deep comparisons, the conversation, the evidence arc, and six 0.5.0 follow-ups:
 
-1. What tests cannot see — the gap the tool fills.
+1. Beyond testing: checking code, changes, and specs — the gap the tool fills.
 2. How it works — the two checkers and the loop around them.
 3. A pool, specified before it exists — greenfield, from five lines of prose.
 4. The commit that Log4j would have flagged — a feature guarded at introduction.

@@ -1,5 +1,5 @@
 ---
-title: "What tests cannot see"
+title: "Beyond testing: checking code, changes, and specs"
 description: "Tests check instances: this run, this interleaving, this input. Concurrency and structure bugs live in the interleavings and shapes no test constructs. A series on checking those exhaustively instead."
 layout: post
 series: deixon
@@ -22,13 +22,19 @@ The industry's answer has mostly been *more instances*: more tests, stress runs,
 
 That is what deixon does, and this series shows it working. The tool takes requirements in plain prose, or existing code, and builds two kinds of model behind the scenes: an Alloy model of the system's *shapes* (what states are legal) and a TLA+ model of its *behavior* (what interleavings are possible). It checks both, has confirmed [counterexamples]({{ site.baseurl }}/#glossary) against the real code, and keeps the models as guardrails: later changes can be re-checked against them, and a change that breaks a guarded property can be flagged at review time. The series reports what was actually run: worked examples and internal measurement, each labeled with what it does and doesn't show.
 
-Five worked examples follow, each with its evidence in this repository:
+Deixon does three things with that machinery, at three grades of evidence:
 
-- [A pool, specified before it exists]({{ site.baseurl }}{% post_url 2026-11-11-greenfield-pool %}) — five lines of prose in, a checked spec out: the greenfield run, including the questions the tool asked and the acceptance scenarios the user signed.
-- [The commit that Log4j would have flagged]({{ site.baseurl }}{% post_url 2026-11-12-feature-log4j %}) — a real feature commit, run through the change guard: 40 touched symbols, 31 flags, the bug's flag first. It shipped, and users hit it within a week.
-- [The lost wake-up]({{ site.baseurl }}{% post_url 2026-11-13-temporal-stomp %}) — a latent race in a messaging library, found by a tester who knew nothing about it, matched exactly to the upstream fix, and demonstrated hanging on real code.
-- [The pool that overfilled]({{ site.baseurl }}{% post_url 2026-11-14-structural-kombu %}) — a race through the structural lens: an Alloy counterexample you can read as a snapshot instead of a trace.
-- [The guard that fires]({{ site.baseurl }}{% post_url 2026-11-15-drift-kombu-hikari %}) — two changes that break guarded properties, one temporal and one structural, both caught at review time.
+- **Analyze existing code (strongest, Demonstrated).** It has found temporal and structural defects in open-source Python and Java code, and has confirmed counterexamples against the real code before calling them bugs. Most of this series is this capability.
+- **Check code changes (Experimental).** It can review a diff and guard a change against a golden store of accepted properties. Likely strong — it is built on the first capability — but unmeasured: no real-input evidence yet.
+- **Analyze specifications (mixed).** From prose requirements it has refined specs and found gaps and contradictions in worked examples (Demonstrated); Spec Kit, Kiro, and OpenSpec documents can be the requirements input, but that reader has no real-input evidence (Experimental).
+
+Five worked examples follow, each with its evidence, tagged by capability:
+
+- [A pool, specified before it exists]({{ site.baseurl }}{% post_url 2026-11-11-greenfield-pool %}) — five lines of prose in, a checked spec out: the greenfield run, including the questions the tool asked and the acceptance scenarios the user signed (3).
+- [The commit that Log4j would have flagged]({{ site.baseurl }}{% post_url 2026-11-12-feature-log4j %}) — a real feature commit, run through the change guard: 40 touched symbols, 31 flags, the bug's flag first. It shipped, and users hit it within a week (2).
+- [The lost wake-up]({{ site.baseurl }}{% post_url 2026-11-13-temporal-stomp %}) — a latent race in a messaging library, found by a tester who knew nothing about it, matched exactly to the upstream fix, and demonstrated hanging on real code (1).
+- [The pool that overfilled]({{ site.baseurl }}{% post_url 2026-11-14-structural-kombu %}) — a race through the structural lens: an Alloy counterexample you can read as a snapshot instead of a trace (1).
+- [The guard that fires]({{ site.baseurl }}{% post_url 2026-11-15-drift-kombu-hikari %}) — two changes that break guarded properties, one temporal and one structural, both caught at review time (2).
 
 Before those, the next post walks through [how the tool works]({{ site.baseurl }}{% post_url 2026-11-10-how-it-works %}): the two checkers, the loop around them, and the methodology that keeps the tool honest — [blinded]({{ site.baseurl }}/#glossary) testers, [preregistered]({{ site.baseurl }}/#glossary) predictions, and a rule that nothing is called a bug until it reproduces on real code. In reading order the series runs as a funnel: try it (posts 3–4), [the landscape]({{ site.baseurl }}{% post_url 2026-11-16-landscape %}) (post 5: Specula, vericoding, Imandra, and the rest) with deep comparisons (posts 6–8), worked examples (posts 9–12), gates (posts 14–20), the evidence drawer (posts 21–28), and advanced posts (29–35).
 
