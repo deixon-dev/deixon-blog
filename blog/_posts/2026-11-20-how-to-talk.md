@@ -62,7 +62,7 @@ Further along, the evidence arc opens: [the overview]({{ site.baseurl }}{% post_
 
 *Series note (2026-12-02): since this post, `ask_user` pauses for discussion when the person replies with a question instead of recording it as the answer; nothing is recorded until understanding is confirmed.*
 
-*Series note (2026-12-03): this conversation pattern has since been measured on real prose — see the G1 pilot figures in [part 3]({{ site.baseurl }}{% post_url 2026-11-11-greenfield-pool %}). Open limitation on this post's advice: the six-round shape comes from one constructed run; real elicitations run longer (31 questions on KIP-98), and the value of the questions to a live user is still unmeasured.*
+*Series note (2026-12-03): this conversation pattern has since been measured on real prose — see the G1 pilot figures in [part 3]({{ site.baseurl }}{% post_url 2026-11-11-greenfield-pool %}), which rest on our own sealed set, kept private and not independently checkable. Open limitation on this post's advice: the six-round shape comes from one constructed run; real elicitations run longer (31 questions on KIP-98), and the value of the questions to a live user is still unmeasured.*
 
 {% include series.html %}
 
