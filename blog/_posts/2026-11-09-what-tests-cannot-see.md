@@ -24,9 +24,11 @@ That is what deixon does, and this series shows it working. The tool takes requi
 
 Deixon does three things with that machinery, at three grades of evidence:
 
-- **Analyze existing code (strongest, Demonstrated).** It has found temporal and structural defects in open-source Python (18 pattern kinds) and Java (8 pattern kinds) code, and has confirmed counterexamples against the real code before calling them bugs. Go (4 pattern kinds, 1 worked example) and Node.js (3 kinds, 1 example) are Demonstrated (thin); Lean (0 detector kinds) is Experimental and never confirms. Most of this series is this capability.
+- **Analyze existing code (strongest, Demonstrated).** It has found temporal and structural defects in open-source Python (18 pattern kinds) and Java (8 pattern kinds) code, and has confirmed counterexamples against the real code before calling them bugs. Go (4 pattern kinds, 1 worked example) and Node.js (3 kinds, 1 example) are Demonstrated (thin — that is, Demonstrated on limited evidence, same wording with the thinness noted); Lean (0 detector kinds) is Experimental and never confirms. Most of this series is this capability.
 - **Check code changes (Experimental).** It can review a diff and guard a change against a golden store of accepted properties. Likely strong — it is built on the first capability — but unmeasured: no real-input evidence yet.
 - **Analyze specifications (mixed).** From prose requirements it has refined specs and found gaps and contradictions in worked examples (Demonstrated); Spec Kit, Kiro, and OpenSpec documents can be the requirements input, but that reader has no real-input evidence (Experimental).
+
+The kind counts are the shipped engine's own lists — `KINDS` in `index/patterns.py` (18), `JAVA_KINDS` plus the shared `lock-order-cycle` (8), `facts/go_patterns.py` (4), `facts/node_patterns.py` (3), and no Lean detector module (0), the same five numbers its [README](https://github.com/deixon-dev/deixon/blob/main/README.md) publishes — and the Go and Node worked examples the grades above count are [the Go drawer]({{ site.baseurl }}{% post_url 2026-11-20-go-deep-dive %}) and [the Node drawer]({{ site.baseurl }}{% post_url 2026-11-20-node-deep-dive %}).
 
 Five worked examples follow, each with its evidence, tagged by capability:
 
