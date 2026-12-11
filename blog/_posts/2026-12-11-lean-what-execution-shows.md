@@ -28,6 +28,21 @@ A file's text says what was written. The elaborated environment says what Lean *
 
 Two rows are worth reading as the pair they make. The first is trusted by neither reader: text shows the attribute, the environment shows the Lean side, and the C function on the other end is met at runtime or not at all. The fifth is invisible to the environment by nature, which is the subject of [part 35]({{ site.baseurl }}{% post_url 2026-12-02-models-meet-proofs %}) and the reason a proof and a model complement rather than compete.
 
+## Why this matters for a temporal and structural tool
+
+The sorting above is not a taxonomy for its own sake. deixon's subject is *temporal and structural* behaviour, and both live below the surface of a file. A structural claim — this property is bound to
+this definition, this proof rests on this axiom, this type is too weak for the property claimed — is a statement about resolved types, bodies and axiom sets. A temporal claim — this timeout races this
+publication, this state machine cannot commit twice — is a statement about a model, and the model is built from those definitions and bodies. Reading the sources supplies neither.
+
+So the difference between the two readers is one of **kind, not degree**:
+
+| what is read | what the tool can do |
+|---|---|
+| the sources | **propose** a candidate, and refuse to confirm it, because the term a confirmation would rest on is not in hand |
+| the elaborated environment | **decide** — confirm or refuse with a reason, because the term, its axioms and its seams are in hand |
+
+That is why today's Lean findings are proposals and are labelled as such, and why the elaborated read is the one worth having rather than a nicer version of the first.
+
 ## Three shapes, constructed
 
 Each example is written for this post, not lifted from a package.
