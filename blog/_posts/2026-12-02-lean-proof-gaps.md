@@ -7,7 +7,7 @@ part: 33
 date: 2026-12-02
 ---
 
-*Part 33 of 35 in a series on deixon. A decision guide for Lean team leads: every gap a proof leaves, what goes wrong visibly, and what deixon reports — Experimental, text-read, weak: proposes, never confirms.*
+*Part 33 of 36 in a series on deixon. A decision guide for Lean team leads: every gap a proof leaves, what goes wrong visibly, and what deixon reports — Experimental, text-read, weak: proposes, never confirms.*
 
 New to Lean? Start with [part 32]({{ site.baseurl }}{% post_url 2026-12-02-lean-proof-trust-base %}), then come back.
 
@@ -43,7 +43,7 @@ deixon reports `sorry` at line 7 in `total_empty`, the axiom `magicAdd` at line 
 
 Seam checks, confirmation, and drift need elaborated facts — a person-exported file that does not exist yet — so on text reads they refuse out loud instead of passing quietly. The seam check on the demo's `@[extern]` says so directly: the facts were read as text, and it needs elaborated extern rows. A refusal is the product working: the alternative is a vacuous pass.
 
-[Part 34]({{ site.baseurl }}{% post_url 2026-12-02-lean-trust-triage %}) runs the triage: what to do about each spot, and what the reader cannot see.
+[Part 34]({{ site.baseurl }}{% post_url 2026-12-02-lean-trust-triage %}) runs the triage: what to do about each spot, and what the reader cannot see. [Part 36]({{ site.baseurl }}{% post_url 2026-12-11-lean-what-execution-shows %}) asks the same six gaps a different question: which a file's text can settle, and which only the elaborated environment can.
 
 ## Sources
 

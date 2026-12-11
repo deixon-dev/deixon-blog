@@ -7,7 +7,7 @@ part: 21
 date: 2026-11-11
 ---
 
-*Part 21 of 35 in a series on deixon. The first twenty posts told stories. This one opens the file drawer: every run behind them, with the numbers that keep the stories honest. This is internal measurement — the project's own runs, privately recorded — not a public benchmark: no sealed held-out set, no intervals, no outside replication. Evidence: the run records (kept privately).*
+*Part 21 of 36 in a series on deixon. The first twenty posts told stories. This one opens the file drawer: every run behind them, with the numbers that keep the stories honest. This is internal measurement — the project's own runs, privately recorded — not a public benchmark: no sealed held-out set, no intervals, no outside replication. Evidence: the run records (kept privately).*
 
 *Needs: [part 1]({{ site.baseurl }}{% post_url 2026-11-09-what-tests-cannot-see %}) (the idea). Every run behind the stories, with its numbers.*
 

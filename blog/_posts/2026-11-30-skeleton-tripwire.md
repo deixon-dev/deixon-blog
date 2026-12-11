@@ -7,7 +7,7 @@ part: 17
 date: 2026-11-30
 ---
 
-*Part 17 of 35 in a series on deixon. [Part 12]({{ site.baseurl }}{% post_url 2026-11-15-drift-kombu-hikari %}) showed the guard firing on modeled properties. This post covers the rest of the code: what notices when a change alters a slice nobody modeled, and how that notice becomes a baseline. The [next post]({{ site.baseurl }}{% post_url 2026-11-30-review-report-gate %}) gates the report itself.*
+*Part 17 of 36 in a series on deixon. [Part 12]({{ site.baseurl }}{% post_url 2026-11-15-drift-kombu-hikari %}) showed the guard firing on modeled properties. This post covers the rest of the code: what notices when a change alters a slice nobody modeled, and how that notice becomes a baseline. The [next post]({{ site.baseurl }}{% post_url 2026-11-30-review-report-gate %}) gates the report itself.*
 
 *Needs: [part 2]({{ site.baseurl }}{% post_url 2026-11-10-how-it-works %}) (the machinery) and [part 12]({{ site.baseurl }}{% post_url 2026-11-15-drift-kombu-hikari %}) (the guard firing). Three mechanisms, one queue.*
 
