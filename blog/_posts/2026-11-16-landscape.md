@@ -107,7 +107,7 @@ EGM is built to review designs, not to predict what an agent will skip.
 
 [Imandra's CodeLogician](https://www.imandra.ai/) shares the neurosymbolic shape: LLMs construct explicit formal models of software, and an automated reasoning engine (ImandraX, deployed in financial markets and safety-critical systems) judges them. Their [paper](https://arxiv.org/abs/2601.11840) reports that formal augmentation closes a 41–47 percentage-point accuracy gap over LLM-only reasoning about program logic, and pointedly frames it as prerequisite, not optimization — the abstract's opening sentence: LLMs "fundamentally lack the ability to perform precise, exhaustive mathematical reasoning about program behavior."
 
-The differences are scope and endpoint. Imandra reasons about program logic broadly — state spaces, control flow, decision boundaries of the code as written — and answers rich semantic questions. Deixon specializes: temporal properties (interleavings) and structural properties (shapes), with the loop terminating not in answers but in *verdicts* — demonstrated bugs, pinned goldens, blocking gates. If CodeLogician is a logician you consult, deixon is a tripwire you install. The two agree on the deep point: the LLM proposes, the solver judges.
+The differences are scope and endpoint. Imandra reasons about program logic broadly — state spaces, control flow, decision boundaries of the code as written — and answers rich semantic questions. Deixon specializes: temporal properties (interleavings) and structural properties (shapes), with the loop terminating not in answers but in *verdicts* — demonstrated bugs, pinned goldens, and reviews that refuse when an approved property newly confirms a defect. If CodeLogician is a logician you consult, deixon is a tripwire you install. The two agree on the deep point: the LLM proposes, the solver judges.
 
 ## AI code review: governance for the other 95%
 
@@ -133,7 +133,7 @@ This is convergent evolution, and the series takes it as corroboration: a fronti
 
 [&Truth](https://andtruth.com/) states the maximal version of the premise: a "universal verification machine" that reads code in any language and mathematically proves it safe, secure, and correct, with independently checkable proofs. (Pre-release as of this writing; their roundtable includes the inventor of Lean.)
 
-Take the mission statement at face value and deixon is the scoped-down version that works today: not any language (Python, Java, Go and Node), not any property (temporal and structural), not proof (bounded checking), and a human still in the loop. If &Truth is the moonshot, deixon is the base camp that already returns samples — real races demonstrated, real regressions blocked. The moonshot's success would subsume the base camp; until then, scoped and working is what returns samples. The series' wager is that the base camp teaches the moonshot something about which properties matter.
+Take the mission statement at face value and deixon is the scoped-down version that works today: not any language (Python, Java, Go and Node), not any property (temporal and structural), not proof (bounded checking), and a human still in the loop. If &Truth is the moonshot, deixon is the base camp that already returns samples — real races demonstrated, real regressions guarded. The moonshot's success would subsume the base camp; until then, scoped and working is what returns samples. The series' wager is that the base camp teaches the moonshot something about which properties matter.
 
 ## Axiom Math: proofs at startup scale
 
@@ -185,6 +185,8 @@ The last row is this series' claim to a seat: a tool that starts from plain pros
 Next: [part 6]({{ site.baseurl }}{% post_url 2026-11-18-specula-deep-dive %}) opens three deep comparisons with the closest neighbors — then worked examples from part 9.
 
 *Series note (2026-12-02): "not any language (Python, Java, Go and Node)" above predates Lean: the engine now reads Lean too (text-weak, graded weak — proposes only, never confirms), so the count is five.*
+
+*Series note (2026-12-15): "blocking gates" above now reads "reviews that refuse when an approved property newly confirms a defect", and "real regressions blocked" now reads "real regressions guarded" — there is no merge gate: the guard hook is advisory, and a review refuses when an approved property newly confirms a defect without blocking a push or a landing.*
 
 {% include series.html %}
 

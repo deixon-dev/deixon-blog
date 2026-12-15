@@ -24,7 +24,7 @@ date: 2026-11-11
 
 ## Differences
 
-- **Answers vs verdicts.** CodeLogician answers semantic questions ("what does this code do at this boundary?"). Deixon returns [verdicts]({{ site.baseurl }}/#glossary): bug / deterministic defect / structural defect / model-level finding, each with its confirmation and evidence bar — and then pins goldens that warn on future changes through an advisory pre-push hook, blocking only when `golden_run` is asked with `gate` set. Consultation versus tripwire.
+- **Answers vs verdicts.** CodeLogician answers semantic questions ("what does this code do at this boundary?"). Deixon returns [verdicts]({{ site.baseurl }}/#glossary): bug / deterministic defect / structural defect / model-level finding, each with its confirmation and evidence bar — and then pins goldens that warn on future changes through an advisory pre-push hook; a review refuses when an approved property newly confirms a defect, blocking neither a push nor a landing. Consultation versus tripwire.
 - **Breadth vs specialization.** Imandra reasons about program logic broadly — types, states, relations, control flow. Deixon specializes in two defect families (temporal, structural) and goes deep: fairness conditions, [GIL]({{ site.baseurl }}/#glossary) switch windows, composition interfaces.
 - **Question-asking vs gatekeeping.** Imandra's loop centers on the model answering well; deixon's loop centers on the model being *falsifiable* — every check is tried against a deliberately broken mutant that must trip it, the control run must pass, and a property nothing demonstrated ships nothing.
 - **After the answer.** A CodeLogician session ends with understanding. A deixon run ends with artifacts that keep working: pinned properties, change guards, scenario digests (recorded digests of accepted scenarios). Understanding is the input; enforcement is the output.
@@ -40,10 +40,12 @@ Use Imandra before the change ("what does this actually do?") and deixon across 
 
 Imandra's exhibit: across tested models, LLM-only reasoning about program logic fails exactly where exhaustiveness matters — edge cases, decision boundaries, state coverage — and formal augmentation recovers 41–47 points of accuracy. The gap is the product: it measures exactly what statistical guessing can't do.
 
-Deixon's mirror exhibit is the lost wake-up found in the `stomp` messaging library ([part 10]({{ site.baseurl }}{% post_url 2026-11-13-temporal-stomp %})): an LLM reading `__notify` would likely call it correct — notify, release, record, all present. The defect isn't in any line; it's in the interleaving *between* lines 666 and 668, which only exhaustive state exploration finds and only a forced-schedule replay demonstrates (10 hangs in 3,000 unforced trials). An LLM asked "is this correct?" says yes with high confidence. A checker asked "show me every interleaving" catches the latent hang.
+Deixon's mirror exhibit is the lost wake-up found in the `stomp` messaging library ([part 10]({{ site.baseurl }}{% post_url 2026-11-13-temporal-stomp %})): an LLM reading `__notify` would likely call it correct — notify, release, record, all present. The defect isn't in any line; it's in the interleaving *between* lines 666 and 668, which only exhaustive state exploration finds. A forced-schedule replay that earlier versions of deixon had — since retired, deixon is static-only now — demonstrated it on running code at the time (10 hangs in 3,000 unforced trials). An LLM asked "is this correct?" says yes with high confidence. A model checker asked "show me every interleaving" catches the latent hang.
 
 Same moral, both directions: the model proposes, the solver judges — Imandra recovering what guessing misses across program logic, deixon recovering what it misses in interleaving and shape space. Ask the logician to understand; set the tripwire to enforce.
 
 Next: [Harness² vs deixon]({{ site.baseurl }}{% post_url 2026-11-20-harness-deep-dive %}) — improve the agent, or check the work.
+
+*Series note (2026-12-15): two corrections. "blocking only when `golden_run` is asked with `gate` set" above now reads "a review refuses when an approved property newly confirms a defect, blocking neither a push nor a landing" — there is no merge gate, and the pre-push hook stays advisory. And "only a forced-schedule replay demonstrates" now reads as the past-tense demonstration it was: replay is retired and deixon is static-only, so the 10-in-3,000 figure rests on a tool earlier versions had, not on the current engine.*
 
 {% include series.html %}
