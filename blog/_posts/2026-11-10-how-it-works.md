@@ -37,7 +37,7 @@ And size itself is not ignored: the 32-boundary (the real 32 connections) the TL
 
 ## The loop: falsify first
 
-The loop below is the [neurosymbolic](https://arxiv.org/html/2501.05435v1) core of the tool — neural learning composed with symbolic reasoning: the agent and the engine propose the models, and real model checkers judge them. A model-level finding is not a bug on its own. It is a hypothesis, and the tool treats it as one. The loop around the checkers exists to falsify hypotheses:
+The loop below is the [neurosymbolic](https://arxiv.org/html/2501.05435v1) core of the tool — the verification method, not a class of target: a neural proposer judged by symbolic checkers. The agent proposes the models; real model checkers judge them. A model-level finding is not a bug on its own. It is a hypothesis, and the tool treats it as one. The loop around the checkers exists to falsify hypotheses:
 
 1. **Propose.** Static analysis ranks slices of the system by risk — shared state, lock shapes, history — and the riskiest get modeled first.
 2. **Model.** From code, skeleton generators draft the spec's structure; from prose, the agent writes the spec from the numbered requirements. Either way the judgment — what the operations mean, what must hold — is authored, then checked.
@@ -81,5 +81,7 @@ Enough machinery. [Part 3]({{ site.baseurl }}{% post_url 2026-11-11-greenfield-p
 *Series note (2026-11-19): the opening section above now reads "Four doors into one workflow". As first published it read "Three doors in" (new system, new capability, existing code); the check-in door and the shared-stages framing landed with the single-workflow release, which also records the per-gate person decisions and the advisory-only hook.*
 
 *Series note (2026-11-21): step 4's window check is now on in Java too — on by default on both sides since the November 20 calibration release — and the guard count above is refreshed to 598.*
+
+*Series note (2026-12-15): the loop's opening sentence now reads "the verification method, not a class of target: a neural proposer judged by symbolic checkers", replacing "neural learning composed with symbolic reasoning", and the agent alone is credited with proposing the models — the generator drafts the skeleton's structure and the judgment is agent-written, as step 2 above says. Terminology correction, not a change of claim: "neurosymbolic" names the verification method, not a kind of target system. The definition and the blend's two poles are in the series [glossary]({{ site.baseurl }}/#glossary).*
 
 {% include series.html %}
