@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Structural checks for the blog: front matter, series nav, cross-refs, evidence links.
+"""Structural checks for the blog: front matter, series nav, cross-refs, evidence links, content rules.
 
 Usage: python3 scripts/check.py   (exit 0 = all green)
 """
@@ -65,6 +65,52 @@ for p in POSTS:
     for m in re.findall(r"deixon-blog/(?:tree|blob)/main/([^)]*)", p.read_text()):
         if not (ROOT / m).exists():
             fail(f"{p.name}: evidence link {m} missing")
+
+# Content guardrail (see blog/WRITING-RULES.md): no hype/judgemental framing and
+# no funding/valuation figures in posts. Patterns are case-insensitive and
+# conservative: "valuations?" uses word boundaries so "evaluations" never hits,
+# Series [A-D] must sit near a funding word, and dollar+million/billion/M/B
+# amounts must be tied to raised/funding/valuation/financing.
+BANNED_PATTERNS = [re.compile(pat, re.I) for pat in (
+    r"\bmoonshots?\b",
+    r"\bworth\s+watching\b",
+    r"\bworth\s+noting\b",
+    r"\brevolutionary\b",
+    r"\bgame[-\s]changers?\b",
+    r"\bbest[-\s]in[-\s]class\b",
+    r"\bworld[-\s]class\b",
+    r"\b10x\s+faster\b",
+    r"\bvaluations?\b",
+    r"\bSeries\s+[A-D]\b[^.\n]{0,60}?\b(?:funding|financing|round|raised|valuation)\b",
+    r"\b(?:funding|financing|round|raised|valuation)\b[^.\n]{0,60}?\bSeries\s+[A-D]\b",
+    r"\braised\b(?:\s+[\w'’\-]+){0,2}\s+\$\s*[\d][\d,]*\.?\d*\s*(?:million|billion|M|B)?\b",
+    r"\$\s*[\d][\d,]*\.?\d*\s*(?:million|billion|M|B)\b[^.\n]{0,60}?\b(?:raised|funding|valuation|financing)\b",
+    r"\b(?:raised|funding|valuation|financing)\b[^.\n]{0,60}?\$\s*[\d][\d,]*\.?\d*\s*(?:million|billion|M|B)\b",
+)]
+
+# Self-test: a banned sample must hit, an "evaluations" sample must not.
+for _sample, _want_hit in (
+    ("A moonshot worth watching", True),
+    ("It raised $10 million in a Series A funding round.", True),
+    ("evaluations were blinded and frozen", False),
+):
+    _hit = any(pat.search(_sample) for pat in BANNED_PATTERNS)
+    if _hit != _want_hit:
+        fail(f"check.py: banned-phrase self-test failed for {_sample!r}")
+
+for p in POSTS:
+    _hits = []
+    for pat in BANNED_PATTERNS:
+        for m in pat.finditer(p.read_text()):
+            _hits.append((m.start(), m.end(), re.sub(r"\s+", " ", m.group(0)).strip()))
+    # Overlapping patterns (e.g. "raised $10 million" inside a funding sentence)
+    # report once, at the longest match; remaining hits print in document order.
+    _kept = []
+    for h in sorted(_hits, key=lambda h: h[1] - h[0], reverse=True):
+        if not any(h[0] < k[1] and k[0] < h[1] for k in _kept):
+            _kept.append(h)
+    for _, _, phrase in sorted(_kept):
+        fail(f"{p.name}: banned phrase '{phrase}'")
 
 for f in list((ROOT / "blog").rglob("*.md")) + list((ROOT / "evidence").rglob("*.md")) \
         + list((ROOT / "evidence").rglob("*.json")) + list((ROOT / "evidence").rglob("*.log")):
