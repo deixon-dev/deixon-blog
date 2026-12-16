@@ -40,6 +40,33 @@ Specula proves the from-code loop works at scale; deixon's wager is that the loo
 
 The relation to deixon is complementary, along two axes. First, *what* is proven: vericoding proves functional correctness — this sort sorts, this parser parses — typically of sequential algorithms. Deixon checks temporal and structural properties — no interleaving loses the wake-up, no state overfills the pool — typically of concurrent, stateful systems. Second, *which direction*: vericoding synthesizes code from specs; deixon runs the other way too, extracting checkable models from existing code, and then guards both against future change. A mature pipeline wants both: prove the function correct, then prove the system around it can't misuse it concurrently. Neither subsumes the other.
 
+Two members of the family generate the proofs themselves. [CoqPilot](https://arxiv.org/abs/2410.19605) (2024) is a VS Code extension for Coq: it collects the proof holes a file marks with `admit`, gathers candidate proofs from LLMs and non-machine-learning methods, and keeps a candidate only when Coq checks that it solves the subgoal. [AutoVerus](https://arxiv.org/abs/2409.13082) (2024) generates Verus correctness proofs for Rust with a network of LLM agents arranged the way a proof writer works — preliminary proof, refinement on generic tips, debugging against the verifier's errors — and reports correct proofs on more than 90% of its own 150-task benchmark (a self-reported number, awaiting independent replication). Both keep the loop's division of labour: the model proposes, the proof checker judges.
+
+Same division of labour as deixon, different claim. What CoqPilot and AutoVerus close is a proof obligation — this function meets its contract, for every input, unbounded — inside a proof assistant or Verus. Deixon's checkers are model checkers: its claim is bounded, names its scope, and never reaches for a proof. That is the series' first honesty point ([part 1]({{ site.baseurl }}{% post_url 2026-11-09-what-tests-cannot-see %})) stated as a difference between neighbors: **bounded, not proven**. Deixon also reaches its verdicts statically — a counterexample is confirmed against the real source without running the code — where a proof checker runs on a proof and answers yes or no.
+
+What proof generation leaves out:
+
+- **Interleavings.** A proof says a function meets its contract. The temporal family is exactly what contracts usually leave unwritten: two threads, a lock released in the wrong window, a wake-up lost between them. Deixon models the state cluster and its writers and exhausts the interleaving at small scope.
+- **Properties nobody wrote down.** Proof generation starts from a contract or a proof hole someone placed. Deixon's greenfield door starts from prose and an interview, asks about gaps and contradictions, and its from-code door proposes candidate slices from the code itself.
+- **A falsification check on the contract itself.** A wrong contract proves the wrong thing cleanly, and a [vacuous]({{ site.baseurl }}/#glossary) model checks cleanly. Deixon pays for its bounded claim with falsification controls — a seeded mutant that must trip the check, a clean control that must pass — while in a proof the contract and the checker carry the soundness. The two tools fail differently, and neither subsumes the other.
+
+A mature pipeline wants both: the proof holds the function to its contract, and deixon checks the system around it, bounded and confirmed, and guards the accepted properties afterwards.
+
+## LLM4TLA+ and nl2spec: prose into a formal spec
+
+[nl2spec](https://arxiv.org/abs/2303.04864) (2023) is the translation step on its own: an LLM turns unstructured natural-language requirements into temporal-logic formulas, and the framework maps subformulas back to the sentences they came from, so a person edits the sub-translations — add, delete, amend — instead of redrafting the whole formula. Its paper is about that editing loop and the ambiguity it is built around, with a user-study dataset and experiments on translation quality. LLM4TLA+ works the TLA+ side of the same step, from natural-language requirements to TLA+ specifications. Both stand in the same neighborhood as deixon's requirements door: the LLM writes the formal artifact.
+
+Same starting point, different finish. In the translation tools the formula is the output; a person reads the sub-translations and accepts the reading. Deixon's requirements door treats the drafted model as a hypothesis from the first line. Prose is numbered into requirements, confirmed in batches, and sliced into features by approval; contradictions, gaps and rules that nothing triggers become questions only a person can answer; a vague requirement gets a question, not a guess presented as fact ([part 2]({{ site.baseurl }}{% post_url 2026-11-10-how-it-works %})). Then the models meet the checkers, and the requirements loop does not call a model done until its requirements are falsifiable ([part 13]({{ site.baseurl }}{% post_url 2026-11-17-slices %})). Translation is where the requirements door starts, not where it ends.
+
+What the translation step leaves out:
+
+- **A checker.** A translated formula is a reading of the prose; the translation loop measures or accepts that reading. Nothing in it exhausts the state space or returns a counterexample trace. Deixon refines prose into Alloy and TLA+ models and runs the checkers on them, within stated bounds ([part 2]({{ site.baseurl }}{% post_url 2026-11-10-how-it-works %})).
+- **Anti-vacuity controls.** Editing sub-translations proves the formula says what the person meant; it does not show the formula can fail. Deixon requires each requirement to be falsifiable, and its from-code door tries every check against a mutant that must trip it and a control run that must pass ([part 11]({{ site.baseurl }}{% post_url 2026-11-14-structural-kombu %})).
+- **Confirmation on the record.** Who approved which requirement, in which round, against which text. Deixon records the approval rounds and the answers; a translation tool's output is the formula, and the agreement behind it stays outside the artifact.
+- **A guard afterwards.** Nothing pins the translated property to later changes. Deixon's goldens stand over the modeled slice after the run ([part 12]({{ site.baseurl }}{% post_url 2026-11-15-drift-kombu-hikari %})).
+
+Translation is the first step of the requirements door, not the door. These neighbors make the agent a better translator; deixon makes the translated spec answer to a checker, a person's confirmation, and a gate.
+
 ## The lightweight tradition
 
 A [1998 CMU survey](https://users.ece.cmu.edu/~koopman/des_s99/formal_methods/) of formal methods — Larch, SML, HOL, Petri nets (four earlier notations) — ends with a conclusion worth quoting in full: heavyweight methods that try to describe *all* of a system have overreached and generally failed, and "the lightweight approach, which provides a compromise between the necessities of engineering and the goals of formal design, provides a good compromise and is the most productive route for future research."
@@ -123,6 +150,21 @@ This is the complementary layer, not a competitor. AI review judges what reviewe
 
 The two layers also meet in the middle. When a reviewer writes "this races with logout", that sentence is a claim about interleavings. It is exactly what deixon's confirm path settles: model the slice, check it, confirm the trace against the code. And they guard against the same thing: Claude Code Review reads its rules only from the base branch, for the same reason deixon's bot-team mode will not count answers the dev bot could have written. What judges a change must not be editable by the change. Deixon's own change review now holds to that (RV1, borrowed from Claude Code Review's protected-branch rule): it reads the head's code but the base's decisions — answers, policy, screen records, scenarios, questions, deployment answers, driver files — and the head's edits to that state surface as `decision_changes`, each applying only once a person accepts it.
 
+## LLM-as-judge: the model as the referee
+
+[LLM-as-judge](https://arxiv.org/abs/2306.05685) names the practice of asking a strong model to score or compare outputs in place of a person. The paper that named it (Zheng et al., 2023) measured both the promise and the limits: strong judges such as GPT-4 reached over 80% agreement with human preferences — about the agreement humans reach with each other — and the same study lists the biases that come with it: position, verbosity, self-enhancement, and limited reasoning ability. In a code loop the judge is often the only referee: a model reads a diff or compares two candidate patches, and its vote decides. The AI code review section above is the productized version of the same instinct.
+
+Same premise — a machine has to check what a human can't read — with the referee swapped. A judge model is a *reading*: it can point at a suspicious thing, rank candidates, or screen a list, but it has no state space to exhaust, no counterexample trace to return, and no check that the trace fits the code. Deixon's verdict comes from the other side of the split: a model checker that exhausts a named bound and returns a trace, a static confirmation that the trace fits the real source, and gates that refuse a clean nobody demonstrated ([part 16]({{ site.baseurl }}{% post_url 2026-11-30-verification-gates %})). The checker can be wrong about the model — a property that cannot fail proves nothing — which is why the falsification controls exist; a judge model has no equivalent failure signal.
+
+What LLM-as-judge leaves out:
+
+- **Geometry.** A judge has an opinion about a pattern; a model checker enumerates interleavings. The reviewer who writes "this races with logout" is making the claim deixon's confirm path settles against the code ([part 2]({{ site.baseurl }}{% post_url 2026-11-10-how-it-works %})) — and a judge can only offer its reading of whether the claim is right.
+- **Scope and a bound.** A judge's verdict names no bound and no slice. A deixon verdict says what was modeled, what was confirmed, and what was left out ([part 16]({{ site.baseurl }}{% post_url 2026-11-30-verification-gates %})); a model's vote has no record to quote.
+- **The authors' own model in the loop.** Self-enhancement bias — a model rating its own family's outputs higher — is on the paper's list. Deixon's rule is that a model's output can only propose, never decide, and an agent cannot choose the judge: the person is asked once, by elicitation only, and the default is no ([part 19]({{ site.baseurl }}{% post_url 2026-11-30-judge-backends %})).
+- **A durable artifact.** A vote produces a score. Deixon's accepted properties become goldens that guard later changes (experimental).
+
+Deixon does use a model judge — [part 19]({{ site.baseurl }}{% post_url 2026-11-30-judge-backends %}) is where it lives — and that is the honest contrast. It is optional and off by default; the person's explicit yes turns on a fixed, versioned prompt with a JSON schema, a calibration table that is mostly refutations, and a recorded response per call. Its governing rule is the difference from the baseline: a judge call can rank, screen, or ask — never confirm, refute, or drop; checkers and the person keep those. So the line is not models versus no models; it is whether a model's output can become a verdict. In the baseline it does. In deixon it cannot, and the verdict still has to come from a checker or a person.
+
 ## Intent Lab: fellow TLA+ travelers
 
 [Intent Lab](https://intentlab.ai/) ([Yangqing Jia's](https://intentlab.ai/) team) builds an autonomous "fleet" that turns rough human intent into production systems. Notably, it uses TLA+ to build mission-critical infrastructure like their Agent FS filesystem, checking millions of states and working to ensure the TLA+-to-Rust/C conversion doesn't weaken end-to-end correctness.
@@ -168,12 +210,15 @@ One picture for the whole landscape. The rows are what each neighbor contributes
 | Specula (model checking) | concurrency bugs | code → TLA+ | reproduced bugs |
 | Harness² (neurosymbolic loop) | agent performance | tasks + scores | better harnesses |
 | Vericoding (deductive) | functional correctness | formal specs | proven code |
+| Proof generation (CoqPilot, AutoVerus) | functional correctness | proof holes / contracts | proofs a checker accepts |
+| LLM-to-spec (nl2spec; LLM4TLA+) | a formal specification; nothing proved | prose requirements | a spec a person edits |
 | Axiom Math (deductive) | functional correctness | specs → Lean | checked proofs |
 | Lightweight methods (both) | scoped properties | engineer-written models | counterexamples |
 | SDD (prompts) | steering, not proving | prose specs | agent-built code |
 | EGM (reader review) | a design a stranger can follow | design docs + fresh readers | approved designs |
 | Imandra (neurosymbolic) | program-logic questions | code → formal models | answers + proofs |
 | Qodo (review) | standards, review coverage | PRs + repo knowledge | governed merges |
+| LLM-as-judge (model vote) | a model's judgement | code, diffs, outputs | a score or a vote |
 | Intent Lab (model checking) | infra correctness | intent → systems | verified systems |
 | &Truth (deductive, pre-release) | everything | any code | checkable proofs |
 | Petra (neurosymbolic) | agent + code reliability | agent workflows | guarded agents |
@@ -181,6 +226,16 @@ One picture for the whole landscape. The rows are what each neighbor contributes
 | **deixon (model checking + neurosymbolic loop)** | temporal + structural | prose *or* code | demonstrated bugs + tripwires |
 
 The last row is this series' claim to a seat: a tool that starts from plain prose or from existing code alike, confirms its findings statically against the real code, without running it, and then stands guard over later changes to what it modeled. The neighbors each do something it doesn't; it does something none of them do. By bloodline: the deductive half proves functions; the model-checking half exhausts behaviors; the neurosymbolic entries — Imandra, Petra, Bedrock, Harness², and this tool — all pair a proposer with a judge.
+
+## Where deixon stands
+
+The checker-judged loop is not new. Specula, Imandra, vericoding, Harness², Bedrock's automated reasoning, and the LLM-to-spec neighbors above all put a model on the proposing side and a symbolic system on the judging side; the map's last row is not a claim to have invented that shape, and this series does not claim to be first to pair an LLM with a checker. What deixon adds is what stands around the verdict:
+
+- **Confirmation.** A counterexample is a hypothesis until it is confirmed statically against the real source, step by step, without running the code. A model-level finding is not a bug ([part 2]({{ site.baseurl }}{% post_url 2026-11-10-how-it-works %})).
+- **Refusal gates.** Falsification controls (a seeded mutant must trip the check, a clean control must pass), an English claim over every property, a reason written beside every opt-out, a revisit gate when the code moves under a model, and a clean refused over writers the model never saw ([part 16]({{ site.baseurl }}{% post_url 2026-11-30-verification-gates %})). They refuse to proceed rather than warn, and each leaves one legal way through. There is no merge gate: the guard hook is advisory, and a review refuses when an approved property newly confirms a defect.
+- **Evaluation discipline.** Pre-registered runs, blinded testers, frozen verdicts, and independent adjudication, with the grade stated per claim and the evidence linked beside the example ([part 21]({{ site.baseurl }}{% post_url 2026-11-20-evidence-overview %})). Nothing here is called *proven*: the checkers exhaust a stated bound, and the bound is named.
+
+The map's last row claims a seat, not a first: a checker-judged loop with the confirmation, the refusing gates, and the record attached.
 
 Next: [part 6]({{ site.baseurl }}{% post_url 2026-11-18-specula-deep-dive %}) opens three deep comparisons with the closest neighbors — then worked examples from part 9.
 

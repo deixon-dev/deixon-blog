@@ -41,6 +41,12 @@ The table as shipped is mostly refutations, which is the honest shape for a gate
 
 One rule governs every judge output (Rule 5): it can rank, screen, or ask, but never confirm, refute, or drop. Checkers and the person keep those. The judge moves work between queues; it closes nothing.
 
+## The wider practice: LLM-as-judge
+
+The common way to get a judgement without a checker is LLM-as-judge: a strong model scores or compares outputs in place of a person. [Zheng et al.](https://arxiv.org/abs/2306.05685) named the practice and measured it in 2023 — strong judges reached over 80% agreement with human preferences, about the level humans reach with each other — and listed its costs: position bias, verbosity bias, self-enhancement bias, and limited reasoning ability. In a code loop the model's vote is often the verdict itself. The [landscape]({{ site.baseurl }}{% post_url 2026-11-16-landscape %}) sets that baseline against a checker's trace, static confirmation, and the gates of [part 16]({{ site.baseurl }}{% post_url 2026-11-30-verification-gates %}).
+
+Here the same technique is confined to the judgements no checker can make — screening, triage, fresh readers — and every output stays a proposal under Rule 5 above. The difference is what an output may become. A vote is a reading standing in for a check; a judge call in this engine moves work between queues and closes nothing. Checkers and the person keep the verdict, and a person's explicit yes is what lets a model be called at all.
+
 ## Why there is no sampling backend
 
 An earlier sketch put MCP sampling first — the server borrowing the client's model, no second key or bill. Research killed it (`docs/user-manual/client-support.md`, surveyed November 2026): sampling is deprecated in MCP 2026-07-28 under SEP-2577, with new servers told to call provider APIs directly — and the clients most people use never implemented it. No Claude Code, no Claude Desktop, no Cursor, Cline, Windsurf, Zed, ChatGPT, or Codex CLI; only VS Code (labelled deprecated), fast-agent, opencode, Goose, and oterm. Requiring it would lock out the agents most people use. So the backends are the ones that work everywhere: hand back to the agent, a person-configured command, and a direct provider API with the person's own key.
