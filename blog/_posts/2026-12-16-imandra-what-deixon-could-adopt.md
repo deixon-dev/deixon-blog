@@ -1,0 +1,104 @@
+---
+title: "Imandra: what deixon could adopt, and where it should not go"
+description: "A report-backed adoption map: what Imandra's ImandraX and CodeLogician are, the paper's 41-47 point claim and its circular ground truth, a capability-by-capability verdict table, and the ordered worklist deixon could take on next."
+layout: post
+series: deixon
+part: 38
+date: 2026-12-16
+---
+
+*Part 38 of 38 in a series on deixon. [Part 5]({{ site.baseurl }}{% post_url 2026-11-16-landscape %}) placed Imandra on the landscape and [part 7]({{ site.baseurl }}{% post_url 2026-11-19-imandra-deep-dive %}) drew the fork. This post, written from a 16 December 2026 research report, turns the fork into a worklist: what deixon could build in its own way, and the places it should not follow.*
+
+*Needs: [part 5]({{ site.baseurl }}{% post_url 2026-11-16-landscape %}) (the landscape) and [part 7]({{ site.baseurl }}{% post_url 2026-11-19-imandra-deep-dive %}) (the deep comparison). Two markers run through this post, from the report. **Vendor claim** means the statement comes from Imandra's own pages and no independent check confirmed it. **Unverified** means the report could not confirm it in the public pages it read. Everything else is a fact from the linked source.*
+
+## What Imandra, ImandraX and CodeLogician are
+
+[Imandra](https://www.imandra.ai/) sells automated reasoning for software. Its engine, **ImandraX**, verifies programs written in IML, which the vendor describes as "a pure subset of OCaml". A verification goal is a boolean IML function that is either proved ("true for all possible inputs") or refuted with a concrete counterexample; bounded and unbounded verification are said to be integrated ([ImandraX introduction](https://docs.imandra.ai/universe/code_logician/about-imandrax/), as of 2026-12-16).
+
+**Region decomposition** is the mechanism the paper leans on. The directive `[@@decomp top ()]` partitions a function's input domain into disjoint symbolic regions, each with constraints, an invariant and sample points ([region decomposition docs](https://docs.imandra.ai/imandrax/decomp/)). Regions can be enumerated or merged; options include `~assuming` (a side condition) and `~basis` (do not unfold named functions).
+
+**CodeLogician** is a LangGraph agent that combines LLMs, ImandraX, static analysers and vector databases. Its documented loop: Python source is translated to IML (structure and control flow extracted, refactored to a pure functional style with loops as recursion, assumptions made explicit), refined to an executable model, then analysed. Interfaces are a CLI, an agent mode, a server, MCP, a VS Code extension and LangGraph RemoteGraph ([paper](https://arxiv.org/abs/2601.11840) §2 and §5; [introduction](https://docs.imandra.ai/universe/code_logician/introduction/); [PyPI](https://pypi.org/project/codelogician/)). The worked examples are Python; the docs mention Java only in passing, and the report found no supported-language list (unverified beyond Python).
+
+Imandra also lists adjacent products: SpecLogician (specifications), Imandra Markets and Connectivity (venue and FIX-protocol assurance), Imandra Grounds ("zero-trust AI coding", private preview), SysML v2 verification, and Imandra Autopilot ("coming soon"). The names are facts; the capabilities are mostly vendor claims ([imandra.ai](https://www.imandra.ai/), [financial-services](https://www.imandra.ai/financial-services), [sysml](https://www.imandra.ai/sysml)).
+
+Two things the report could not verify. The deployment claim — ImandraX "deployed in financial markets and safety-critical systems", with logos for Goldman Sachs, Citi, Euronext, DARPA and the US Navy, plus "over a decade in production" and "never lost an account" — is a vendor claim; logos show no scope or dates ([imandra.ai](https://www.imandra.ai/), [government](https://www.imandra.ai/government)). And the "proof object that can be independently checked" claim has no independent proof-checker or proof format in the pages read (vendor claim; checker unverified).
+
+## The paper's claim, and its caveats
+
+The paper — [Imandra CodeLogician: Neuro-Symbolic Reasoning for Precise Analysis of Software Logic](https://arxiv.org/abs/2601.11840), arXiv:2601.11840 (v1 17 Jan 2026, v2 6 Feb 2026) — is authored entirely at Imandra Inc. Its headline: formal augmentation closes a **41–47 percentage-point gap** in reasoning accuracy between LLM-only reasoning and LLM + CodeLogician.
+
+The caveats, from the report:
+
+- **Circular ground truth.** The benchmark's ground truth "comes from the exact region count produced by CodeLogician's decomposition analysis" (§7.2.1). The augmented arm *is* that analysis, so it scores near 1.0 by construction. The benchmark measures how well an LLM guesses what ImandraX would report, not how well it finds bugs.
+- **Vendor-authored.** The benchmark and the compared models are Imandra's own; the paper does not discuss this as a threat.
+- **Task type.** Counting paths and regions in small state-machine models is where LLMs are expected to be weak; the result does not transfer to finding real defects in production code.
+- **LLM judges.** Seven metrics — state-space estimation accuracy, outcome precision, direction accuracy, coverage completeness, control-flow understanding, edge-case detection and decision-boundary clarity — are scored by LLM judges (§7.2, §7.3.2). The paper says it plans deterministic complements.
+- **What is measured.** Fifty state-machine models, each with three questions (state-space estimation, conditional analysis, property verification), across domains including BGP routing, NPC pathfinding, a warehouse controller, an options market maker, a nuclear-reactor safety system and a TLS handshake (§7.1).
+
+The "prerequisite" framing and the abstract's opening sentence (LLMs "fundamentally lack the ability to perform precise, exhaustive mathematical reasoning about program behavior") could not be verified verbatim in the sections the report read; both are unverified until checked against the full PDF.
+
+What the paper does support is the neurosymbolic argument: **LLMs are unreliable at exhaustive enumeration, so delegate that enumeration to a solver.** It says nothing about the quality of CodeLogician's code-to-IML translation, which is the hard part for any tool in this family.
+
+## Capability map
+
+Legend for "deixon today": **S** supported, **P** partial, **N** not supported. Verdict: **Build** (worth doing in deixon's own way), **Misaligned** (conflicts with the verdict endpoint), **Out** (out of scope).
+
+| Capability | Imandra mechanism | deixon today | How deixon could do it in its own way | Verdict |
+|---|---|---|---|---|
+| Decision boundaries / symbolic-execution-like questions ("which inputs reach this branch?") | Region decomposition of an IML function: constraints, invariants, sample points per region | N | Alloy or Apalache over a *branch-condition slice*: enumerate satisfiable branch combinations with `run`/`instance`, report each as an input class; confirmation maps each region to the real condition lines statically. Output ends in a property verdict | Build, narrowly — only as a property (coverage, overlap, unreachable branch), never an open region report |
+| State-space exploration beyond model checking | Unbounded proofs by induction in ImandraX, integrated with bounded checking; also state-space *counting* via regions | P (TLC bounded; Apalache symbolic bounded) | Add an inductive-invariant mode via Apalache `Inv` checking; report "inductive" vs "bounded hold" as separate grades | Build (the label); region counting = Misaligned |
+| Contract / pre- and postcondition inference | LLM proposes goals; ImandraX proves or refutes | P (claims are hints to test; no postcondition inference) | Propose contracts from code, check with TLC/Alloy, confirm counterexamples statically, offer survivors to the person for the golden store | Build (fits golden-store flow) |
+| Counterexample generation and minimisation | Concrete counterexample from `verify`; `instance` for witnesses; minimisation not documented | S generation; minimisation P | Re-run the checker with tightened bounds until the violation vanishes; report the minimal config | Build (cheap) |
+| Code-as-written semantic Q&A ("what does this function return when x > 5?") | LLM translates to IML; ImandraX decomposes or evaluates; LLM answers | N | The same branch model could answer, but the answer is an oracle output with no gate, no falsification, no record | Misaligned; at most a read-only helper feeding property proposals |
+| Regression / tripwire enforcement | Verification goals re-run on change; a "governance" framing; Imandra Grounds (private preview; details unverified) | S (Experimental): golden store, advisory hook, refusing review | Harden: a CI-gated mode (currently advisory), properties proposed from contract inference | Build — deixon's core; needs evidence, not features |
+| Version-to-version equivalence | Equivalence of two IML functions as a verification goal (vendor claim) | P (`review_diff` re-checks both sides, reports restores/breaks; not equivalence) | TLC refinement or Alloy subset check between old and new slice; report "behaviour-preserving within bounds" or the first differing trace | Build (natural extension of `review_diff`) |
+| Requirements-to-formal-model | SpecLogician and an agentic spec flow (vendor claim / unverified) | S (prose → Alloy/TLA+ with user-resolved questions; Demonstrated in worked examples) | Keep; the differentiator is gaps and contradictions going to a person, fresh readers refereed by Alloy | Build (existing; keep) |
+| Interface / assumption checks | Explicit opaque functions, axioms, assumptions, approximation functions; `~assuming` | P (deployment model, interface-stability checks, `@carried-from`, unmodelled-writer refusal) | Make assumptions first-class `@assume` with source anchors, checked against in-tree callees, flagged when a diff touches them | Build (fits "nothing drifts silently") |
+| Large-codebase scale | Server mode with a project metamodel, dependency-ordered formalisation, minimal re-formalisation (paper §6; scale evidence unverified) | P (census, ranking, depth budget of about 3 slices; whole tree screened, little modelled) | Incremental re-checks keyed on slice digests, parallel checker runs; keep slice-first | Build incrementally; do not chase whole-program modelling |
+| Whole-program functional proofs | Theorem proving over IML | N | Out of the TLA+/Alloy envelope; a Lean path exists for packages but only as requirements input and person-exported facts | Out |
+| Test generation from regions | Region sample points → pytest tests (Python only; docs say TODO) | P (`model_derived_tests` writes outlines marked NOT EXECUTED) | Keep as outlines tied to confirmed findings and goldens | Build lightly; not a verdict |
+| Domain applications (FIX protocols, SysML v2, exchange rules) | Specialised products (vendor claim) | N | Not aligned with a general code-guard tool | Out |
+
+## Where deixon should not go
+
+Deixon's output is a *decision about a change*: a falsifiable property, a statically confirmed trace, and a person's approval. An oracle — "tell me about this code" — loses all three. That endpoint argument rules out six imports:
+
+- **No open-ended Q&A about code.** If the answer comes from an LLM-built model, nothing confirms the model matches the code. The report found no equivalent to deixon's confirmation step in the Imandra pages it read (unverified), so the capability is not free to copy.
+- **No exhaustiveness claims.** Region counts and "complete coverage" language need a faithful whole-function model. Deixon's rule — a bounded hold is never presented as exhaustive, and a verdict is at most "statically confirmed" — rules out "complete" claims. That is a strength, but it means deixon cannot compete on this benchmark.
+- **No region counts as a product.** A count is an answer nobody has to act on. Convert it to a property (coverage, overlap, unreachable branch) or leave it out.
+- **No broad program verification.** Proof-style claims (every input, any size) need a different logic and trust base than TLC/Alloy slices.
+- **No unchecked LLM translation into a verdict.** If a code-to-model step is added, its facts must be tagged `@code` and confirmed like the existing skeletons. The report notes deixon's ~3% mechanical-extraction rate shows how little can be trusted without that step.
+- **No vendor-style claims.** The claim registry already forbids "finds/catches" without Demonstrated evidence. Importing Imandra's "complete coverage" or "never lost an account" language would break that.
+
+## The ordered worklist
+
+Seven recommendations, in the report's order, each stated as a plan — none is done:
+
+1. **Equivalence-as-review.** Add a TLC refinement or Alloy subset check between base and head slice models, wired into `review_diff` as an `equivalent / diverges (trace)` line, confirmed statically in both versions. Bounded; report the bound.
+2. **Contract inference into the golden store.** Have the agent propose pre/postconditions and guard contracts as properties; the checker falsifies them; survivors go to the person; accepted ones join the golden store.
+3. **Inductive vs bounded label.** Add an "inductive" vs "bounded hold" label to every hold, using Apalache's inductive check where annotations exist.
+4. **Counterexample minimisation.** Automatically reduce the bound for each confirmed finding; a shorter trace improves the person's review and the test outlines.
+5. **Audited assumptions.** Add `@assume` with source anchors, checked against in-tree callees and flagged when a diff touches them — deixon's analogue of Imandra's opaque functions, with the drift rule on top.
+6. **Branch-coverage and overlap properties.** A narrow decision-boundary feature using Alloy `run`/`check`, reported as property verdicts, never as open-ended region reports.
+7. **Evidence before features.** The change guard (C-CODE-3) is Experimental. A Demonstrated run on a real, non-self-authored repository — a regression that the refusing review catches — is, in the report's assessment, more valuable than any item above.
+
+Open questions the report leaves: does CodeLogician check that its IML model matches the source (if it does not, deixon's confirmation step is a differentiator; if it does, the differentiator shrinks)? What is the real Python and Java coverage of the code-to-IML translation? Is the 41–47 point claim backed by an augmented-arm table independent of the ground-truth generator? How does Imandra Grounds work, and does it block merges? Could deixon expose a reasoner-agnostic property interface so ImandraX could act as a second judge beside TLC and Alloy — depending on the unknown licence and key requirements?
+
+## Sources
+
+The report this post is built on is a private research note of 2026-12-16; its public sources are these:
+
+- Paper abstract (v2): https://arxiv.org/abs/2601.11840v2
+- Paper HTML body: https://arxiv.org/html/2601.11840v2
+- Paper PDF: https://arxiv.org/pdf/2601.11840 and https://arxiv.org/pdf/2601.11840v2
+- AlphaXiv mirror: https://www.alphaxiv.org/abs/2601.11840
+- CodeLogician introduction: https://docs.imandra.ai/universe/code_logician/introduction/
+- ImandraX introduction: https://docs.imandra.ai/universe/code_logician/about-imandrax/
+- Region decomposition: https://docs.imandra.ai/imandrax/decomp/
+- PyPI (codelogician): https://pypi.org/project/codelogician/
+- Imandra: https://www.imandra.ai/
+- Imandra financial services: https://www.imandra.ai/financial-services
+- Imandra SysML v2: https://www.imandra.ai/sysml
+- Imandra government: https://www.imandra.ai/government
+
+{% include series.html %}

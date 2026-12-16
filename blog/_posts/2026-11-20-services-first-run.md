@@ -7,7 +7,7 @@ part: 27
 date: 2026-11-20
 ---
 
-*Part 27 of 37 in a series on deixon. [Part 15]({{ site.baseurl }}{% post_url 2026-11-20-code-mode-closes %}) closed the gate audit. This one reopens the evidence drawer for the first run on services instead of libraries. Evidence: the run records (kept privately) — a Demonstrated case at internal measurement.*
+*Part 27 of 38 in a series on deixon. [Part 15]({{ site.baseurl }}{% post_url 2026-11-20-code-mode-closes %}) closed the gate audit. This one reopens the evidence drawer for the first run on services instead of libraries. Evidence: the run records (kept privately) — a Demonstrated case at internal measurement.*
 
 *Needs: comfort reading short Python excerpts. Two projects (Saleor, Healthchecks), file by file.*
 
@@ -52,7 +52,7 @@ Interfaces are the standing zero: no publish, no refinement, no composition call
 
 Frozen scores: run43 `b0164b4e…` (private).
 
-*Series note (2026-12-04, corrected 2026-12-16): numbering has since settled at 37 parts with the hub index. This note replaces an earlier, internal planning note that is not published here; the 37-part count is the series as published.*
+*Series note (2026-12-04, corrected 2026-12-16): numbering has since settled at 38 parts with the hub index. This note replaces an earlier, internal planning note that is not published here; the 38-part count is the series as published (part 38 appended 2026-12-16).*
 
 *Series note (2026-12-02): "queues and replicas stayed dark" and the standing zero on interfaces predate two arrivals: skeleton INSTANCE of queue/replica platform modules, and review covering interface-only changes including deletion.*
 

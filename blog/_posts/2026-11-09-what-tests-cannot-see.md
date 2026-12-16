@@ -7,7 +7,7 @@ part: 1
 date: 2026-11-09
 ---
 
-*Part 1 of 37 in a series on deixon (Greek δεῖξον, "show!", said DAYK-son), a tool that turns requirements or code into checkable [Alloy]({{ site.baseurl }}/#glossary) and [TLA+]({{ site.baseurl }}/#glossary) [guardrails]({{ site.baseurl }}/#glossary). Every example links to its evidence.*
+*Part 1 of 38 in a series on deixon (Greek δεῖξον, "show!", said DAYK-son), a tool that turns requirements or code into checkable [Alloy]({{ site.baseurl }}/#glossary) and [TLA+]({{ site.baseurl }}/#glossary) [guardrails]({{ site.baseurl }}/#glossary). Every example links to its evidence.*
 
 *Needs: nothing — start here. The idea in plain words.*
 
@@ -55,7 +55,7 @@ Five worked examples follow, each with its evidence, tagged by capability:
 - [The pool that overfilled]({{ site.baseurl }}{% post_url 2026-11-14-structural-kombu %}) — a race through the structural lens: an Alloy counterexample you can read as a snapshot instead of a trace (1).
 - [The guard that fires]({{ site.baseurl }}{% post_url 2026-11-15-drift-kombu-hikari %}) — two changes that break guarded properties, one temporal and one structural, both caught at review time (2).
 
-Before those, the next post walks through [how the tool works]({{ site.baseurl }}{% post_url 2026-11-10-how-it-works %}): the two checkers, the loop around them, and the methodology that keeps the tool honest — [blinded]({{ site.baseurl }}/#glossary) testers, [preregistered]({{ site.baseurl }}/#glossary) predictions, and a rule that nothing is called a bug until the trace is confirmed against the real code. In reading order the series runs as a funnel: try it (posts 3–4), [the landscape]({{ site.baseurl }}{% post_url 2026-11-16-landscape %}) (post 5: Specula, vericoding, Imandra, and the rest) with deep comparisons (posts 6–8), worked examples (posts 9–12), gates (posts 14–20), the evidence drawer (posts 21–28), and advanced posts (29–37).
+Before those, the next post walks through [how the tool works]({{ site.baseurl }}{% post_url 2026-11-10-how-it-works %}): the two checkers, the loop around them, and the methodology that keeps the tool honest — [blinded]({{ site.baseurl }}/#glossary) testers, [preregistered]({{ site.baseurl }}/#glossary) predictions, and a rule that nothing is called a bug until the trace is confirmed against the real code. In reading order the series runs as a funnel: try it (posts 3–4), [the landscape]({{ site.baseurl }}{% post_url 2026-11-16-landscape %}) (post 5: Specula, vericoding, Imandra, and the rest) with deep comparisons (posts 6–8), worked examples (posts 9–12), gates (posts 14–20), the evidence drawer (posts 21–28), and advanced posts (29–38).
 
 Two posts to know by name: [slices]({{ site.baseurl }}{% post_url 2026-11-17-slices %}) (post 13, the trust point — what gets checked and how to watch the gaps) and [the evidence overview]({{ site.baseurl }}{% post_url 2026-11-20-evidence-overview %}) (post 21, every run calibrated with its numbers).
 

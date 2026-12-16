@@ -7,13 +7,23 @@ part: 7
 date: 2026-11-19
 ---
 
-*Part 7 of 37 in a series on deixon. The [landscape]({{ site.baseurl }}{% post_url 2026-11-16-landscape %}) called Imandra the neurosymbolic kin. This post draws the fork precisely.*
+*Part 7 of 38 in a series on deixon. The [landscape]({{ site.baseurl }}{% post_url 2026-11-16-landscape %}) called Imandra the neurosymbolic kin. This post draws the fork precisely.*
 
 *Needs: [part 5]({{ site.baseurl }}{% post_url 2026-11-16-landscape %}) (the landscape). Answers versus verdicts.*
 
 ## What Imandra is
 
-[Imandra](https://www.imandra.ai/) builds neurosymbolic reasoning: its CodeLogician agent has LLMs construct explicit formal models of software, and its ImandraX engine — which Imandra states is used in financial markets and safety-critical systems — reasons over them to answer rich semantic questions about program logic: state spaces, control flow, decision boundaries, edge cases. Their [paper](https://arxiv.org/abs/2601.11840) introduces code-logic-bench and reports that formal augmentation closes a 41–47 percentage-point accuracy gap over LLM-only reasoning. The abstract's opening sentence is: LLMs "fundamentally lack the ability to perform precise, exhaustive mathematical reasoning about program behavior."
+[Imandra](https://www.imandra.ai/) builds neurosymbolic reasoning: its CodeLogician agent has LLMs construct explicit formal models of software, and its ImandraX engine reasons over them to answer semantic questions about program logic: state spaces, control flow, decision boundaries, edge cases. Imandra states that ImandraX is deployed in financial markets and safety-critical systems; that deployment claim is the vendor's, not independently verified here. CodeLogician's endpoint is not only answers: it also emits verification goals, region-based test cases and a governance framing for keeping checks in place. Their [paper](https://arxiv.org/abs/2601.11840) introduces code-logic-bench and reports that formal augmentation closes a 41–47 percentage-point accuracy gap over LLM-only reasoning. What the benchmark actually measures, and what its headline does and does not support, is in the reading below.
+
+## Reading the paper
+
+[code-logic-bench](https://arxiv.org/abs/2601.11840) (arXiv:2601.11840, v1 17 Jan 2026, v2 6 Feb 2026) is Imandra's own benchmark, and its headline is vendor-authored: every listed author is at Imandra Inc. The report of 16 December 2026 reads it as follows.
+
+- **Circular ground truth.** The benchmark's ground truth "comes from the exact region count produced by CodeLogician's decomposition analysis" (paper §7.2.1). The augmented arm *is* that analysis, so it scores near 1.0 by construction. The benchmark measures how well an LLM guesses what ImandraX would report, not how well it finds bugs.
+- **What it actually measures.** Fifty state-machine models, each with three questions — state-space estimation, conditional analysis, property verification — across domains such as BGP routing, NPC pathfinding, a warehouse controller, an options market maker, a nuclear-reactor safety system and a TLS handshake (paper §7.1). Seven metrics are scored by LLM judges (paper §7.2, §7.3.2): state-space estimation accuracy, outcome precision, direction accuracy, coverage completeness, control-flow understanding, edge-case detection and decision-boundary clarity. The "41–47 points" is the gap between the LLM-only arms and the augmented arm, described in the paper as "complete coverage".
+- **The quoted sentence and "prerequisite".** The abstract's opening sentence — LLMs "fundamentally lack the ability to perform precise, exhaustive mathematical reasoning about program behavior" — is the sentence the report could not verify verbatim in the sections it read, and the report could not find the word "prerequisite" verbatim there either. Treat both as unverified until checked against the full PDF.
+
+What the paper does support is the neurosymbolic argument: **LLMs are unreliable at exhaustive enumeration — counting paths and regions is exactly where they are weak — so delegate that enumeration to a solver.** Deixon shares that argument. What the paper does not support: that formal augmentation is a prerequisite for software-correctness work, or that CodeLogician's code-to-IML translation is faithful. The translation is the hard part for any tool in this family, and the report found no mechanism that confirms each model fact against the source (unverified).
 
 ## Capability overlap
 
@@ -37,7 +47,7 @@ Use Imandra before the change ("what does this actually do?") and deixon across 
 
 ## Contrasting example: the 41-point gap meets the lost wake-up
 
-Imandra's exhibit: across tested models, LLM-only reasoning about program logic fails exactly where exhaustiveness matters — edge cases, decision boundaries, state coverage — and formal augmentation recovers 41–47 points of accuracy. Imandra presents the gap as what its formal augmentation measures against statistical guessing.
+Imandra's exhibit: across the paper's tested models, LLM-only reasoning about program logic fails where exhaustiveness matters — edge cases, decision boundaries, state coverage — and the augmented arm recovers 41–47 points. As the reading above notes, that gap is measured against Imandra's own region decomposition, so it shows LLMs guess badly at exhaustive enumeration, not that the augmented arm finds bugs in production code.
 
 Deixon's mirror exhibit is the lost wake-up found in the `stomp` messaging library ([part 10]({{ site.baseurl }}{% post_url 2026-11-13-temporal-stomp %})): an LLM reading `__notify` would likely call it correct — notify, release, record, all present. The defect isn't in any line; it's in the interleaving *between* lines 666 and 668, which only exhaustive state exploration finds. A forced-schedule replay that earlier versions of deixon had — since retired, deixon is static-only now — demonstrated it on running code at the time (10 hangs in 3,000 unforced trials). An LLM reading the lines individually has no interleaving to check; a model checker asked "show me every interleaving" catches the latent hang.
 

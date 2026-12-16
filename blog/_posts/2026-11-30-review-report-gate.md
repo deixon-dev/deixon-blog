@@ -7,7 +7,7 @@ part: 18
 date: 2026-11-30
 ---
 
-*Part 18 of 37 in a series on deixon. [Part 12]({{ site.baseurl }}{% post_url 2026-11-15-drift-kombu-hikari %}) added plain-words implications to every break and restore, and the [previous post]({{ site.baseurl }}{% post_url 2026-11-30-skeleton-tripwire %}) covered drift in unmodeled slices. This one closes the last hole in the review: the sentences themselves, and what checks them.*
+*Part 18 of 38 in a series on deixon. [Part 12]({{ site.baseurl }}{% post_url 2026-11-15-drift-kombu-hikari %}) added plain-words implications to every break and restore, and the [previous post]({{ site.baseurl }}{% post_url 2026-11-30-skeleton-tripwire %}) covered drift in unmodeled slices. This one closes the last hole in the review: the sentences themselves, and what checks them.*
 
 *Needs: [part 12]({{ site.baseurl }}{% post_url 2026-11-15-drift-kombu-hikari %}) (the guard firing). One gate.*
 
