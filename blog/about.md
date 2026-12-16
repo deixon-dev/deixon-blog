@@ -3,7 +3,7 @@ layout: page
 title: About
 ---
 
-deixon (Ancient Greek **δεῖξον**, *"show!"*, said DAYK-son) is lightweight neurosymbolic verification and regression guarding for coding agents, over MCP. Model what you have, or what you plan to build: it turns requirements or existing code into Alloy and TLA+ models, checks them exhaustively at small scope, confirms what it finds against the real code, and then guards later changes against the models. It works on two kinds of defect: temporal (races, deadlocks, lost wake-ups, ordering violations) and structural (broken shape invariants in data and APIs).
+deixon (Ancient Greek **δεῖξον**, *"show!"*, said DAYK-son) is a lightweight neurosymbolic verification and regression-guarding layer for coding agents, over MCP. The agent writes the code and the models; real model checkers — TLC for TLA+, the Alloy Analyzer for structure, with Apalache as a deeper TLA+ backend — judge them within stated bounds, and every counterexample is confirmed against the real source before it is called a bug. It works shift-left before code ships, as a baseline audit of existing code, and as a change review / regression guard as changes land; it looks for temporal defects (data races, lost updates, deadlocks) and structural defects (missing guards, bad defaults, unchecked cross-component assumptions).
 
 The worked examples' evidence (the pool, kombu and engine-spike files) is in [this blog's repository](https://github.com/deixon-dev/deixon-blog/tree/main/evidence). The benchmark and run records behind the evaluation posts are kept privately; ask the author for access.
 

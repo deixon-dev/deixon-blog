@@ -11,6 +11,23 @@ date: 2026-11-09
 
 *Needs: nothing — start here. The idea in plain words.*
 
+Coding agents write code fast; model checkers judge it precisely. deixon is the MCP server between them.
+
+deixon is a lightweight neurosymbolic verification and regression-guarding layer for coding agents. Delivered as an
+MCP server, it pairs an agent's code-generation speed with real model checkers — TLC for TLA+ and the Alloy Analyzer
+for structure, with Apalache as a deeper TLA+ backend — so the agent proposes code and models and the checkers judge
+them within stated bounds. A model-level finding is a lead until it is confirmed statically against the real source;
+nothing is called a bug before that.
+
+What that gives you:
+
+- **Shift-left verification** — requirements refined into TLA+ and Alloy specs before code ships.
+- **Baseline audit** — whole-tree risk triage of existing code, then checked slices.
+- **Change review / regression guard** — accepted properties pinned as goldens and re-checked as changes land.
+- **Evidence-grounded reports** — results tied to counterexamples and confirmed against the real source.
+- **Requirements refinement** — gaps and contradictions surfaced and resolved with you (experimental).
+- **Independent re-reading** — fresh readers that never saw the conversation (experimental).
+
 A test suite can pass three thousand times and still miss the bug. In one case below, a messaging library's `send()` hung — but only when two threads interleaved inside a five-line window, which happened in 10 trials out of 3,000. The suite was green. The bug was real. The coverage number is no comfort to a user staring at a frozen connection.
 
 That is the gap this series is about. Tests check *instances*: this input, this timing, this interleaving. Two large families of defect live outside any instance you thought to construct:
