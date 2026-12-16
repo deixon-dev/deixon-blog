@@ -7,7 +7,7 @@ part: 6
 date: 2026-11-11
 ---
 
-*Part 6 of 36 in a series on deixon. The [landscape]({{ site.baseurl }}{% post_url 2026-11-16-landscape %}) named Specula the closest neighbor. This post earns that claim line by line.*
+*Part 6 of 37 in a series on deixon. The [landscape]({{ site.baseurl }}{% post_url 2026-11-16-landscape %}) named Specula the closest neighbor. This post earns that claim line by line.*
 
 *Needs: [part 5]({{ site.baseurl }}{% post_url 2026-11-16-landscape %}) (the landscape) or [part 13]({{ site.baseurl }}{% post_url 2026-11-17-slices %}) (the trust point). The closest-neighbor comparison.*
 

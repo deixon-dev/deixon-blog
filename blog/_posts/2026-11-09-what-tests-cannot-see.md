@@ -7,7 +7,7 @@ part: 1
 date: 2026-11-09
 ---
 
-*Part 1 of 36 in a series on deixon (Greek δεῖξον, "show!", said DAYK-son), a tool that turns requirements or code into checkable [Alloy]({{ site.baseurl }}/#glossary) and [TLA+]({{ site.baseurl }}/#glossary) [guardrails]({{ site.baseurl }}/#glossary). Every example links to its evidence.*
+*Part 1 of 37 in a series on deixon (Greek δεῖξον, "show!", said DAYK-son), a tool that turns requirements or code into checkable [Alloy]({{ site.baseurl }}/#glossary) and [TLA+]({{ site.baseurl }}/#glossary) [guardrails]({{ site.baseurl }}/#glossary). Every example links to its evidence.*
 
 *Needs: nothing — start here. The idea in plain words.*
 
