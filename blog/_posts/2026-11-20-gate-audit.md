@@ -4,7 +4,7 @@ description: "Four agent runs read an instruction and skipped it. Three cheap ch
 layout: post
 series: deixon
 part: 14
-date: 2026-11-11
+date: 2026-11-20
 ---
 
 *Part 14 of 37 in a series on deixon. [Part 4]({{ site.baseurl }}{% post_url 2026-11-20-how-to-talk %}) showed the conversation that produces a verdict. This post asks what happens when the agent in that conversation skips a step, and what can stop it. Evidence: the round records, kept privately (see the evidence note at the end).*
@@ -61,7 +61,7 @@ Then a real reader run. The example from [part 5]({{ site.baseurl }}{% post_url 
 
 The fixes are tested by mutation, not by agents. No trial has yet shown that agents behave differently because a removed requirement now asks, or because the answers file is frozen. The fresh readers are not measured on seeded defects; the 22-second run is one example with a defect we planted. Each claim in this post is backed by its record, and those records say the same.
 
-[Part 15]({{ site.baseurl }}{% post_url 2026-11-20-code-mode-closes %}) runs the same audit on the code mode, and closes eight more routes.
+[Part 15]({{ site.baseurl }}{% post_url 2026-11-20-code-mode-closes %}) runs the same audit on the code mode, and closes seven more routes.
 
 And one hole stays open, by design: the gate that needs the person. In the third outside-input trial, a bot played the person, and twice it confirmed a claim it should have caught. deixon now quotes the claim in every such question, so the person reads exactly what they are agreeing to. Reading it is still the person's job. Every other gate holds until a checker agrees or the person does. That one holds until the person reads.
 

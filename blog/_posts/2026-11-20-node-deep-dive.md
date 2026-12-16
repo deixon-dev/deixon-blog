@@ -4,16 +4,15 @@ description: "Eight blind first-looks at the bull job queue in Node.js: a shared
 layout: post
 series: deixon
 part: 26
-date: 2026-11-11
+date: 2026-11-20
 ---
 
 *Part 26 of 37 in a series on deixon. [Part 21]({{ site.baseurl }}{% post_url 2026-11-20-evidence-overview %}) opened the file drawer. This post reads the Node drawer all the way through: the first project in a fourth language. Evidence: the run records (kept privately) — a Demonstrated case at internal measurement.*
 
 *Needs: comfort reading short JavaScript excerpts. One project (bull), file by file.*
 
-{% include series.html %}
 
-bull is a Node.js job queue over Redis: producers add jobs, workers process them with concurrency, locks, retries, delays and priorities. The tool looked at it eight times. Runs 38 and 41 are cleanroom experiments that set blinded testers on unlabelled code trees — four bull packets per run (plus four on socket.io, then bull again with async and ava); each tester session gets one tree, the engine, and the brief. Each blinded, each on a tree fixed before any tester ran, each working static-only — reading code, never running it. That last clause first, because it bounds everything below: bull verdicts are statically confirmed plus blind-adjudicated, never demonstrated on running code, and the deployment models are unconfirmed guesses at how the code is called, so caller threading is assumed where the verdicts say so. With that stated: the eight testers filed 25 findings (2 withdrawn as superseded), clustered into 15 claim groups, every live subclaim judged real by a fresh blind adjudicator — 23 for 23 — with two exact own-fix matches and one exact open-fix match.
+bull is a Node.js job queue over Redis ([github.com/OptimalBits/bull](https://github.com/OptimalBits/bull), MIT): producers add jobs, workers process them with concurrency, locks, retries, delays and priorities. Excerpts below are short ones from that project, reproduced under its licence. The tool looked at it eight times. Runs 38 and 41 are cleanroom experiments that set blinded testers on unlabelled code trees — four bull packets per run (plus four on socket.io, then bull again with async and ava); each tester session gets one tree, the engine, and the brief. Each blinded, each on a tree fixed before any tester ran, each working static-only — reading code, never running it. That last clause first, because it bounds everything below: bull verdicts are statically confirmed plus blind-adjudicated, never demonstrated on running code, and the deployment models are unconfirmed guesses at how the code is called, so caller threading is assumed where the verdicts say so. With that stated: the eight testers filed 25 findings (2 withdrawn as superseded), clustered into 15 claim groups, every live subclaim judged real by a fresh blind adjudicator — 23 for 23 — with two exact own-fix matches and one exact open-fix match.
 
 ## The exact match: the timer name every job shared
 
@@ -64,7 +63,7 @@ Queue.prototype.whenCurrentJobsFinished = function(){
         _this.on('failed', resolver);
 ```
 
-A job completing inside the count-then-listen gap emits before the listeners attach, so the count is never reached and `pause(true)`/`close()` hang. Three packets on three trees (December 2016, November 2016, February 2017) filed it independently — all adjudicated real (verdict) — and none of the three trees' labels is this defect. It is the strongest signal in the Node runs that tester-authored slices converge on real defects without proposer guidance: same mechanism, three blind sessions, zero proposals to point at it.
+A job completing inside the count-then-listen gap emits before the listeners attach, so the count is never reached and `pause(true)`/`close()` hang. Three packets on three trees (December 2016, November 2016, February 2017) filed it independently — all adjudicated real (verdict) — and none of the three trees' labels is this defect. That three blind sessions converged on the same mechanism with zero proposals to point at it is evidence that tester-authored slices find real defects without proposer guidance.
 
 ## The boundary the tool cannot cross
 
@@ -78,7 +77,7 @@ Five bull packets missed their labels, all the same way: the tester filed real b
 
 ## Numbers
 
-Eight packets, 25 findings filed (2 withdrawn), 23 live subclaims in 15 groups, 23 judged real — 14 races, 9 deterministic. Three label matches (2 own exact, 1 open exact), all blind-matcher verdicts (MATCHES, the match label). Zero wrong-direction verdicts, zero isolation violations. Wall time 0.22–0.39 h per packet. Frozen scores: run38 `9388ddbb…`, run41 `44b16beb…`.
+Eight packets, 25 findings filed (2 withdrawn), 23 live subclaims in 15 groups, 23 judged real — 14 races, 9 deterministic. Three label matches (2 own exact, 1 open exact), all blind-matcher verdicts (MATCHES, the match label). Zero wrong-direction verdicts, zero isolation violations. Wall time 0.22–0.39 h per packet. Frozen scores: run38 `9388ddbb…`, run41 `44b16beb…` (private).
 
 *Evidence note (2026-11-23): the run records this post cites are kept privately; ask the author for access.*
 
@@ -87,3 +86,4 @@ Eight packets, 25 findings filed (2 withdrawn), 23 live subclaims in 15 groups, 
 *Series note (2026-12-03): one Node miss shape postdates this drawer. Dispatcher-shaped code — state behind computed keys and symbol-keyed methods — extracts read-only with collapsed method names, so multi-writer counting never fires: a dedicated undici bench recalls 0/8 at every cutoff, and a constructed acquire/release race draws 0 proposals. Measured on the current engine; the drawer above is unchanged.*
 
 *Series note (2026-12-08): that miss shape has partly closed, and the figure moved. The Node extractor now resolves computed keys (module-const key tables, `Symbol.for` by registry key, a bare `Symbol` by const identity; inline, dynamic and shadowed keys stay silent) and gives symbol-keyed methods distinct names, so the state they write reaches the index under named slots. A dispatcher pattern track landed with it: 3 kinds — a listener removed unevenly across one event's handlers, sibling callbacks sharing one teardown callee, a destroy followed by a redrive. On the same dedicated undici set: 3 of 8 items recalled at rank 50 and 3 of 8 at rank 100, where the 12-03 note recorded 0 of 8 at every cutoff; 5 of the 8 stay missed. The constructed acquire/release race is not one of the 3 dispatcher shapes, so the pattern track does not reach it. Measured on our own held-out set, kept private and not independently checkable; the drawer above is unchanged.*
+{% include series.html %}

@@ -1,6 +1,6 @@
 ---
 title: "Six gates before a CWE: what a security slice has to earn"
-description: "The blind KEX race from part 22, taken through deixon's security admission: what a security slice is, what each of six gates reads, the honest 3/6 → 6/6 path with its refusals, and the exact admitted sentence with its six limits."
+description: "The blind KEX race from part 22, taken through deixon's security admission: what a security slice is, what each of six gates reads, the 3/6 → 6/6 path with its refusals, and the exact admitted sentence with its six limits."
 layout: post
 series: deixon
 part: 37
@@ -42,7 +42,7 @@ The fault site is [part 22]({{ site.baseurl }}{% post_url 2026-11-20-sshd-deep-d
 | **G2** | non-vacuous actual peer reachability: the obligations' facts, not the model's word | four static facts read off the tree: **peer-origin** (the pinned peer-message entry reaches the sink over resolved in-tree calls; the sink's read at the fault line), **async-transport** (the writer is a listener registered on a future, and nothing the publisher does at or after the registration is recorded as a wait), **publish-before-assign** (a state the path reads before the use was written on a line before the registration, distinct from the racing field), **null-sink** (nothing between the sink's entry and the use tests the field for null). The pass reason quotes the record's own evidence — callee names and lines — clause by clause |
 | **G3** | a confirmed null/unready fault at the sink, with its abort semantics, from the tree's own confirmation log | a confirmation recorded as `confirmed` at `AbstractSession.java:771`, re-read from the log by id so one that was never recorded cannot be pasted in; the **abort path**: the throwable leaves the message handler, an `exceptionCaught` takes it, and that handler closes the session |
 | **G4** | every control holds with its expected polarity, and the negative conditions are distinguished | six controls, below: the causal run violated, the synchronised and sync-transport variants clean, the patched variant clean, the temporal-only variant violated under the local property, and a non-vacuity check that the trace passes through both actors' actions |
-| **G5** | an independent reviewer accepted the category, its reading fixed before its verdict was shown | a reviewer **other than the implementer**; a **reading** whose sequence number is before the verdict's; both naming the manifest's same `model_sha256`; the verdict recorded **blind** and **real**; accepted category **`CWE-362`** |
+| **G5** | a second, separately named reviewer record self-attested in the manifest accepted the category, its reading fixed before its verdict was shown (not independently verified; an identity check, not a person check) | a reviewer **other than the implementer**; a **reading** whose sequence number is before the verdict's; both naming the manifest's same `model_sha256`; the verdict recorded **blind** and **real** in the manifest; accepted category **`CWE-362`** |
 | **G6** | exactly the allowed wording and limits, on every statement record, each appended by an owner other than the implementer | the profile's one sentence and all six limits, matched symmetrically — nothing missing, nothing added — on **every** statement record, appended by the manifest's **owner**, who is not the implementer. The run writes no statement; nothing in deixon writes one |
 
 A few of those readings are worth a sentence each, because they are where the gates stopped trusting a summary:
@@ -66,7 +66,7 @@ A few of those readings are worth a sentence each, because they are where the ga
 | `temporal-only` | a local caller drives the same path, with no remote actor | violated under `NoNullExchange` — the race is a temporal defect on its own, and the remote peer is what the security reading adds |
 | `non-vacuous` | the violation's trace must pass through both actors' actions | violated — the property fails on a reachable run that uses the real actions, not because a guard was dropped or an action is dead |
 
-## The honest path: 3/6 → 4/6 → 5/6 → 6/6
+## The path: 3/6 → 4/6 → 5/6 → 6/6
 
 The admission did not start at six. Each step below is a gate that refused, and what the refusal named:
 
@@ -78,7 +78,7 @@ The admission did not start at six. Each step below is a gate that refused, and 
 
 **4/6 — the rebuilt causal model.** The fix was to the model, not to the gate. The rebuilt model adds a local-caller action and guards the actors explicitly: the peer action `ReceivePeerKexMessage` reads `Peer = "remote"`, the local action reads `Peer = "local"`. Overriding the constant now selects *which actor runs the path* rather than a constant no step reads. The `temporal-only` control passes with its expected polarity, and only then does G4 go green. (The test suite keeps the old shape as a fixture: deleting the two guards restores the vacuous variant, its outcome string is unchanged, and G4 refuses it anyway.)
 
-**5/6 — a blind independent reader.** A reviewer other than the implementer recorded a reading of the model — sequence number fixed before the verdict was shown — then a verdict: blind, real, accepted category `CWE-362`, both records naming the same `model_sha256` as the manifest. G5 goes green.
+**5/6 — a separately named reviewer record.** A reviewer other than the implementer recorded a reading of the model — sequence number fixed before the verdict was shown — then a verdict: blind, real, accepted category `CWE-362`, both records naming the same `model_sha256` as the manifest. G5 goes green. As the G5 note above states, these records are hand-written into the manifest (not independently verified), so "independent" here means the manifest names a second reviewer (an identity check, not a person check) — it does not establish that two different names are two different people.
 
 **6/6 — the owner's statement.** The manifest's owner — not the implementer — appended the exact sentence and the six limits. G6 reads every statement record, requires the profile's wording and limits with nothing missing and nothing added, and requires the appender to be the owner. That record is hand-written: the run appends evidence only, and `NO_STATEMENT_WRITER` says so in the refusal for a missing statement. The admission then hands back the claim as **one value** — the sentence and the limits together — so nobody can print the sentence alone.
 
@@ -101,6 +101,12 @@ And the six limits that come with it, word for word, as the profile holds them:
 
 The claim registry's row for this result repeats the sentence and all six limits verbatim. That is deliberate: the limits must survive into any public restatement, so the admission hands them out as one value rather than as a sentence a caller could print alone.
 
+Three more limits belong beside the printed claim, and the gates above do not supply them:
+
+- **"Found" is the pipeline's claim.** The word is the admission's, for a defect that was found by a tester in a 2025 blinded first-look (part 22) and already fixed upstream. The sentence claims the pipeline matched and confirmed a known defect; it is not a new disclosure.
+- **The CWE classification is deixon's own.** The upstream fix (PR #924, "Fix another race condition in KEX") says "race condition" and assigns no CWE. CWE-362 and CWE-476 are assigned by this admission (shared-resource synchronization, then a null dereference), not by the maintainers.
+- **Not reviewed or confirmed by the Apache MINA SSHD project.** The defect was previously reported (and fixed) upstream; the project has not reviewed or confirmed this admission's reading of it. The manifest behind the gates is not published; the Sources below link the admission's tests, so the reviewer and owner records are self-attested in that manifest and cannot be checked here.
+
 ## What the claim is not
 
 The six limits are not boilerplate; each one is doing work, and the post repeats them so this page cannot be quoted without them:
@@ -116,13 +122,13 @@ One more thing the limits do not say but the record does: **the defect is known 
 
 ## Why this is the series' position, not a new one
 
-Nothing in the admission loop is new to this series. The [neurosymbolic]({{ site.baseurl }}/#glossary) loop is the one [part 1]({{ site.baseurl }}{% post_url 2026-11-09-what-tests-cannot-see %}) and [part 2]({{ site.baseurl }}{% post_url 2026-11-10-how-it-works %}) described: the agent proposes, the checkers judge, and the word names the *method* — a neural proposer judged by symbolic checkers — not a class of target system; the target is an [agentic AI system]({{ site.baseurl }}/#glossary). The refusal vocabulary is [part 16]({{ site.baseurl }}{% post_url 2026-11-30-verification-gates %})'s: a gate that refuses is the product working, and each refusal names what is missing.
+Nothing in the admission loop is new to this series. The [neurosymbolic]({{ site.baseurl }}/#glossary) loop is the one [part 1]({{ site.baseurl }}{% post_url 2026-11-09-what-tests-cannot-see %}) and [part 2]({{ site.baseurl }}{% post_url 2026-11-10-how-it-works %}) described: the agent proposes, the checkers judge, and the word names the *method* — a neural proposer judged by symbolic checkers — not a class of target system; the intended target class is [agentic AI systems]({{ site.baseurl }}/#glossary), and this admission is on a conventional Java library, Apache MINA SSHD, not on one. The refusal vocabulary is [part 16]({{ site.baseurl }}{% post_url 2026-11-30-verification-gates %})'s: a gate that refuses is the product working, and each refusal names what is missing.
 
 What deixon adds here is the same three things the series keeps claiming, applied to a security claim:
 
 - **Confirmation.** The finding is confirmed statically against the tree — G3 re-reads the confirmation from the tree's own log by id — not demonstrated on running code. Same rung as [part 22]({{ site.baseurl }}{% post_url 2026-11-20-sshd-deep-dive %}).
 - **Refusing gates.** G4 refusing a control whose constant no transition read is the gate that used to pass it; G6 refusing a sentence the run appended is a gate that used to pass by construction. Both refusals are the repair, and the suite keeps the old shapes as fixtures so the repair stays measured.
-- **Evaluation discipline.** The reading is fixed before the verdict is shown, the verdict is blind, the reviewer is not the implementer, the owner who may state the claim is not the implementer, and the record says when a record is hand-written. The gates check identities, not strings — and the gates' own note says what that does not establish: two names are not necessarily two people, and the check is as good as the manifest's honesty about its own labels.
+- **Evaluation discipline.** The reading is fixed before the verdict is shown, the verdict is recorded blind in the manifest, the reviewer record names someone other than the implementer, the owner who may state the claim is not the implementer, and the record says when a record is hand-written. The gates check identities, not strings — and the gates' own note says what that does not establish: two names are not necessarily two people, and the check is as good as the manifest's honesty about its own labels. Neither the reviewer nor the owner record is independently verified.
 
 That is the ladder's discipline in one paragraph: propose broadly, then falsify strictly — and where the evidence stops, refuse the category rather than round the claim up. The admission is one worked instance of it, small on purpose: one tree, one slice, one property, one sentence, six limits.
 
@@ -130,7 +136,7 @@ Read with [part 22]({{ site.baseurl }}{% post_url 2026-11-20-sshd-deep-dive %}) 
 
 ## Sources
 
-The admission and its tests: [`tests/test_security_admission.py`](https://github.com/deixon-dev/deixon/blob/main/tests/test_security_admission.py) — the six gates, the profile's sentence and limits, the controls, and the fixtures that replay the G4 causality refusal and the G6 owner check.
+The admission and its tests: `tests/test_security_admission.py` in the tool's own code repository (private for now; ask the author for access) — the six gates, the profile's sentence and limits, the controls, and the fixtures that replay the G4 causality refusal and the G6 owner check. The link below is into the private repository and resolves only for members.
 
 The pinned tree: apache/mina-sshd [`4f92e0d3bcba1614b227cf93bed3178213641b56`](https://github.com/apache/mina-sshd/commit/4f92e0d3bcba1614b227cf93bed3178213641b56) (16 March 2025). The fix: [`7849e4875d85dced5f26d4b95a09a7f488474692`](https://github.com/apache/mina-sshd/commit/7849e4875d85dced5f26d4b95a09a7f488474692), [apache/mina-sshd PR #924](https://github.com/apache/mina-sshd/pull/924), "Fix another race condition in KEX", merged 2026-10-11. Weakness definitions: [CWE-362](https://cwe.mitre.org/data/definitions/362.html) (concurrent execution using shared resource with improper synchronization), [CWE-476](https://cwe.mitre.org/data/definitions/476.html) (NULL pointer dereference).
 

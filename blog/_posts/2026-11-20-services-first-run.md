@@ -4,7 +4,7 @@ description: "Run 43 sets eight blind testers on two Django services: platform m
 layout: post
 series: deixon
 part: 27
-date: 2026-11-19
+date: 2026-11-20
 ---
 
 *Part 27 of 37 in a series on deixon. [Part 15]({{ site.baseurl }}{% post_url 2026-11-20-code-mode-closes %}) closed the gate audit. This one reopens the evidence drawer for the first run on services instead of libraries. Evidence: the run records (kept privately) — a Demonstrated case at internal measurement.*
@@ -23,7 +23,7 @@ Queues and replicas stayed dark: dozens of Celery consumers indexed (69 on the l
 
 ## Found four times, independently
 
-The run's headliner is a race four Saleor testers found without knowing about each other, on trees three years apart. Django's sites cache is patched for threads — a lock, a global dict — except the return read sits outside the lock while the clear rebinds the global under it (`saleor/site/patch_sites.py`, 2023 tree):
+The run's headliner is a race four Saleor testers found without knowing about each other, on trees three years apart. Excerpts are short ones from Saleor ([github.com/saleor/saleor](https://github.com/saleor/saleor), BSD-3-Clause), reproduced under its licence. Django's sites cache is patched for threads — a lock, a global dict — except the return read sits outside the lock while the clear rebinds the global under it (`saleor/site/patch_sites.py`, 2023 tree):
 
 ```python
 def new_get_current(self, request=None):
@@ -40,7 +40,7 @@ def new_clear_cache(self):                       # :59-62
         THREADED_SITE_CACHE = {}
 ```
 
-Thread 1 checks hit, thread 2 clears, thread 1's return raises `KeyError` — against a module docstring claiming a "thread-safe structure". All four verdicts came back real, GIL-reachable (S1.json). The downloads family went six for six the same way (lost increments, `max_downloads` over-served), and the late-binding deferred callbacks twice. The pkt-b excerpt shows one find end to end: violated property, 33-state trace, static confirmation with its assumptions and open sharing question laid out.
+Thread 1 checks hit, thread 2 clears, thread 1's return raises `KeyError` — against a module docstring claiming a "thread-safe structure". All four verdicts came back real, GIL-reachable (judged real by a blind adjudicator from static reading; the verdict file is private). The downloads family went six for six the same way (lost increments, `max_downloads` over-served), and the late-binding deferred callbacks twice. The pkt-b excerpt shows one find end to end: violated property, 33-state trace, static confirmation with its assumptions and open sharing question laid out.
 
 ## Precise at depth, blank on the labels
 
@@ -50,9 +50,9 @@ Two more honest entries. The one wrong-direction verdict (H4.1): a tester confir
 
 Interfaces are the standing zero: no publish, no refinement, no composition call in 1,286 tester tool calls (one `--help` read, counted then discarded). The skill gap is now measured on services as well as libraries. What the run moves: platform modules go from 0 specs to 38 kept across 5 run directories, and the spec-production ledger (the running count of produced specs) is re-counted to match.
 
-Frozen scores: run43 `b0164b4e…`.
+Frozen scores: run43 `b0164b4e…` (private).
 
-*Series note (2026-12-04): numbering has since settled at 35 parts with the hub index and the freeze; this note replaces the 21-part planning note.*
+*Series note (2026-12-04, corrected 2026-12-16): numbering has since settled at 37 parts with the hub index. This note replaces an earlier, internal planning note that is not published here; the 37-part count is the series as published.*
 
 *Series note (2026-12-02): "queues and replicas stayed dark" and the standing zero on interfaces predate two arrivals: skeleton INSTANCE of queue/replica platform modules, and review covering interface-only changes including deletion.*
 

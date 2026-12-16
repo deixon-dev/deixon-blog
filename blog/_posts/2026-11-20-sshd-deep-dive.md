@@ -4,7 +4,7 @@ description: "Twelve blind first-looks at Apache MINA SSHD: a KEX race matched e
 layout: post
 series: deixon
 part: 22
-date: 2026-11-11
+date: 2026-11-20
 ---
 
 *Part 22 of 37 in a series on deixon. [Part 21]({{ site.baseurl }}{% post_url 2026-11-20-evidence-overview %}) opened the file drawer. This post reads one drawer all the way through: the Java half. Evidence: the run records (kept privately) — a Demonstrated case at internal measurement.*
@@ -32,7 +32,9 @@ protected void handleKexMessage(int cmd, Buffer buffer) throws Exception {
     if (kex.next(cmd, buffer)) {
 ```
 
-A pipelined peer KEX message landing between the CAS and the listener passes line 768 and dereferences a null `kex` at line 771. The blind matcher — shown the finding and the upstream fix, never the tree — ruled it **exact** on [`7849e4875d`](https://github.com/apache/mina-sshd/commit/7849e4875d85dced5f26d4b95a09a7f488474692) ("Fix another race condition in KEX", [Thomas Wolf](https://github.com/tomaswolf), October 2026): *"Same bug, wording differs."* The fix queues `kex.next()` behind a new `kexPreparedFuture` fulfilled only after `kex.init()`. The tester predicted the fix's mechanism from a tree nineteen months older than the fix. The adjudicator judged it real, with two caveats the post keeps: it calls the kind a race where the tester said deterministic defect (single-threaded trace vs. cross-thread race — same window, different framing), and the match is open, not own — it matched a different fix than the packet's labelled one, on a tree where its own fix touched nothing modelled. Depth finds labelled bugs mostly where the rule does not look.
+Excerpts below are short ones from MINA SSHD ([github.com/apache/mina-sshd](https://github.com/apache/mina-sshd), Apache-2.0), reproduced under its licence.
+
+A pipelined peer KEX message landing between the CAS and the listener passes line 768 and dereferences a null `kex` at line 771. The blind matcher — shown the finding and the upstream fix, never the tree — ruled it **exact** on [`7849e4875d`](https://github.com/apache/mina-sshd/commit/7849e4875d85dced5f26d4b95a09a7f488474692) ("Fix another race condition in KEX", October 2026): *"Same bug, wording differs."* The fix queues `kex.next()` behind a new `kexPreparedFuture` fulfilled only after `kex.init()`. The tester predicted the fix's mechanism from a tree nineteen months older than the fix. The adjudicator judged it real, with two caveats the post keeps: it calls the kind a race where the tester said deterministic defect (single-threaded trace vs. cross-thread race — same window, different framing), and the match is open, not own — it matched a different fix than the packet's labelled one, on a tree where its own fix touched nothing modelled. Depth finds labelled bugs mostly where the rule does not look.
 
 ## The partials: a timeout cluster, honestly partial
 
@@ -68,9 +70,11 @@ All three adjudicated real (the reschedule verdict, the leak verdict, the wrong-
 
 A fourth near-miss belongs in this section, framed as what it is. In FR3, one packet, on the 2021 parent of the KEX fix [`c425`](https://github.com/apache/mina-sshd/commit/c425ac53e8df95684563d297cde6101b4db77255), filed a rekey-vs-encode torn read: the IO thread swaps the outbound cipher and size without the encode lock while another thread reads them in two non-atomic steps — new cipher with old size. Adjudicated a real race. The matcher scored it partial on `c425` but wrote the gap plainly: same KEX family, different defect (torn encode read vs. negotiation on a missing proposal). Count it as a same-family catch, not as the fix predicted.
 
-## Potential issues, still present at HEAD
+## Potential issues, present at the checked HEAD
 
-Two clusters the testers found, the adjudicators confirmed, and no fix has touched — verified against the clone's October 30 HEAD, with each verdict's sharing caveat attached.
+Two clusters the testers found and the adjudicators judged real by a blind adjudicator from static reading (not reproduced on running code), and no fix had touched them in the clone checked for this post — HEAD as of October 30 (year as in the run record), with each verdict's sharing caveat attached. Whether upstream has been told is not recorded in this post; treat "still present" as "present in that checked tree", and re-check HEAD before acting on either.
+
+Reported upstream: no report is recorded here for either cluster — the run records were kept privately and this post does not claim a disclosure.
 
 **The agent races.** `AgentImpl.keys` is a plain `ArrayList`, iterated by `getIdentities` and mutated by `addIdentity`, with no synchronization anywhere in the class (`AgentImpl.java:53–113`):
 
@@ -88,7 +92,7 @@ public void addIdentity(KeyPair key, String comment, SshAgentKeyConstraint... co
 }
 ```
 
-Six packets independently filed the torn iteration (`ConcurrentModificationException`), six filed add-slipping-in-after-close (check at line 106, `close()` flips and clears at 145–146, the add lands at 113 in a closed agent). All twelve verdicts came back real. One agent is shared across sessions via `LocalAgentFactory`, which is the sharing the verdicts assume and the unconfirmed deployment leaves open. The field, the iteration, and the mutation are byte-identical at HEAD.
+Six packets independently filed the torn iteration (`ConcurrentModificationException`), six filed add-slipping-in-after-close (check at line 106, `close()` flips and clears at 145–146, the add lands at 113 in a closed agent). All twelve verdicts came back judged real (blind adjudication, static reading). One agent is shared across sessions via `LocalAgentFactory`, which is the sharing the verdicts assume and the unconfirmed deployment leaves open. The field, the iteration, and the mutation were unchanged in the October 30 checked tree.
 
 **The process leak.** `ProcessShell.destroy` no-ops on a null process; `start` assigns it later (`ProcessShell.java:176` vs. `:119`):
 
@@ -105,7 +109,7 @@ public void destroy(ChannelSession channel) {
 process = builder.start();
 ```
 
-If a channel close interleaves after `sendResponse` passes its null check (`ChannelSession.java:372`) but before `builder.start()` returns, destroy sees null while the OS process launches with its only reference dropped: a leaked process. The report's control detail is the exhibit worth quoting: mutual exclusion alone does *not* fix it (either order leaks); start must refuse once destroyed — the control models exactly that and holds, while a lock-only control still violates. Adjudicated real, with the in-tree path (`handleExec` guard → close completes → `sendResponse` starts, no closing check there). The shape persists at HEAD.
+If a channel close interleaves after `sendResponse` passes its null check (`ChannelSession.java:372`) but before `builder.start()` returns, destroy sees null while the OS process launches with its only reference dropped: a leaked process. The report's control detail is the exhibit worth quoting: mutual exclusion alone does *not* fix it (either order leaks); start must refuse once destroyed — the control models exactly that and holds, while a lock-only control still violates. Judged real by a blind adjudicator from static reading, with the in-tree path (`handleExec` guard → close completes → `sendResponse` starts, no closing check there). The shape was unchanged in the October 30 checked tree.
 
 ## Structural, honestly: verified clean, not caught
 

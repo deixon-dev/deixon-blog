@@ -4,7 +4,7 @@ description: "A latent race in the stomp messaging library, found blind from a 2
 layout: post
 series: deixon
 part: 10
-date: 2026-11-11
+date: 2026-11-13
 ---
 
 *Part 10 of 37 in a series on deixon. [Part 9]({{ site.baseurl }}{% post_url 2026-11-12-feature-log4j %}) flagged a bug at introduction. This one was already there — sitting in dormant code since 2013. Evidence: the run records (kept privately).*
@@ -17,7 +17,9 @@ The tester knew nothing. That is the protocol. A blinded agent receives a 2013 t
 
 ## The window
 
-The defect fits in two small spans. The sender, in `Connection.send`, holds a condition, sends, then loops (`connect.py:425-434`):
+The defect fits in two small spans. Excerpts are from [stomp.py](https://github.com/jasonrbriggs/stomp.py) (Apache-2.0), the 2013 tree the tester saw; short excerpts are reproduced under that licence.
+
+The sender, in `Connection.send`, holds a condition, sends, then loops (`connect.py:425-434`):
 
 ```python
 while receipt not in self.__receipts:
@@ -43,7 +45,7 @@ A model-level finding is a hypothesis. The adjudicator — an independent pass t
 
 Ten in three thousand. A test suite passes that. A user with a frozen `send()` does not care that it passes. The adjudication verdict: *real race, GIL-reachable, demonstrated*. Caveats: it needs `wait_on_receipt=True` and a receipt header on `send()`, and the hang lasts only until another receipt frame arrives. Precision about the trigger is part of the verdict, not fine print.
 
-The full adjudication — import stand-ins, simulation setup (a local socket pair, the receiver thread calling what `__receiver_loop` calls) — is in `S1.json`. The match table is in `MATCHES-stomp.json`; the run's predictions, committed before any tester ran, in `PREREGISTRATION.md`.
+The full adjudication — import stand-ins, simulation setup (a local socket pair, the receiver thread calling what `__receiver_loop` calls) — is in `S1.json` (private). The match table is in `MATCHES-stomp.json` (private); the run's predictions, committed before any tester ran, in `PREREGISTRATION.md` (private).
 
 ## Why this one matters
 

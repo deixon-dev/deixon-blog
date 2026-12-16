@@ -1,6 +1,6 @@
 # <img src="blog/assets/favicon.svg" alt="deixon logo" width="28" height="28"> deixon-blog
 
-A 37-part blog series on deixon: what it is, why exhaustive checking earns its keep next to testing, five worked examples, the landscape and trust point, three deep comparisons, the conversation, an evaluation arc, six 0.5.0 follow-ups (an optional judge, drift detection, the report gate, verification gates, plumbing a language, MCP-only deployment), a greenfield-from-SDD guide, the Lean arc (the trust base, two gap guides, models-meet-proofs, and what only execution shows), and the six-gate security admission. Written in the style of the author's [ai4sgfinder](https://ashitpatel.github.io/ai4sgfinder/) and [lesson-scaffold-builder](https://ashitpatel.github.io/lesson-scaffold-builder/) series.
+A 37-part blog series on deixon: what it is, why exhaustive checking might earn its keep next to testing, five worked examples, the landscape and trust point, three deep comparisons, the conversation, an evaluation arc, six 0.5.0 follow-ups (an optional judge, drift detection, the report gate, verification gates, plumbing a language, MCP-only deployment), a greenfield-from-SDD guide, the Lean arc (the trust base, two gap guides, models-meet-proofs, and what only execution shows), and the six-gate security admission. Written in the style of the author's [ai4sgfinder](https://ashitpatel.github.io/ai4sgfinder/) and [lesson-scaffold-builder](https://ashitpatel.github.io/lesson-scaffold-builder/) series.
 
 ## Layout
 
@@ -26,4 +26,4 @@ Push this directory as a GitHub repository with Pages enabled (Jekyll, `blog/` a
 
 ## License
 
-Apache 2.0 (`LICENSE`). Vendored evidence keeps its sources' provenance: code trees from the named upstream projects (kombu: BSD-3-Clause).
+Apache 2.0 (`LICENSE`). Vendored evidence keeps its sources' provenance: code trees from the named upstream projects (kombu: BSD-3-Clause — see `evidence/kombu/LICENSE-ATTRIBUTION.md`, which carries the upstream licence and copyright and notes that the head tree carries a constructed demo regression).

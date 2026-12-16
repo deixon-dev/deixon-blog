@@ -17,3 +17,5 @@ The structural story, regenerated for this series (see the posts of 2026-11-14 a
 
 Reproduce with the deixon engine: `check_alloy` on the `.als` files (mode `code`), `review(base, head)`
 for the verdict.
+
+Licence: the `base/` and `head/` trees are vendored kombu under BSD-3-Clause; the upstream licence and copyright are in `LICENSE-ATTRIBUTION.md` in this directory, which also notes that the `head/` tree carries the constructed `BLOG-DEMO` regression and is modified, not upstream.

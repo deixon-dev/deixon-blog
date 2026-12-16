@@ -4,14 +4,14 @@ description: "Eight blind first-looks at reactor-core: 31 of 34 subclaims real, 
 layout: post
 series: deixon
 part: 24
-date: 2026-11-13
+date: 2026-11-20
 ---
 
 *Part 24 of 37 in a series on deixon. [Part 23]({{ site.baseurl }}{% post_url 2026-11-20-celery-deep-dive %}) filed the series away; this post reopens it for one drawer nobody planned: the first codebase family the tool met with no detector history behind it. Evidence: the run records (kept privately) — a Demonstrated case at internal measurement.*
 
 *Needs: comfort reading short Java excerpts. One project (reactor-core), file by file.*
 
-Reactor-core is a Java reactive-streams library: Flux/Mono publishers, sinks, schedulers, operators — lock-free volatile/atomic races across callbacks, a shape no earlier run covered. Run 34 set eight blinded testers on eight of its fixes (#2628–#3707, distinct PRs), frozen engine, static-only, no person to ask. The engine moved from v1 to v2 first: v1 outgrew the 16 GB host on these trees (one packet reached 44 GB), and the bounded v2 completed every packet in minutes. Same bounds as the sshd post: statically confirmed plus blind-adjudicated, never demonstrated, sharing assumed where the verdicts say so. The headline is the split: 31 of 34 subclaims real — and 0 of 8 own fixes matched.
+Reactor-core is a Java reactive-streams library ([github.com/reactor/reactor-core](https://github.com/reactor/reactor-core), Apache-2.0): Flux/Mono publishers, sinks, schedulers, operators — lock-free volatile/atomic races across callbacks, a shape no earlier run covered. Excerpts below are short ones from that project, reproduced under its licence. Run 34 set eight blinded testers on eight of its fixes (#2628–#3707, distinct PRs), frozen engine, static-only, no person to ask. The engine moved from v1 to v2 first: v1 outgrew the 16 GB host on these trees (one packet reached 44 GB), and the bounded v2 completed every packet in minutes. Same bounds as the sshd post: statically confirmed plus blind-adjudicated, never demonstrated, sharing assumed where the verdicts say so. The headline is the split: 31 of 34 subclaims real — and 0 of 8 own fixes matched.
 
 ## The repeat offenders
 
@@ -40,7 +40,7 @@ Own fixes: 0 for 8 — a flatMap race, a switchOnFirst rewrite, UsingWhen, FluxG
 
 ## The drawer, filed
 
-Twenty-four posts: everything part 23 listed, plus one adversarial drawer — a new family, 8 packets, 29 findings, 31 of 34 subclaims real, precision holding where recall blanked. The three sentences from part 21 hold with an amendment: precise at depth (91%), noisy at the surface (0/8 own recall — the frontier is now depth choice, not the proposer), demonstrated nowhere on this rung by design. Everything above is checkable from the evidence folders beside the posts. Don't trust it. Check it.
+Twenty-four posts: everything part 23 listed, plus one adversarial drawer — a new family, 8 packets, 29 findings, 31 of 34 subclaims real, precision holding where recall blanked. The three sentences from part 21 hold with an amendment: precise at depth (91%), noisy at the surface (0/8 own recall — depth choice, not the proposer, is where the loss sits on this run), demonstrated nowhere on this rung by design. Everything above is stated from private run records; nothing for reactor-core is public in this repository. Don't trust it. Check it where you can, and ask for the rest.
 
 *Series note (2026-12-03): corrected the closing parenthetical above — with proposer recall at 7/8 (our own sealed set, kept private, not independently checkable) and depth going elsewhere, the frontier is depth choice, not the proposer (post 21 states it this way).*
 

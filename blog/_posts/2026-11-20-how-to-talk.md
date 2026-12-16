@@ -4,7 +4,7 @@ description: "Prompt craft from a real run: five lines of pool prose, six elicit
 layout: post
 series: deixon
 part: 4
-date: 2026-11-11
+date: 2026-11-20
 ---
 
 *Part 4 of 37 in a series on deixon. A verdict isn't the whole story — it's the conversation that produces one, reconstructed from the pool run's real record. Evidence: [`evidence/pool/`](https://github.com/deixon-dev/deixon-blog/tree/main/evidence/pool).*
@@ -47,9 +47,9 @@ The run's reports each end in an action, and the pool run hit the classic arc. F
 
 The same rule applies when the one answering is a bot. In a bot team, a driver bot supplies the requirements and dev bots build, and a dev bot can write any file the driver can, the answers file included. So the driver's answers come in a signed envelope instead, and the engine checks the signature before it reads a word. Checking the envelope wasn't enough: a dev bot could skip the tools and append a line to the record file the done-gate reads. So when the orchestrator pins the driver's key, every gate counts a stored decision only if a signed envelope says the same thing. A relayed "accept" is refused, and a hand-written record is ignored and listed. That holds only with the key pinned where no dev bot can reach it; when a dev bot starts its own server, the key ids in every record give tamper-evidence, not proof. The setup is in the [bot-teams guide](https://github.com/deixon-dev/deixon-blog/blob/main/evidence/manual/bot-teams.md).
 
-A disclosure: the envelope's first version checked signatures only on the tool path. Two forgeries got through it: appending acceptance lines to the scenario record, and hand-writing the other decision records. We found both while planning the first bot-team run, before any run, and pinning the key closed both. In that run, the pinned engine stopped all six scripted forgeries.
+A disclosure: the envelope's first version checked signatures only on the tool path. Two forgeries got through it: appending acceptance lines to the scenario record, and hand-writing the other decision records. We found both while planning the first bot-team run, before any run, and pinning the key closed both. In that run, the pinned engine stopped all six scripted forgeries (the cases tested there: appended acceptance lines and hand-written decision records, and the other scripted variants in that run).
 
-Signatures stop forgery. They don't stop shortcuts that need no lie, such as an agent deleting a requirement it
+Signatures stop the forgeries tested here (six scripted cases); they do not stop forgery in general. Hand-edited state files are out of scope: signatures do not protect a record file that carries no signed envelope. They also don't stop shortcuts that need no lie, such as an agent deleting a requirement it
 couldn't model. [Part 14]({{ site.baseurl }}{% post_url 2026-11-20-gate-audit %}) audits every gate for those shortcuts and closes four.
 
 The general version, worth memorizing: an `@req` gap means a requirement is modeled nowhere — point at its behavior. A `breaks:` verdict means read the counterexample before touching code. [Owed debt]({{ site.baseurl }}/#glossary) is named, not hidden. And "no open questions" is a gate, not a suggestion — skipped questions return, they don't evaporate.

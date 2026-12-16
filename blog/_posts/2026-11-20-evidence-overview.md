@@ -1,21 +1,21 @@
 ---
 title: "The evidence file: what the runs actually showed"
-description: "Every number behind the series' claims, in one place: blinded cleanroom runs on Java, Python and Go projects, directed runs, what matched upstream fixes, what stayed potential, and what the tool demonstrably misses."
+description: "Every number behind the series' claims, in one place: blinded cleanroom runs on Java, Python, Go and Node projects, directed runs and service runs, what matched upstream fixes, what stayed potential, and what the tool misses."
 layout: post
 series: deixon
 part: 21
-date: 2026-11-11
+date: 2026-11-20
 ---
 
 *Part 21 of 37 in a series on deixon. The first twenty posts told stories. This one opens the file drawer: every run behind them, with the numbers that keep the stories honest. This is internal measurement — the project's own runs, privately recorded — not a public benchmark: no sealed held-out set, no intervals, no outside replication. Evidence: the run records (kept privately).*
 
 *Needs: [part 1]({{ site.baseurl }}{% post_url 2026-11-09-what-tests-cannot-see %}) (the idea). Every run behind the stories, with its numbers.*
 
-The series has shown you a lost wake-up, an overfilled pool, and two gates that fire. A fair reader asks: how much testing stands behind those stories, and what did the runs show when nothing worked? This post answers with the runs themselves — over a dozen evaluations on real Java, Python and Go projects. Names used below, in one place: a **run** is one preregistered evaluation; a **packet** is one tester's sealed session — one code tree, the engine, the brief, no labels. **FR2** ran 16 packets on sshd and celery; **FR3** ran 8 on the same projects with new fixes (FR = **full read**, the reading-mode experiment series). Each run tested two reading modes: arm A reads the top-50 ranked suggestions, arm B reads everything. **Depth** is the expensive end — modelling a slice, running the checkers, confirming against code; the **proposer** is the cheap ranking step that decides what reaches it. A **labelled** bug is one with a known upstream fix used as ground truth; a **match** (exact or partial) is the blind matcher's verdict that a finding describes it; **adjudicated** means judged real-or-not by an independent blind pass. **Cleanroom** is the methodology tying it together: blinded testers, preregistration, frozen scores, independent adjudication (part 2's methodology section).
+The series has shown you a lost wake-up, an overfilled pool, and two gates that fire. A fair reader asks: how much testing stands behind those stories, and what did the runs show when nothing worked? This post answers with the runs themselves — over a dozen evaluations on real Java, Python, Go and Node projects, plus the first service run. Names used below, in one place: a **run** is one preregistered evaluation; a **packet** is one tester's sealed session — one code tree, the engine, the brief, no labels. **FR2** ran 16 packets on sshd and celery; **FR3** ran 8 on the same projects with new fixes (FR = **full read**, the reading-mode experiment series). Each run tested two reading modes: arm A reads the top-50 ranked suggestions, arm B reads everything. **Depth** is the expensive end — modelling a slice, running the checkers, confirming against code; the **proposer** is the cheap ranking step that decides what reaches it. A **labelled** bug is one with a known upstream fix used as ground truth; a **match** (exact or partial) is the blind matcher's verdict that a finding describes it; **adjudicated** means judged real-or-not by an independent blind pass. **Cleanroom** is the methodology tying it together: blinded testers, preregistration, frozen scores, independent adjudication (part 2's methodology section).
 
 Three sentences hold the internal calibration, and everything below is the receipt:
 
-1. **At depth, the tool is precise but narrow.** What survives to a verdict is real about nine times in ten — but a labelled bug reaches depth only a fraction of the time.
+1. **At depth, the tool is precise but narrow.** What survives to a verdict is real about nine times in ten (internal measurement, records private) — but a labelled bug reaches depth only a fraction of the time.
 2. **At the surface, the proposer is broad but noisy.** It covers roughly half of known fix locations, and most of an unfiltered suggestion list is duds.
 3. **The demonstrated core spans five projects in both languages.** Blinded testers, reproduced on real code, matched to upstream fixes. Everything above that core inherits weaker guarantees, stated per rung.
 
@@ -25,15 +25,15 @@ Three sentences hold the internal calibration, and everything below is the recei
 
 **Statically confirmed and blind-adjudicated.** Twelve larger runs never executed code — Java, Go and Node have no replay, and the Python packets ran static-only — so their verdicts rest on static confirmation plus independent blind adjudication, never demonstration. Say that plainly, because the counts are the series' largest: run 33 on Log4j 2 (8 testers, 8 trees) judged 36 of 37 claims real with 0 of 8 labelled fixes matched; FR2 on sshd and celery (16 packets) judged 134 of 141 real (95.0%); FR3 (8 packets, new fixes) judged 84 of 94 real (89.4%); three Go blind runs (24 packets on nats-server, caddy, badger, go-redis and sarama) judged 80 of 82 real (97.6%) with 14 [own]({{ site.baseurl }}/#glossary) and 7 [open]({{ site.baseurl }}/#glossary) label matches, and five Node blind runs (40 packets on ten projects) judged 94 of 98 real (95.9%) with 10 own and 2 open label matches. High precision, low-to-mid labelled recall, no executions: that is the rung, stated whole. The deep-dives open four of these runs file by file: [sshd]({{ site.baseurl }}{% post_url 2026-11-20-sshd-deep-dive %}), [celery]({{ site.baseurl }}{% post_url 2026-11-20-celery-deep-dive %}), [Go]({{ site.baseurl }}{% post_url 2026-11-20-go-deep-dive %}) and [Node]({{ site.baseurl }}{% post_url 2026-11-20-node-deep-dive %}).
 
-**Flagged at introduction.** The change guard reviewed two Log4j feature commits blind and flagged both regressions in a visible place — 1st of 31 and 2nd of 3 — months before users manifested them ([part 9]({{ site.baseurl }}{% post_url 2026-11-12-feature-log4j %})). Note the pairing the record insists on: run 33's depth missed those same two bugs' slices at ranks 106 and 385, below the examination cutoff. Change-triggered flags catch change-introduced bugs; they do nothing for latent races in dormant code. Neither half replaces the other. (Separately, change review on six kazoo fix diffs named the restored property 6 for 6, with no false restore on two controls — the review direction, measured on real fixes.)
+**Flagged at introduction.** The change guard reviewed two Log4j feature commits blind and flagged both regressions in a visible place — 1st of 31 and 2nd of 3 — at the introducing commit, before the user reports ([part 9]({{ site.baseurl }}{% post_url 2026-11-12-feature-log4j %}); the first manifested within a week, the second was reported and fixed within days of the 2.25.0 release). Note the pairing the record insists on: run 33's depth missed those same two bugs' slices at ranks 106 and 385, below the examination cutoff. Change-triggered flags catch change-introduced bugs; they do nothing for latent races in dormant code. Neither half replaces the other. (Separately, change review on six kazoo fix diffs named the restored property 6 for 6, with no false restore on two controls — the review direction, measured on real fixes.)
 
 **Proposer location recall.** The weakest rung, and the most easily overstated: does any proposal merely *cover* a fix's location, without finding the bug? On four Java bench sets (41 fix locations: commons-pool, HikariCP, curator, sshd), a frozen internal measurement covered 10/17, 5/5, 3/17 and 1/2 within rank 100 — and a follow-up adjudicated four covers as function-name coincidences, tightening the matching rule (both the old and the new ranks are kept) rather than the numbers. On Python, a 20-item pilot covered 14 locations with 0 in author reach, while a 6-fix asyncpg set covered 5 — and its spec loop then caught all 6, including the uncovered one, violated pre-fix and clean on the control. Coverage is not finding; the asyncpg split shows which stage usually fails (proposing, not checking).
 
 **Structural.** The shape-invariant family is thinner and the post says so. A PostgreSQL task queue's real 2020 defect — a delete the database refuses — was found on the pre-fix commit by direct schema/code comparison, with nothing reported after the fix or at HEAD; planted defects came with Alloy counterexamples and a schema-enforced control stayed clean non-vacuously. A three-slice Alloy pilot mirrored three temporal verdicts exactly and found nothing new — agreement as evidence, not discovery. The structural catches in the new deep-dives: one real Alloy violation on celery (part 23) and verified-clean Alloy models on sshd (part 22). No structural catch on Java exists yet.
 
-## The extent: 70 projects, one table plus one
+## The extent: 66 projects, one table plus one
 
-Breadth first, as a count: 57 real-world projects across 40 blinded cleanroom runs (run 22's two packets are constructed, not real-world), 307 packets, 1,328 findings filed — plus 13 projects below (7 benchmark-family, 3 Go end-to-end, 3 Node end-to-end), 70 in all. Every cleanroom row is one preregistered run; every count is from its frozen score file.
+Breadth first, as a count: 57 distinct real-world projects across 40 blinded cleanroom runs (run 22's two packets are constructed, not real-world), 307 packets, 1,328 findings filed — plus 9 more projects below (benchmark-family, Go end-to-end and Node end-to-end rows; some projects recur across runs, so distinct names are counted once), 66 distinct projects in all. Every cleanroom row is one preregistered run; every count is from its frozen score file.
 
 | run | projects | language | packets | findings | fix matches |
 |---|---|---|---|---|---|
@@ -80,7 +80,7 @@ Breadth first, as a count: 57 real-world projects across 40 blinded cleanroom ru
 
 Three footnotes, all load-bearing. (†) Runs 6–10, 12–13 predate the blind label matcher — the independent pass that judges whether a finding describes a labelled fix. Their "matches" count findings that merely touch the fix's code, an earlier, looser methodology; run 11's single partial is already a matcher verdict. (—) "Findings" are findings filed, deduplicated where the run deduplicated; adjudicated precision varies by run and lives in each run's analysis, not this table. (*) FR2/FR3 matches are matcher verdicts on fix-and-packet pairs (3 of 34, 4 of 12), a stricter denominator than the per-packet recall above. Run 34's single partial is likewise one open-pair match in 26; its own-fix recall is 0 of 8. Runs 35–37 likewise count pairs: run 35's 7 pairs sit on 7 packets, run 36's 7 on 7, run 37's 7 on 6 (pkt-h matched both its own fix and an open one).
 
-Beyond the cleanroom, 13 more projects:
+Beyond the cleanroom, 9 more projects:
 
 | project | method | outcome |
 |---|---|---|
@@ -96,11 +96,11 @@ Beyond the cleanroom, 13 more projects:
 
 Parenthetical codes (J3b, H, G3c, G3d, N3) label the directed trial wave each row ran under; finding IDs read P01@2 as finding 01 proposed at rank 2.
 
-Directed waves and instrument variants revisit projects already counted. That is the extent: 70 projects, four languages.
+Directed waves and instrument variants revisit projects already counted. That is the extent: 66 distinct projects, four languages (plus Lean read as text in the later arc).
 
 ## The funnel: where precision actually lives
 
-Read the two precision numbers together, because either alone misleads. A blind sample of 40 Java proposals judged 3 real (7.5%): an unfiltered suggestion list is mostly duds, and the miss autopsy says why — 21 of 22 misses were never proposed at all (visibility-only shapes, single-context code, unframed liveness, one proposal-stage gap). But findings that survive modelling, checking, and confirmation adjudicate real at 89–100% across runs. The tool's precision is in the depth, not the proposer: propose broadly, then falsify strictly. Anyone quoting the 95% without the 7.5% — or the reverse — is selling something.
+Read the two precision numbers together, because either alone misleads. A blind sample of 40 Java proposals judged 3 real (7.5%): an unfiltered suggestion list is mostly duds, and the miss autopsy says why — 21 of 22 misses were never proposed at all (visibility-only shapes, single-context code, unframed liveness, one proposal-stage gap). But findings that survive modelling, checking, and confirmation adjudicate real at 89–100% across runs. The tool's precision is in the depth, not the proposer: propose broadly, then falsify strictly. Quote the two figures together: either alone misleads.
 
 ## What the tool demonstrably misses
 

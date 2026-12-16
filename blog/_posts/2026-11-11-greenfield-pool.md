@@ -81,7 +81,7 @@ Everything above re-verifies end to end. `replay.py` copies the folder to a temp
 # replay GREEN
 ```
 
-Five lines of prose in, a checked spec out: 9 numbered requirements, a 31,332-state behavioral check with no errors, a full-size capacity check, and 9 acceptance scenarios. Nothing in the folder is hand-written to look good; the replay is the receipt.
+Five lines of prose in, a checked spec out: 9 numbered requirements, a 31,332-state behavioral check with no errors, a full-size capacity check, and 9 acceptance scenarios. The replay is the receipt. (The requirements and answers files in the folder are hand-authored by design, as the run describes.)
 
 [Part 9]({{ site.baseurl }}{% post_url 2026-11-12-feature-log4j %}) turns the tool on a real feature commit — one that shipped, and that users hit within a week.
 

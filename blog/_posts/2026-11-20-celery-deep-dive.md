@@ -4,14 +4,14 @@ description: "Twelve blind first-looks at celery: an event-loss race found by te
 layout: post
 series: deixon
 part: 23
-date: 2026-11-11
+date: 2026-11-20
 ---
 
 *Part 23 of 37 in a series on deixon. [Part 22]({{ site.baseurl }}{% post_url 2026-11-20-sshd-deep-dive %}) read the Java drawer. This post reads the Python one. Evidence: the run records (kept privately) — a Demonstrated case at internal measurement.*
 
 *Needs: comfort reading short Python excerpts. One project (celery), file by file.*
 
-Celery is a Python task queue: workers, timers, event dispatch, result backends. The tool looked at it twelve times. FR2 and FR3 (FR = full read) are two cleanroom experiments that set blinded testers on unlabelled code trees; each tester session — a packet — gets one tree, the engine, and the brief. Eight packets in FR2, four in FR3: each blinded, each on a tree fixed before any tester ran, each working static-only — reading code, never running it. Same bounds as the sshd post: statically confirmed plus blind-adjudicated, never demonstrated, sharing assumed where the verdicts say so. The headline here is the arc across the two runs: a race the tool found seven times before it was a label, then matched exactly three times once it was.
+Celery is a Python task queue ([github.com/celery/celery](https://github.com/celery/celery), BSD-3-Clause): workers, timers, event dispatch, result backends. The tool looked at it twelve times. Excerpts below are short ones from that project, reproduced under its licence; the trees and commits are the FR2/FR3 packet trees named per finding (private records). FR2 and FR3 (FR = full read) are two cleanroom experiments that set blinded testers on unlabelled code trees; each tester session — a packet — gets one tree, the engine, and the brief. Eight packets in FR2, four in FR3: each blinded, each on a tree fixed before any tester ran, each working static-only — reading code, never running it. Same bounds as the sshd post: statically confirmed plus blind-adjudicated, never demonstrated, sharing assumed where the verdicts say so. The headline here is the arc across the two runs: a race the tool found seven times before it was a label, then matched exactly three times once it was.
 
 ## Found seven times, unlabelled
 
@@ -45,7 +45,7 @@ Now the wrinkle, stated plainly because "exact" needs it. The testers found the 
 
 Same defect, same mechanism, adjacent lines — the blind matcher's "exact" verdict is on defect+mechanism (it sees findings and fixes, never the trees), and the post claims exactly that, no more. (A later upstream rework, the shutdown-synchronization era, has since moved the errors path under the mutex too; the record doesn't say the race was the reason.) The same window also yields the mirror image — two threads flushing concurrently publish everything twice — adjudicated real alongside the loss.
 
-## Potential issues, still present at HEAD
+## Potential issues, present at the checked HEAD
 
 **Timer double-start**, filed in eight packets across both runs, real every time. `ensure_started` checks, then starts, with no lock (`timer2.py:110-118`):
 
@@ -78,7 +78,7 @@ def pop(self, default: Any = None) -> Any:
             return item
 ```
 
-A stale expired entry therefore triggers the eviction of a live unexpired item — `add('a',0), discard('a'), add('b',100), purge(now=100)` with `expires=10` evicts unexpired `'b'`. Adjudicated real with no caveats attached, a rarity in these runs. The discard/purge/pop shape is unchanged at HEAD.
+A stale expired entry therefore triggers the eviction of a live unexpired item — `add('a',0), discard('a'), add('b',100), purge(now=100)` with `expires=10` evicts unexpired `'b'`. Judged real by a blind adjudicator from static reading, with no caveats attached in that verdict. The discard/purge/pop shape was unchanged in the checked tree; this post does not record whether upstream was told, so re-check HEAD before relying on "still present".
 
 ## The misses on the same trees
 
@@ -86,7 +86,7 @@ Celery blanked FR2's fix-matching entirely (sshd's mirror image): the hub unlock
 
 ## Twenty-three posts in
 
-The gap, the machinery, a first run and the conversation, the neighbors and three deep comparisons, four worked examples, the trust point, the gates, the judge and a second engine — and now the evidence arc: an overview and two projects read end to end. The three sentences from part 21 still hold: precise at depth, noisy at the surface, demonstrated at the core. Everything above is checkable from the evidence folders beside the posts. Don't trust it. Check it.
+The gap, the machinery, a first run and the conversation, the neighbors and three deep comparisons, the worked examples, the trust point, the gates, the judge and a second engine — and now the evidence arc: an overview and two projects read end to end. The three sentences from part 21 still hold: precise at depth, noisy at the surface, demonstrated at the core. Everything above is stated from private run records; the pool, kombu and engine files are public in this repository, and nothing for celery is. Don't trust it. Check it where you can, and ask for the rest.
 
 *Series note (2026-11-13): the series has since continued with [Part 24]({{ site.baseurl }}{% post_url 2026-11-20-reactor-deep-dive %}), which reopens the drawer for one adversarial project.*
 

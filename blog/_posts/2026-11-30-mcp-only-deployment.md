@@ -1,5 +1,5 @@
 ---
-title: "MCP-only: 115 tools behind one protocol, and a hook that only warns"
+title: "MCP-only: 115 tools (as of 2026-12-15) behind one protocol, and a hook that only warns"
 description: "The shell CLIs are deleted: every engine tool is served through the local MCP server, headless callers go through an import-only stdio client, and a CI test keeps it that way — plus where blocking actually lives: gate on request, never in the hook."
 layout: post
 series: deixon
@@ -9,11 +9,11 @@ date: 2026-11-30
 
 *Part 30 of 37 in a series on deixon. A deployment note: how deixon is served now that the shell is gone, what headless callers do instead, and where blocking actually lives.*
 
-## One server, 115 tools
+## One server, 115 tools (as of 2026-12-15)
 
-On November 28 I deleted the shell CLIs. Every engine tool — 115 of them, each a `@server.tool()` in `mcp/server.py` — is now invoked through the local MCP server (`python -m deixon_engine.mcp`) and nowhere else. There are no console entry points left; the launcher in the tree is a small shell script that starts the server from a checkout so `.mcp.json` needs no machine-specific path.
+On November 28 the shell CLIs were deleted. Every engine tool — 115 of them as of 2026-12-15 (the count test named in the 2026-12-15 note below), each a `@server.tool()` in `mcp/server.py` — is now invoked through the local MCP server (`python -m deixon_engine.mcp`) and nowhere else. There are no console entry points left; the launcher in the tree is a small shell script that starts the server from a checkout so `.mcp.json` needs no machine-specific path.
 
-The rule is written down as Rule 11 in `GOVERNANCE.md` ("Engine tools are served over MCP only"), and it is enforced, not just stated: `tests/test_mcp_only.py` fails CI on any shell entry point outside the allowlist, and on any mention of a removed CLI in the skills or the user manual. Skills never teach a removed CLI again.
+The rule is written down in the project's governance file ("Engine tools are served over MCP only"; internal file, private repository), and it is enforced, not just stated: the tool-count/entry-point test in the private code repository fails CI on any shell entry point outside the allowlist, and on any mention of a removed CLI in the skills or the user manual. Skills never teach a removed CLI again.
 
 Why one surface: every gate in [part 15]({{ site.baseurl }}{% post_url 2026-11-20-code-mode-closes %}) is a conversation between an agent, a checker verdict, and the person's yes — and each of those travels over elicitation, which only the protocol speaks. A second client surface would need its own asking mechanism, its own refusal semantics, its own audit trail. The `/dev/tty` prompts were exactly that second mechanism growing, and deleting the CLIs deleted the question with it.
 

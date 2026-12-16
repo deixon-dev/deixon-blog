@@ -41,7 +41,7 @@ So the difference between the two readers is one of **kind, not degree**:
 | the sources | **propose** a candidate, and refuse to confirm it, because the term a confirmation would rest on is not in hand |
 | the elaborated environment | **decide** — confirm or refuse with a reason, because the term, its axioms and its seams are in hand |
 
-That is why today's Lean findings are proposals and are labelled as such, and why the elaborated read is the one worth having rather than a nicer version of the first.
+That is why today's Lean findings are proposals and are labelled as such, and why the elaborated read decides rather than a nicer version of the first proposing.
 
 ## Three shapes, constructed
 
@@ -91,7 +91,7 @@ Two limits. The first is permanent; the second is today's.
 
 **It cannot check the kernel.** Nothing here says *the proof is right*; that would mean auditing the kernel, the elaborator, the toolchain and the axioms, which is [part 32]({{ site.baseurl }}{% post_url 2026-12-02-lean-proof-trust-base %})'s trust base and not a blog tool's job. The claim has exactly one shape: *Lean proved this; here is what the proof does not cover.* If a kernel accepted a false statement, every aspect above would be beside the point, and no amount of reading fixes that.
 
-**It reads Lean as text today.** So every line above is a proposal: aspect names, lines, spellings, gaps inferred from shape — never confirmations. The elaborated environment is the door that would turn proposals into confirmations, and it is being built. Until it is here, the honest behaviour is the one already in place: the seam check on `@[extern]` refuses for want of exported extern rows rather than passing an empty pairing ([part 33]({{ site.baseurl }}{% post_url 2026-12-02-lean-proof-gaps %})). A refusal is the product working.
+**It reads Lean as text today.** So every line above is a proposal: aspect names, lines, spellings, gaps inferred from shape — never confirmations. The elaborated environment is the door that would turn proposals into confirmations; it is planned and being built, with no published date. Until it is here, the behaviour already in place is: the seam check on `@[extern]` refuses for want of exported extern rows rather than passing an empty pairing ([part 33]({{ site.baseurl }}{% post_url 2026-12-02-lean-proof-gaps %})). A refusal is the product working.
 
 ## Coverage, the aspect text can answer
 

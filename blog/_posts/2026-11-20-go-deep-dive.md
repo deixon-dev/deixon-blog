@@ -1,17 +1,17 @@
 ---
-title: "caddy, examined: a logger race matched to its fix, and a fatal race upstream fixed later"
-description: "Four blind first-looks at the Caddy web server in Go: a passive-logger race matched exactly to its own upstream fix, an admin-server family found three times but stuck below confirmation, a fatal session-ticket race upstream fixed years later — and the two fixes depth never reached."
+title: "caddy, examined: a logger race matched to its fix, and a session-ticket race upstream fixed later"
+description: "Four blind first-looks at the Caddy web server in Go: a passive-logger race matched exactly to its own upstream fix, an admin-server family found three times but stuck below confirmation, a session-ticket race upstream fixed in May 2026 — and the two fixes depth never reached."
 layout: post
 series: deixon
 part: 25
-date: 2026-11-11
+date: 2026-11-20
 ---
 
 *Part 25 of 37 in a series on deixon. [Part 21]({{ site.baseurl }}{% post_url 2026-11-20-evidence-overview %}) opened the file drawer. This post reads the Go drawer all the way through: the first project in a third language. Evidence: the run records (kept privately) — a Demonstrated case at internal measurement.*
 
 *Needs: comfort reading short Go excerpts. One project (caddy), file by file.*
 
-Caddy is a Go web server: HTTP apps, reverse proxying, file serving, TLS, an admin API with live config reloads. The tool looked at it four times. Run 35 is a cleanroom experiment that set blinded testers on unlabelled code trees — four caddy packets (plus four on nats-server, the run's other half); each tester session gets one tree, the engine, and the brief. Each blinded, each on a tree fixed before any tester ran, each working static-only — reading code, never running it. That last clause first, because it bounds everything below: caddy verdicts are statically confirmed plus blind-adjudicated, never demonstrated on running code, and the deployment models are unconfirmed guesses at how the code is called, so multi-goroutine sharing is assumed where the verdicts say so. With that stated: the four testers filed nine findings, clustered into five claim groups, every subclaim judged real by a fresh blind adjudicator — one exact own-fix match, one exact open-fix family found three times, and a fatal race upstream would not fix for years.
+Caddy is a Go web server ([github.com/caddyserver/caddy](https://github.com/caddyserver/caddy), Apache-2.0): HTTP apps, reverse proxying, file serving, TLS, an admin API with live config reloads. Excerpts below are short ones from that project, reproduced under its licence. The tool looked at it four times. Run 35 is a cleanroom experiment that set blinded testers on unlabelled code trees — four caddy packets (plus four on nats-server, the run's other half); each tester session gets one tree, the engine, and the brief. Each blinded, each on a tree fixed before any tester ran, each working static-only — reading code, never running it. That last clause first, because it bounds everything below: caddy verdicts are statically confirmed plus blind-adjudicated, never demonstrated on running code, and the deployment models are unconfirmed guesses at how the code is called, so multi-goroutine sharing is assumed where the verdicts say so. With that stated: the four testers filed nine findings, clustered into five claim groups, every subclaim judged real by a fresh blind adjudicator — one exact own-fix match, one exact open-fix family found three times, and a session-ticket race upstream fixed in May 2026 (commit below), years after the packet trees.
 
 ## The exact match: the logger the fix moved
 
@@ -58,13 +58,13 @@ for cfg := range configs {
 }
 ```
 
-A mutation landing mid-iteration is a concurrent map iteration and map write — a fatal Go runtime error that crashes the process. The testers traced two real pairings (provision-time register under map-random app order; unload-time unregister racing a rotation delivery) with file and line for each. Upstream fixed it in [`325c244e`](https://github.com/caddyserver/caddy/commit/325c244ea71a645c224afa1d0b46296ed76ef9fd) ("caddytls: fix TLS state races", May 2026) — which holds `s.mu` across the iteration, the testers' own fix direction — on trees the packets predate by three to five years. It was never a label; depth found it anyway. The fix persists at the clone's HEAD, as do the logger and admin fixes.
+A mutation landing mid-iteration is a concurrent map iteration and map write, which the Go runtime reports as a fatal error. The testers traced two real pairings (provision-time register under map-random app order; unload-time unregister racing a rotation delivery) with file and line for each. Upstream fixed it in [`325c244e`](https://github.com/caddyserver/caddy/commit/325c244ea71a645c224afa1d0b46296ed76ef9fd) ("caddytls: fix TLS state races", May 2026) — which holds `s.mu` across the iteration, the testers' own fix direction — on trees the packets predate by three to five years. It was never a label; depth found it anyway. The fix persists at the clone's HEAD, as do the logger and admin fixes.
 
 ## The misses on the same trees
 
 Two labelled fixes drew a blank, on the record. Pkt-b's own fix (don't persist the parsed browse template, `e8ae80adca`) sat at scored rank 250; pkt-c's (the round-robin atomic, `ce5a0934a8`) at rank 140 — both far below the top-50 screen no tester looks past. The proposer saw the admin fix's targets at rank 7–12 and the logger fix's at rank 15, and depth converted all of those; it buried the other two where depth never goes. Coverage is not finding, and on caddy the split is exact: everything the screen surfaced, depth judged; everything it buried, depth missed.
 
-Caddy carried four of run 35's seven fix-matching pairs (nats-server the other three) with zero wrong-direction verdicts across the run. The Go drawer holds four more projects — nats-server's fatal map races, badger's memtable wars, go-redis's pool deadlocks, sarama's channel protocols — in the frozen scores behind [part 21]({{ site.baseurl }}{% post_url 2026-11-20-evidence-overview %}).
+Caddy carried four of run 35's seven fix-matching pairs (nats-server the other three) with zero wrong-direction verdicts across the run. The Go drawer holds four more projects — nats-server, badger, go-redis and sarama — judged in the run-35/36 frozen scores behind [part 21]({{ site.baseurl }}{% post_url 2026-11-20-evidence-overview %}) (private records; the per-project defect characterisations in those scores are not restated here).
 
 {% include series.html %}
 

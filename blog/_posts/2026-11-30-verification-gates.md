@@ -19,15 +19,15 @@ A slice names its writers: every function that writes the sliced state. The spec
 
 Three details make it livable rather than brittle. First, violations flow: a found bug reports whatever the coverage is, because a counterexample names its own scope. Only the clean is gated. Second, writers that resolve nowhere are noted, never required: the gate cannot demand you model a function the index cannot find. Third, the escape hatch is a declared narrow scope: write `\* narrow-scope: <why>` in the spec and the clean verdict carries its scope instead of being refused. The skill (`model-slice.md`) says to name the writer left out and why — it runs only before the object is shared, say, or it is dead code — and that write then stands as an assumption of every verdict.
 
-I like this gate because it inverts the default. Silence used to mean "everything covered." Now silence is refused, and the uncovered part arrives labeled.
+This gate inverts the default. Silence used to mean "everything covered." Now silence is refused, and the uncovered part arrives labeled.
 
 ## 2. The English claim: a property must say what it means
 
 Every invariant or property needs one plain sentence in the comment block directly above its definition, in the reader's terms — what must hold, not a restatement of the formula. The check (`require_claims` in `skeleton/tla.py`) refuses to run a configuration whose properties lack one: "no English claim in the comment block above," with the names listed. Tags do not count as prose; a block of only `@`-tags is still missing its claim. [`TypeOK`]({{ site.baseurl }}/#glossary) is excluded, and a named property the spec never defines is refused as undefined rather than unclaimed.
 
-The same rule guards the golden store one level up. Accepting a property as a blocking baseline goes through `golden_review`, which presents each candidate's claim, its verdict on the current code, and any counterexample — and refuses the accept when a claim is missing (`missing_claims` in `guard/jit.py`), before the person is ever asked. The person is never quoted an unclaimable property and asked to bless it. The change-guard skill states the consequence plainly: a property without a claim can never become a blocking baseline.
+The same rule guards the golden store one level up. Accepting a property as an approved baseline goes through `golden_review`, which presents each candidate's claim, its verdict on the current code, and any counterexample — and refuses the accept when a claim is missing (`missing_claims` in `guard/jit.py`), before the person is ever asked. The person is never quoted an unclaimable property and asked to bless it. The change-guard skill states the consequence plainly: a property without a claim can never become an approved baseline.
 
-This is the cheapest gate of the four and the one I would keep if I could keep only one. A formula I cannot paraphrase is a formula I cannot review, and an unreviewable baseline is a tripwire nobody understands when it fires.
+This gate is the cheapest of the four to run. A formula I cannot paraphrase is a formula I cannot review, and an unreviewable baseline is a tripwire nobody understands when it fires.
 
 ## 3. The revisit gate: the code moved under your model
 

@@ -1,6 +1,6 @@
 ---
 title: "The tripwire under the guard"
-description: "Goldens guard what was modeled. For everything else: a skeleton tripwire that flags shape drift on both trees, a both-sides differential that judges it, and a queue that graduates it into a blocking baseline."
+description: "Goldens guard what was modeled. For everything else: a skeleton tripwire that flags shape drift on both trees, a both-sides differential that judges it, and a queue that graduates it into an approved baseline."
 layout: post
 series: deixon
 part: 17
@@ -37,7 +37,7 @@ A headless session — the post-commit hook, headless CI — has no agent to com
 
 The queue lives in `slices/drift.jsonl`: one record per drifted slice, ids never duplicated. `pending` lists what still awaits graduation, and a slice with a screening record — chosen, skipped, screened, or lazy-checked (checked only when needed) — is graduated and drops out on its own. Re-drift after graduation surfaces in the review's skeleton entries, not in the queue. Nothing here judges: recording and reading are pure bookkeeping.
 
-An agent drains the queue in a later session: complete both sides, run the differential, confirm the failing side, then graduate the head spec through `golden_review` and `golden_approve` — after which the once-unmodeled slice holds a blocking baseline like any other.
+An agent drains the queue in a later session: complete both sides, run the differential, confirm the failing side, then graduate the head spec through `golden_review` and `golden_approve` — after which the once-unmodeled slice holds an approved baseline like any other.
 
 ## The honest half
 

@@ -4,14 +4,14 @@ description: "Kombu's resource pool through the structural lens: a limit check a
 layout: post
 series: deixon
 part: 11
-date: 2026-11-11
+date: 2026-11-14
 ---
 
 *Part 11 of 37 in a series on deixon. [Part 10]({{ site.baseurl }}{% post_url 2026-11-13-temporal-stomp %}) traced a race through time. This post reads one as a snapshot. Evidence: [`evidence/kombu/Resource-full.als`](https://github.com/deixon-dev/deixon-blog/blob/main/evidence/kombu/Resource-full.als) and its [run log](https://github.com/deixon-dev/deixon-blog/blob/main/evidence/kombu/Resource-full.run.log).*
 
 *Needs: [part 10]({{ site.baseurl }}{% post_url 2026-11-13-temporal-stomp %}) (the temporal catch) or equal comfort with code. Snapshots, not traces.*
 
-The defect spans forty lines in kombu's `Resource`, a generic pool behind Celery's connections. `_add_when_empty` tests the limit (`resource.py:59`):
+The defect spans forty lines in kombu's `Resource` ([github.com/celery/kombu](https://github.com/celery/kombu), BSD-3-Clause), a generic pool behind Celery's connections; short excerpts are reproduced under that licence, and the full trees with the licence are in `evidence/kombu/` (see `LICENSE-ATTRIBUTION.md` there). `_add_when_empty` tests the limit (`resource.py:59`):
 
 ```python
 if self.limit and len(self._dirty) >= self.limit:

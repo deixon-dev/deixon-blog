@@ -14,8 +14,8 @@ date: 2026-11-22
 Take a counter with one data-nondeterministic jump (nondeterministic in the data value) — `x'`, the after-value (see below), anywhere in
 `0..Max` — and ask whether the type invariant holds. At Max=1,000, TLC
 answers in half a second — faster than Apalache's 1.7, most of it JVM
-startup. At Max=10^6, TLC dies at the 300-second timeout. At Max=10^9,
-it dies having generated 72 million states against a billion-plus reachable,
+startup. At Max=10^6, TLC reaches the 300-second timeout. At Max=10^9,
+it reaches the timeout having generated 72 million states against a billion-plus reachable,
 queue still growing. Apalache verdicts the 10^9 point in 0.9 s and takes the 10^3 point in 1.7 s:
 symbolic integers do not enumerate. The shape is a
 crossover, not a uniform win — TLC faster tiny, Apalache reaching
@@ -54,11 +54,10 @@ the drawer; the compared step lists are in the design report.
 The walkthrough that produced this backend preregistered every spike
 and shelved most of them. CrossHair found 1 real bug in 14
 counterexamples across two spikes — contract checking goes to yearly
-revisit. Alloy 6 temporal checks run end to end but return
-initial-state snapshots instead of traces — verdicts without a story,
-one runner feature away from usable. Tamarin proved secrecy and
+revisit (spike reports: `evidence/engines/crosshair-spike1-REPORT.md`, `crosshair-spike2-REPORT.md`, dated 2026-11-21). Alloy 6 temporal checks run end to end but, in the runner used for the spike, return
+initial-state snapshots instead of traces — a limitation of that runner, not of Alloy — one runner feature away from usable (`evidence/engines/alloy-temporal-REPORT.md`, 2026-11-21). Tamarin proved secrecy and
 injective agreement on an SSH key-exchange model the agent authored —
-methods only, no verdicts about any real codebase. History checkers
+methods only, no verdicts about any real codebase (`evidence/engines/tamarin-REPORT.md`, 2026-11-21). Apalache is at [github.com/apalache-mc/apalache](https://github.com/apalache-mc/apalache); the versions used in these spikes are recorded in the reports. History checkers
 (verdicts from recorded histories) work, and a bridge using TLA+
 verdicts as a test oracle is feasible pending one annotation
 convention. Capacity needs no tool at all: bounded counters, explicit

@@ -4,10 +4,10 @@ description: "A real feature commit — 'Removes weak references from LoggerRepo
 layout: post
 series: deixon
 part: 9
-date: 2026-11-11
+date: 2026-11-12
 ---
 
-*Part 9 of 37 in a series on deixon. [Part 3]({{ site.baseurl }}{% post_url 2026-11-11-greenfield-pool %}) specified a system before it existed. This post guards a feature commit to a system with millions of users — a mechanism demonstration. Evidence: the run records (kept privately).*
+*Part 9 of 37 in a series on deixon. [Part 3]({{ site.baseurl }}{% post_url 2026-11-11-greenfield-pool %}) specified a system before it existed. This post guards a feature commit to a widely used system — a mechanism demonstration. Evidence: the run records (kept privately).*
 
 *Needs: [part 1]({{ site.baseurl }}{% post_url 2026-11-09-what-tests-cannot-see %}) (the idea). A story with one code sketch.*
 
@@ -25,13 +25,13 @@ For `a1dfa853c9` the numbers came out:
 - The bug's flag — the proposal on `InternalLoggerRegistry.loggerRefByNameByMessageFactory` — placed **1st of 31**, flagged as "writes its state" through `getLoggers`, `computeIfAbsent`, and `hasLogger`.
 - The visible bar is 10 or better — the ten the guard raises in a visible place. The bug's flag headed the list.
 
-The data file carries the full row: pattern track (the static-pattern ranking) rank 2, the bug's state on top of the first-ten listing. The guard would have raised it, in a visible place, on the commit that introduced it — before a single user had reported it.
+The data file carries the full row: pattern track (the static-pattern ranking) rank 2, the bug's state on top of the first-ten listing. On the record as run, the guard raised it, in a visible place, on the commit that introduced it — before a single user had reported it. Caveat 1 below applies: the exact rank may owe something to tuning on Log4j since.
 
 ## The sibling
 
-It wasn't the only one. A second Log4j commit from the same study, `eefca5920c` ("Rewrite date & time formatting"), shared a mutable `StringBuilder` between threads in 2.25.0. Users' timestamps broke and Elasticsearch rejected them; one reporter wrote the sentence that justifies this whole series: *"We cannot reproduce the behavior in a unit test."* Report to fix: four days. The guard's numbers: 305 touched symbols, 3 flags, the bug's flag **2nd of 3** — again through "writes its state."
+It wasn't the only one. A second Log4j commit from the same study, [`eefca5920c`](https://github.com/apache/logging-log4j2/commit/eefca5920cf33e4815cf2c949b3299bc6fd54082) ("Rewrite date & time formatting", 2024-10-31), shared a mutable `StringBuilder` between threads in 2.25.0. Users' timestamps broke and Elasticsearch rejected them; in [issue #3792](https://github.com/apache/logging-log4j2/issues/3792) (opened 2025-06-30) one reporter wrote: *"We cannot reproduce the behavior in a unit tests."* [sic — the reporter's wording] Report to fix: four days, as recorded in the run records. The guard's numbers: 305 touched symbols, 3 flags, the bug's flag **2nd of 3** — again through "writes its state."
 
-Two feature commits, two regressions on hot paths, both flagged at introduction, both manifested within months — one within a week.
+Two feature commits, two regressions on hot paths, both flagged at introduction — one manifested within a week, the other reported within days of the 2.25.0 release.
 
 ## The honesty section
 

@@ -38,6 +38,9 @@ for p in POSTS:
     m = re.search(r"^part:\s*(\d+)\s*$", fm, re.M)
     if m:
         parts[int(m.group(1))] = p
+    _fm_date = re.search(r"^date:\s*(\S+)", t, re.M)
+    if _fm_date and _fm_date.group(1) != p.name[:10]:
+        fail(f"{p.name}: front-matter date {_fm_date.group(1)} != filename date {p.name[:10]} (Jekyll uses the front-matter date)")
     if "{% include series.html %}" not in t:
         fail(f"{p.name}: missing series nav include")
 
@@ -79,6 +82,12 @@ BANNED_PATTERNS = [re.compile(pat, re.I) for pat in (
     r"\bgame[-\s]changers?\b",
     r"\bbest[-\s]in[-\s]class\b",
     r"\bworld[-\s]class\b",
+    r"\bclosest\b",
+    r"\bclosest[-\s]neighbou?rs?\b",
+    r"\bnearest\b",
+    r"\bearns?\s+that\s+claim\b",
+    r"\bbest\s+for\b",
+    r"\bbest\s+in\s+a\s+pilot\b",
     r"\b10x\s+faster\b",
     r"\bvaluations?\b",
     r"\bSeries\s+[A-D]\b[^.\n]{0,60}?\b(?:funding|financing|round|raised|valuation)\b",
@@ -92,7 +101,9 @@ BANNED_PATTERNS = [re.compile(pat, re.I) for pat in (
 for _sample, _want_hit in (
     ("A moonshot worth watching", True),
     ("It raised $10 million in a Series A funding round.", True),
+    ("Setup only: a closeStatements call helps here.", False),
     ("evaluations were blinded and frozen", False),
+    ("the closest neighbor earns that claim; best for pilots", True),
 ):
     _hit = any(pat.search(_sample) for pat in BANNED_PATTERNS)
     if _hit != _want_hit:

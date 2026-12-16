@@ -4,7 +4,7 @@ description: "The gate audit from part 14, run again on the code mode: seven way
 layout: post
 series: deixon
 part: 15
-date: 2026-11-11
+date: 2026-11-20
 ---
 
 *Part 15 of 37 in a series on deixon. [Part 14]({{ site.baseurl }}{% post_url 2026-11-20-gate-audit %}) audited the requirements mode's gates and closed four routes an agent could take alone. This post asks the same question of the code mode, where the stakes are bugs in someone's existing code. Evidence: the round records (kept privately; ask the author for access).*
@@ -32,7 +32,7 @@ Seven routes worked:
 - **Write any spec.** A module's owed slice disappeared as soon as a spec existed for it, even one the lint rejected outright. One whose every property could never fail cleared it too, with only a label.
 - **Narrow the scan.** `set_scan_policy(screen_slices=0)` turned off the screen that reads each candidate before choosing what to model. Nothing recorded who chose it.
 - **Drop the guard's property.** A property the person had accepted for the commit guard could be dropped with one argument, and the store forgot it had ever been there.
-- **Accept your own intent item.** The merge gate (the gate on landing a change) turned BLOCK into PASS for an item marked "accepted" by any name, "agent" included.
+- **Accept your own intent item.** The merge gate (the gate on landing a change) turned BLOCK into PASS for an item marked "accepted" by any name, "agent" included. (There is no installed merge gate now: the hook is advisory, and a review refuses when an approved property newly confirms a defect — part 30.)
 
 Some routes were the agent's by design, such as its reasons for skipping a candidate. These were kept and labelled, not closed. None of them is silent: each is recorded where the person can find it.
 
@@ -59,7 +59,7 @@ The owner chose each close from two or three options.
 | owed slice | stays owed until a check gives a real verdict: a violation, or a property shown able to fail | OW1 |
 | scan settings | a setting that reads less than the default counts only with the person's yes | SP1 |
 | guard property | dropped only with the person's yes; every drop is logged and listed | GD1 |
-| intent item | "accepted" counts only with the person's recorded yes; otherwise the gate blocks | IN1 |
+| intent item | "accepted" counts only with the person's recorded yes; otherwise the review refuses (the installed hook is advisory; see part 30) | IN1 |
 
 Most closes have the same shape. Where the agent used to decide, the person now answers by elicitation, and their answer is recorded beside the setting it decides. When the person cannot be asked, the stricter state holds, and the question waits. That happens when the client shows no forms, or the run is headless, or a bot drives the run. The bug stays in section 1, the default scan applies, and the property keeps guarding. Each close was checked by its own seeded engine bugs: 7 for AF1, 8 for WD1, 6 for CT1, 6 for OW1, 8 for SP1, 8 for GD1 and 6 for IN1. All were caught, each with a clean control.
 

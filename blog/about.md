@@ -7,9 +7,9 @@ deixon (Ancient Greek **δεῖξον**, *"show!"*, said DAYK-son) is a lightwei
 
 The worked examples' evidence (the pool, kombu and engine-spike files) is in [this blog's repository](https://github.com/deixon-dev/deixon-blog/tree/main/evidence). The benchmark and run records behind the evaluation posts are kept privately; ask the author for access.
 
-Stage: working pre-release, not yet deployed. The tool has not been deployed to any production system — but it works as documented, at the grades this series states; the evidence in this series comes from internal runs on open-source code, a constructed greenfield run, and the tool guarding its own repository (advisory on every commit, against golden specs stale since 0.2.0 — refresh pending).
+Stage: working pre-release, not yet deployed. The tool has not been deployed to any production system — but it behaves as the documentation describes in the runs reported here, at the grades this series states; the evidence in this series comes from internal runs on open-source code, a constructed greenfield run, and the tool guarding its own repository (advisory on every commit, against golden specs stale since 0.2.0 — refresh pending).
 
-This series walks through the idea, five worked examples, the landscape, the trust point, three deep comparisons, the conversation, the evidence arc, and six 0.5.0 follow-ups:
+This series walks through, in part order (see the [index](https://deixon-dev.github.io/deixon-blog/) for the full 37-part list):
 
 1. Beyond testing: checking code, changes, and specs — the gap the tool fills.
 2. How it works — the two checkers and the loop around them.
@@ -40,7 +40,14 @@ This series walks through the idea, five worked examples, the landscape, the tru
 27. Gating the agent's own words — the check behind every plain-words sentence.
 28. Verification gates — four refusals that keep the models honest.
 29. How a language gets plumbed through — detection to dispatch, worked in Node.
-30. MCP-only — 115 tools behind one protocol, and a hook that only warns.
+30. MCP-only — the engines served over MCP behind one protocol (115 tools as of the 2026-12-15 note), and a hook that only warns.
+31. From repo specs to checked specs — greenfield from SDD input (part 31).
+32. What a Lean proof covers (and what it trusts) — the trust base (part 32).
+33. What your Lean proof doesn't cover — the gap map (part 33).
+34. Triage your Lean trust spots (part 34).
+35. Where models meet proofs (part 35).
+36. What Lean's kernel leaves open — what only execution shows (part 36).
+37. Six gates before a CWE — what a security slice has to earn (part 37).
 
 The evidence beside the worked examples lives in this repository under `evidence/`: specs, checker logs and review verdicts. The benchmark records the evaluation posts are built on are kept privately, and each post says so where it cites them. Where a demonstration is constructed rather than found — a deliberate probe, a hand-authored regression — the post says so.
 
