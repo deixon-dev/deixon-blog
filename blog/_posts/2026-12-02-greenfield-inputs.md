@@ -7,7 +7,7 @@ part: 31
 date: 2026-12-02
 ---
 
-*Part 31 of 38 in a series on deixon. Greenfield input for teams that already write specs: what deixon detects, what it ingests, how the text becomes numbered requirements, and where the checks on the input itself live. Experimental: 3 formats supported, the readers are tested, and 0 real-input runs stand behind them.*
+*Part 31 of 38 in a series on deixon. Greenfield input for teams that already write specs: what deixon detects, what it ingests, how the text becomes numbered requirements, and where the checks on the input itself live. Readiness, in plain words: 3 formats supported (Spec Kit, Kiro, OpenSpec), the readers that import them are tested, and 0 runs on a real project's specs stand behind them (tested; no real-world use reported yet).*
 
 [Part 3]({{ site.baseurl }}{% post_url 2026-11-11-greenfield-pool %}) built a system from prose: interview, specs, contract, replay. But many teams arrive with specs already in the repo, written in a spec-driven-development workflow — [GitHub Spec Kit](https://github.com/github/spec-kit), [Kiro](https://kiro.dev), [OpenSpec](https://github.com/Fission-AI/OpenSpec). ([Part 5]({{ site.baseurl }}{% post_url 2026-11-16-landscape %}) drew the boundary: those specs steer generation; deixon verifies behavior. They stack.) This post is the how: what deixon looks for, what it reads, and how the text becomes checked requirements.
 
@@ -60,6 +60,6 @@ One thing to know about that excerpt now: the file it quotes is a `changes/` pro
 
 *Series note (2026-12-03; superseded by the 2026-12-08 note below): limits sharpened — in the current engine the what/how split above rests on the agent reading the labeled text: plan/design/tasks concatenate with specs, duplicate FR ids across features collide silently, and there is no drift record once numbered. The numbering approval and done gates are what catch mistakes. The example is unchanged.*
 
-*Series note (2026-12-08): that note is superseded, and the sections above are edited to match the shipped reader. The what/how split is the reader's (`spec.md` and `requirements.md` number; every other truth file never does), duplicate FR ids are renumbered in read order with the source map kept, and every file read is hash-recorded with drift reported by `integration_status`. One limit got tighter rather than looser: an OpenSpec `changes/` proposal never numbers — hence the note on the worked example above. What stands unchanged is the grade: 3 formats, readers tested, 0 real-input runs, so this stays Experimental with no downstream efficacy measured.*
+*Series note (2026-12-08): that note is superseded, and the sections above are edited to match the shipped reader. The what/how split is the reader's (`spec.md` and `requirements.md` number; every other truth file never does), duplicate FR ids are renumbered in read order with the source map kept, and every file read is hash-recorded with drift reported by `integration_status`. One limit got tighter rather than looser: an OpenSpec `changes/` proposal never numbers — hence the note on the worked example above. What stands unchanged is the readiness: 3 formats, readers tested, 0 runs on a real project's specs, so this stays tested only (no real-world use reported yet) with no downstream efficacy measured.*
 
 {% include series.html %}

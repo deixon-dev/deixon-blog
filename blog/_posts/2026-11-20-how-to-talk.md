@@ -21,8 +21,8 @@ The input was five lines of prose about a connection pool. The tool numbered it 
 2. **Release, Pool size, Drain.** Who may release? Fixed or elastic 32? How long does shutdown wait? Here the user overrode the recommendation — *any* thread may release, not just the acquiring thread. The spec followed the user.
 3. **Threads, JVM, Infra.** Hundreds of threads, Java 21, no own infrastructure — the deployment shape, settled in one round.
 4. **Flows, Bounds, Survive.** Which flows matter, which bounds apply, what survives a restart. The user deferred time bounds and split survival: config persists, connections refill lazily.
-5. **Idle time, Bounds, Phases.** Whole minutes, big enough, draining-then-down — precision on the words the spec would reuse.
-6. **Grow, Hold, Hold time.** Grow to 32 before anyone waits, holding-while-waiting allowed, no hold limit.
+5. **Idle time, Bounds, Phases.** Answers: whole minutes for idle time, a big enough pool, and a shutdown that drains first, then goes down — the exact words the spec would reuse.
+6. **Grow, Hold, Hold time.** Answers: grow to 32 before anyone waits, a thread may hold a connection while it waits, and there is no limit on hold time.
 
 Plus one question asked with a story: *Maya waits first, Lee second, a connection frees — must Maya get it?* Answer: yes, FIFO to the longest waiter.
 

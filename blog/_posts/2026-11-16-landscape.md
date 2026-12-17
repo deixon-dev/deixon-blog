@@ -161,7 +161,7 @@ What LLM-as-judge does not include:
 - **State enumeration.** A judge gives an opinion about a pattern. A model checker enumerates interleavings. A reviewer who writes "this races with logout" makes a claim that deixon's confirm path checks against the code ([part 2]({{ site.baseurl }}{% post_url 2026-11-10-how-it-works %})). A judge can only give its reading of whether the claim is right.
 - **Scope and a bound.** A judge's verdict names no bound and no slice. A deixon verdict says what was modeled, what was confirmed, and what was left out ([part 16]({{ site.baseurl }}{% post_url 2026-11-30-verification-gates %})). A model's vote carries no such record.
 - **The authors' own model in the loop.** Self-enhancement bias — a model rating its own family's outputs higher — is on the paper's list. Deixon's rule is that a model's output can only propose and never decide. An agent cannot choose the judge: the person is asked once, by elicitation only, and the default is no ([part 19]({{ site.baseurl }}{% post_url 2026-11-30-judge-backends %})).
-- **A durable artifact.** A vote produces a score. Deixon's accepted properties become goldens that guard later changes (experimental).
+- **A durable artifact.** A vote produces a score. Deixon's accepted properties become goldens — properties that held when checked, saved so later changes can be re-checked against them (tested; no real-world use reported yet).
 
 Deixon does use a model judge — [part 19]({{ site.baseurl }}{% post_url 2026-11-30-judge-backends %}) is where it lives — and the difference lies in how. The judge is optional and off by default. The person's explicit yes turns on a fixed, versioned prompt with a JSON schema, a calibration table that is mostly refutations, and a recorded response per call. A judge call can rank, screen, or ask. It cannot confirm, refute, or drop a finding. Checkers and the person keep those actions. So the difference is not models versus no models. It is whether a model's output can become a verdict. In the plain LLM-as-judge setup it does. In deixon it cannot, and a checker or a person must give the verdict.
 
@@ -223,7 +223,7 @@ One picture for the whole landscape. The rows are what each neighbor contributes
 | &Truth (deductive, pre-release) | any property (stated goal) | any code | checkable proofs |
 | Petra (neurosymbolic) | agent + code reliability | agent workflows | guarded agents |
 | Bedrock AR (neurosymbolic) | output/policy compliance | NL policies | valid/invalid |
-| **deixon (model checking + neurosymbolic loop)** | temporal + structural | prose *or* code | demonstrated bugs + tripwires |
+| **deixon (model checking + neurosymbolic loop)** | bugs about thread order, and about the shape of the data | prose requirements *or* existing code | bugs confirmed against the real code, plus saved checks that fire when a later change breaks them |
 
 The last row describes deixon. It starts from plain prose or from existing code. It confirms findings statically against the real code, without running it. It then guards later changes to what it modeled. The neighbors above do other things that deixon does not, such as proving functions correct or reviewing pull requests. In the sources above, none of them combines these three steps. By line of descent: the deductive entries prove functions, and the model-checking entries exhaust behaviors. The neurosymbolic entries (Imandra, Petra, Bedrock, Harness² and deixon) all pair a proposer with a judge.
 

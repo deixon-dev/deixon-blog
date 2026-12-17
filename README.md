@@ -7,7 +7,7 @@ A 38-part blog series on deixon: what it is, why exhaustive checking might earn 
 - `blog/` — the Jekyll site (minima theme, `series` navigation). Posts in `_posts/`, in series order.
 - `evidence/` — the primary sources for the worked examples, vendored so they stand alone:
   - `pool/` — the greenfield worked example: settled requirements, `Pool.tla`/`Pool.cfg`, `pool.als`, acceptance scenarios, answers file, `replay.py`.
-  - `kombu/` — the structural story, regenerated for this series: the full Alloy model + run log, and the base/head trees with the golden model and the review verdict (`review.json`) behind the structural drift demo.
+  - `kombu/` — the structural story, regenerated for this series: the full Alloy model + run log, and the base/head trees with the golden model (the saved, approved properties later changes are checked against) and the review verdict (`review.json`) behind the structural drift demo — drift meaning the code moving away from what was checked.
   - `engines/` — the second-engine spike reports.
   - `manual/` — the bot-teams guide.
 

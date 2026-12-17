@@ -1,13 +1,13 @@
 ---
 title: "What Lean's kernel leaves open — and why only execution shows it"
-description: "Six aspects a checked proof leaves open, sorted by which reader can see them: the file's text, or the environment Lean builds when it elaborates the file. Experimental — Lean proposes, never confirms."
+description: "Six aspects a checked proof leaves open, sorted by which reader can see them: the file's text, or the environment Lean builds when it elaborates the file. Tested only (no real-world use reported yet) — for Lean, deixon can propose a candidate but never confirm one."
 layout: post
 series: deixon
 part: 36
 date: 2026-12-11
 ---
 
-*Part 36 of 38 in a series on deixon. Six aspects a checked proof leaves open, sorted by who can see them: the file's text, or the elaborated environment. Experimental — Lean proposes, never confirms.*
+*Part 36 of 38 in a series on deixon. Six aspects a checked proof leaves open, sorted by who can see them: the file's text, or the elaborated environment. Tested only (no real-world use reported yet) — for Lean, deixon can propose a candidate but never confirm one.*
 
 The kernel establishes exactly one thing: a proof term checks against a statement, relative to its definitions and axioms. Everything else is someone else's problem — whether the statement is the one you wanted, whether its hypotheses can hold, whether the code the statement names is the code that runs, whether any schedule behaves the way the proof assumes, whether most of the code has a theorem at all. [Part 32]({{ site.baseurl }}{% post_url 2026-12-02-lean-proof-trust-base %}) drew that boundary from the top. This post sorts what is left over by *which reader can see it*, because the two readers differ in a way that is easy to miss.
 

@@ -11,7 +11,7 @@ date: 2026-12-16
 
 [Part 22]({{ site.baseurl }}{% post_url 2026-11-20-sshd-deep-dive %}) ended the KEX story at a match: a blinded tester filed a finding on a March 2025 sshd tree, a blind matcher comparing it with the upstream fix — never the tree — ruled it **exact**, and the adjudicator judged it real. A match is a reading someone made. This post is about what has to stand behind a *claim*: six gates, each reading evidence supplied by somebody other than the run that grades it, all six green before a CWE is allowed into a sentence.
 
-The result: deixon's security admission reached **6/6** on the pinned apache/mina-sshd tree `4f92e0d3bcba1614b227cf93bed3178213641b56` (a 16 March 2025 commit) with the `peer-kex-race` profile — a CWE-362 race to a null exchange (CWE-476), property `SafeRemoteKex`, actions `StartKex` and `ReceivePeerKexMessage`. Everything below is that admission: what it read, what it refused on the way, and what it is still not allowed to say.
+The result: deixon's security admission reached **6/6** on the pinned apache/mina-sshd tree `4f92e0d3bcba1614b227cf93bed3178213641b56` (a 16 March 2025 commit) with the `peer-kex-race` profile — a CWE-362 race (CWE is the standard catalogue of software weaknesses — 362 is "race condition") to a null exchange (CWE-476, "null pointer dereference"), property `SafeRemoteKex`, actions `StartKex` and `ReceivePeerKexMessage`. Everything below is that admission: what it read, what it refused on the way, and what it is still not allowed to say.
 
 ## What a security slice is
 
@@ -19,8 +19,8 @@ A security slice is a temporal slice ([part 13]({{ site.baseurl }}{% post_url 20
 
 The profile states those three as two kinds of obligation:
 
-- **Obligations** — facts about the pinned code that a person can check one by one, each with the static evidence that answers it. A reader sees *which fact* failed, not a summary verdict.
-- **Controls** — variants of the slice's own model, each with the outcome it must have for the control to hold: `clean` for a variant that removes the window (the property must then hold), `violated` for the main model and for the temporal-only variant. A control whose outcome is the same as the main model's proves nothing, and fails G4.
+- **Obligations** — the facts a security claim needs about the pinned code (for example, "this message came from a remote peer"), each one stated so a person can check it against the code and see which fact failed, not just a summary verdict. Use this when you need to know exactly which link in a security claim is missing.
+- **Controls** — deliberate variants of the slice's own model (a slice is one behaviour plus the state it owns), each with the outcome it must have for the control to count: `clean` for a variant that removes the race window (the property must then hold), `violated` for the main model. A control whose outcome matches the main model's proves nothing, and fails G4.
 
 A slice that meets them all is admitted **for its category**. One that meets some is reported **temporal-only**: no category, no CWE, however much evidence the other gates gathered. That rule — 6/6 or temporal-only — is the whole design, and the gates exist to apply it rather than restate it.
 
@@ -73,8 +73,8 @@ The admission did not start at six. Each step below is a gate that refused, and 
 **3/6.** G1, G2 and G3 passed. Three gates refused:
 
 - **G4** refused the `temporal-only` control. The old model declared `Peer` as a `CONSTANT` and mentioned it in `SafeRemoteKex` — and no transition read it. The outcome string alone looked right: with the constant overridden the variant "violated" the same property as a model it had not changed. `TLA-PHANTOM-CAUSALITY` read the model and reported that `Peer` was read by no transition; G4 refused on that reading, and the admission returned **temporal-only**, no claim.
-- **G5** refused for the plainest reason: no reviewer's reading was recorded.
-- **G6** refused because the manifest's owner was the implementer, and on top of that there was no statement — and the run does not write one.
+- **G5** (a second, separately named reviewer must record a reading before the verdict) refused for the plainest reason: no reviewer's reading was recorded.
+- **G6** (the allowed wording must be matched by an owner other than the implementer) refused because the manifest's owner was the implementer, and on top of that there was no statement — and the run does not write one.
 
 **4/6 — the rebuilt causal model.** The fix was to the model, not to the gate. The rebuilt model adds a local-caller action and guards the actors explicitly: the peer action `ReceivePeerKexMessage` reads `Peer = "remote"`, the local action reads `Peer = "local"`. Overriding the constant now selects *which actor runs the path* rather than a constant no step reads. The `temporal-only` control passes with its expected polarity, and only then does G4 go green. (The test suite keeps the old shape as a fixture: deleting the two guards restores the vacuous variant, its outcome string is unchanged, and G4 refuses it anyway.)
 
@@ -113,7 +113,7 @@ The six limits are not boilerplate; each one is doing work, and the post repeats
 
 - **One tree, one slice, one property.** The claim is about `4f92e0d3…`, the `peer-kex-race` slice, and `SafeRemoteKex`. Nothing here says deixon detects CWE-362 in general — a mechanism that finds one is not a detector, and calling it one would be a claim this admission did not test.
 - **Nothing about bypass or secrets.** Not a claim in either direction about authentication bypass or exposure of a secret or key, and no admission gate tests for either — so the silence is a scope statement, not a negative result.
-- **Not protocol verification.** Key-exchange *scheduling* is not cryptographic proof, and nothing here says anything about the SSH protocol's security.
+- **Not protocol verification.** The order in which key-exchange steps run (its scheduling) is not cryptographic proof, and nothing here says anything about the SSH protocol's security.
 - **No CVE, attributed or implied.** The pipeline links the defect to no CVE identifier and does not look one up. "CVE not attributed" is a statement about the tool, not about the world: it says nothing about whether a CVE exists now or is issued later for the same defect.
 - **No severity, no CVSS, no exploit.** No severity or CVSS is implied, and no exploit was run.
 - **No coverage.** The tree's other modules were not examined for this category.

@@ -13,7 +13,7 @@ date: 2026-11-10
 
 ## Four doors into one workflow
 
-The tool meets you where you are. There are four ways to start, one question asked once per project ("What are we doing?"), and every door opens onto the same workflow: requirements and specs, a written hand-off the coding agent sees, a drift check, resolution with you, and a golden copy of curated properties that guards every later change.
+The tool meets you where you are. There are four ways to start, one question asked once per project ("What are we doing?"), and every door opens onto the same workflow: requirements and specs, a written hand-off the coding agent sees, a drift check, resolution with you, and a golden copy of curated properties (properties that held when checked, saved so later changes can be re-checked against them) that guards every later change.
 
 1. **A new system.** You describe what you want in plain prose — five lines is enough to start — and the tool interviews you about what the prose leaves open, then builds the specs. The worked example is [part 3]({{ site.baseurl }}{% post_url 2026-11-11-greenfield-pool %}): a connection pool specified before a line of it exists.
 2. **A change with stated intent.** A bug report, a capability, a feature for an existing codebase. The tool grounds the delta — the report becomes a requirement and a property — then runs the same stages as a new system. [Part 9]({{ site.baseurl }}{% post_url 2026-11-12-feature-log4j %}) runs a real feature commit through this guard.
