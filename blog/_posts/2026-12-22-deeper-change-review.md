@@ -43,6 +43,6 @@ Each refined item then binds to at least one falsifiable property before the gat
 
 ## The grades, stated plainly
 
-None of the five mechanisms above is described here at a grade above the one the sentence carries. Where the wording is "can be read", "can be asked", "can also report" or "can be refined", the claim is that the mechanism is tested and no real-world use has been reported yet. Where the wording is present tense — the lint refuses, the review flags — the sentence names a mechanism the tool carries out, and nothing further. That discipline is the same one [part 28]({{ site.baseurl }}{% post_url 2026-11-30-verification-gates %}) described for the verification gates: a verdict is only worth what its stated scope lets it say.
+None of the five mechanisms above is described here at a grade above the one the sentence carries. Where the wording is "can be read", "can be asked", "can also report" or "can be refined", the claim is that the mechanism is tested and no real-world use has been reported yet. Where the wording is present tense — the lint refuses, the review flags — the sentence names a mechanism the tool carries out, and nothing further. That discipline is the same one [part 16]({{ site.baseurl }}{% post_url 2026-11-30-verification-gates %}) described for the verification gates: a verdict is only worth what its stated scope lets it say.
 
 {% include series.html %}
