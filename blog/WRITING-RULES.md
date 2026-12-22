@@ -19,6 +19,41 @@ list) and in part by reading. When in doubt, state the fact and stop.
 - Say what the product does and how it relates to deixon. Do not say what
   it is worth.
 
+## Comparing with another product (owner ruling, 2026-12-22)
+
+This rule binds writers and reviewers alike. A post that compares deixon
+with a specific named product — a deep dive, an adoption map, or a landscape
+entry — must keep this directionality:
+
+- **Open with where each tool shines.** The first section of the post
+  (immediately after the italic series header) is "Where each shines": one
+  scenario or purpose where the other product is strongest — or describes
+  itself as strongest — and one where deixon is strongest, stated as plainly
+  for the other product as for deixon. The critique, if any, comes after
+  that section, never before it.
+- **State their strength in their own best terms first.** Distinct scenarios
+  and purposes, not a ranking: the reader should finish the opening able to
+  say which tool fits which job, even in closely adjacent areas.
+- **Criticise mechanisms and evidence, never motives.** A caveat about a
+  paper or a benchmark is stated narrowly from the source's own text (quote
+  it, cite the section), and ends where the source ends. No logo or
+  deployment scepticism, no "circular"/"by construction" scoring language
+  unless the source's own definition is quoted beside it.
+- **No scare labels.** "Vendor claim" is banned (enforced by check.py); say
+  "company-reported" or name who claims what. The same restraint applies to
+  our own claims: unscoped completeness or deployment language is out for
+  every vendor, including deixon.
+- **Why:** a competitor has a commercial interest and a reputation; a post
+  that reads as promoting deixon by criticising a named rival carries libel
+  and reputation risk even when its facts are right. Truth is the defence
+  only when every load-bearing claim is precisely sourced — so source it,
+  or cut it.
+
+Reviewers: a comparison post without the opening shines section, or with
+critique preceding it, goes back before any prose polish. `scripts/check.py`
+enforces the section's presence for the comparison posts it knows; new
+comparison posts must be added to that list in the same commit.
+
 ## Funding and valuation
 
 - No funding or valuation amounts. No round names tied to money, no dollar
@@ -44,6 +79,6 @@ list) and in part by reading. When in doubt, state the fact and stop.
 ## Before committing
 
 - Run `python3 scripts/check.py`. It must end with
-  `37 posts checked, 0 failure(s)` (the count grows as posts are added).
+  `40 posts checked, 0 failure(s)` (the count grows as posts are added).
 - A banned-phrase failure means the wording goes back to a fact, not that
   the phrase belongs on an exception list.

@@ -123,6 +123,38 @@ for p in POSTS:
     for _, _, phrase in sorted(_kept):
         fail(f"{p.name}: banned phrase '{phrase}'")
 
+# Comparison directionality (blog/WRITING-RULES.md, owner ruling 2026-12-22):
+# every post that compares deixon with a named product opens, as its first
+# "##" section (immediately after the italic series header), with
+# "## Where each shines" — before any critique. The post that carries the
+# series note explaining the removed scare-label is exempt from the label ban
+# only inside that note's own sentence.
+COMPARISON_POSTS = {
+    "2026-11-18-specula-deep-dive.md",
+    "2026-11-19-imandra-deep-dive.md",
+    "2026-11-20-harness-deep-dive.md",
+    "2026-12-16-imandra-what-deixon-could-adopt.md",
+}
+for _name in COMPARISON_POSTS:
+    _p = ROOT / "blog" / "_posts" / _name
+    if not _p.exists():
+        fail(f"comparison post {_name} is missing (update COMPARISON_POSTS)")
+        continue
+    _heads = [ln.rstrip() for ln in _p.read_text().splitlines() if ln.startswith("## ")]
+    if not _heads or _heads[0] != "## Where each shines":
+        fail(f"{_name}: first section must be '## Where each shines' "
+             f"(blog/WRITING-RULES.md, comparison directionality); found "
+             f"{_heads[0] if _heads else 'no section'!r}")
+
+for p in POSTS:
+    _t = p.read_text()
+    for m in re.finditer(r"vendor claim", _t, re.I):
+        _line = _t[max(0, _t.rfind("\n", 0, m.start()) + 1):_t.find("\n", m.end())]
+        if "Series note" in _line or "without the earlier" in _line:
+            continue
+        fail(f"{p.name}: scare label 'vendor claim' (say 'company-reported'; "
+             f"blog/WRITING-RULES.md)")
+
 for f in list((ROOT / "blog").rglob("*.md")) + list((ROOT / "evidence").rglob("*.md")) \
         + list((ROOT / "evidence").rglob("*.json")) + list((ROOT / "evidence").rglob("*.log")):
     if "/Users/" in f.read_text():
