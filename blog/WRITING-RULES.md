@@ -39,6 +39,14 @@ entry — must keep this directionality:
   it, cite the section), and ends where the source ends. No logo or
   deployment scepticism, no "circular"/"by construction" scoring language
   unless the source's own definition is quoted beside it.
+- **Never imply borrowed lineage.** Do not write that Deixon borrowed,
+  adopted, or took machinery, code, or algorithms from another product —
+  it has not, and the comparison suggests questions, never implementations.
+  If a Deixon mechanism answers the same question as a competitor's, say
+  so ("answers the same question… with its own checker"), and where the
+  distinction matters, state it once, plainly: no competitor code,
+  algorithm, or model is used. "Analogue" and "borrow" are banned in this
+  sense.
 - **No scare labels.** "Vendor claim" is banned (enforced by check.py); say
   "company-reported" or name who claims what. The same restraint applies to
   our own claims: unscoped completeness or deployment language is out for
