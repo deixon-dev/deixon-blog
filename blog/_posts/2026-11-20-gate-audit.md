@@ -7,7 +7,7 @@ part: 14
 date: 2026-11-20
 ---
 
-*Part 14 of 38 in a series on deixon. [Part 4]({{ site.baseurl }}{% post_url 2026-11-20-how-to-talk %}) showed the conversation that produces a verdict. This post asks what happens when the agent in that conversation skips a step, and what can stop it. Evidence: the round records, kept privately (see the evidence note at the end).*
+*Part 14 of 39 in a series on deixon. [Part 4]({{ site.baseurl }}{% post_url 2026-11-20-how-to-talk %}) showed the conversation that produces a verdict. This post asks what happens when the agent in that conversation skips a step, and what can stop it. Evidence: the round records, kept privately (see the evidence note at the end).*
 
 *Needs: the requirements mode from [part 3]({{ site.baseurl }}{% post_url 2026-11-11-greenfield-pool %}). No formal methods.*
 

@@ -7,7 +7,7 @@ part: 27
 date: 2026-11-20
 ---
 
-*Part 27 of 38 in a series on deixon. [Part 15]({{ site.baseurl }}{% post_url 2026-11-20-code-mode-closes %}) closed the gate audit. This one reopens the evidence drawer for the first run on services instead of libraries. Evidence: the run records (kept privately) — a worked example from internal runs on real code, not a public benchmark.*
+*Part 27 of 39 in a series on deixon. [Part 15]({{ site.baseurl }}{% post_url 2026-11-20-code-mode-closes %}) closed the gate audit. This one reopens the evidence drawer for the first run on services instead of libraries. Evidence: the run records (kept privately) — a worked example from internal runs on real code, not a public benchmark.*
 
 *Needs: comfort reading short Python excerpts. Two projects (Saleor, Healthchecks), file by file.*
 

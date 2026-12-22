@@ -7,7 +7,7 @@ part: 23
 date: 2026-11-20
 ---
 
-*Part 23 of 38 in a series on deixon. [Part 22]({{ site.baseurl }}{% post_url 2026-11-20-sshd-deep-dive %}) read the Java drawer. This post reads the Python one. Evidence: the run records (kept privately) — a worked example from internal runs on real code, not a public benchmark.*
+*Part 23 of 39 in a series on deixon. [Part 22]({{ site.baseurl }}{% post_url 2026-11-20-sshd-deep-dive %}) read the Java drawer. This post reads the Python one. Evidence: the run records (kept privately) — a worked example from internal runs on real code, not a public benchmark.*
 
 *Needs: comfort reading short Python excerpts. One project (celery), file by file.*
 

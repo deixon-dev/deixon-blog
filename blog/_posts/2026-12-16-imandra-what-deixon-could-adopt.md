@@ -7,7 +7,7 @@ part: 38
 date: 2026-12-16
 ---
 
-*Part 38 of 38 in a series on deixon. [Part 5]({{ site.baseurl }}{% post_url 2026-11-16-landscape %}) placed Imandra on the landscape and [part 7]({{ site.baseurl }}{% post_url 2026-11-19-imandra-deep-dive %}) drew the fork. This post, written from a 16 December 2026 research report, turns the fork into a worklist: what deixon could build in its own way, and the places it should not follow.*
+*Part 38 of 39 in a series on deixon. [Part 5]({{ site.baseurl }}{% post_url 2026-11-16-landscape %}) placed Imandra on the landscape and [part 7]({{ site.baseurl }}{% post_url 2026-11-19-imandra-deep-dive %}) drew the fork. This post, written from a 16 December 2026 research report, turns the fork into a worklist: what deixon could build in its own way, and the places it should not follow.*
 
 *Needs: [part 5]({{ site.baseurl }}{% post_url 2026-11-16-landscape %}) (the landscape) and [part 7]({{ site.baseurl }}{% post_url 2026-11-19-imandra-deep-dive %}) (the deep comparison). Two markers run through this post, from the report. **Vendor claim** means the statement comes from Imandra's own pages and no independent check confirmed it. **Unverified** means the report could not confirm it in the public pages it read. Everything else is a fact from the linked source.*
 

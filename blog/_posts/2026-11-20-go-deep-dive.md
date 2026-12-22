@@ -7,7 +7,7 @@ part: 25
 date: 2026-11-20
 ---
 
-*Part 25 of 38 in a series on deixon. [Part 21]({{ site.baseurl }}{% post_url 2026-11-20-evidence-overview %}) opened the file drawer. This post reads the Go drawer all the way through: the first project in a third language. Evidence: the run records (kept privately) — a worked example from internal runs on real code, not a public benchmark.*
+*Part 25 of 39 in a series on deixon. [Part 21]({{ site.baseurl }}{% post_url 2026-11-20-evidence-overview %}) opened the file drawer. This post reads the Go drawer all the way through: the first project in a third language. Evidence: the run records (kept privately) — a worked example from internal runs on real code, not a public benchmark.*
 
 *Needs: comfort reading short Go excerpts. One project (caddy), file by file.*
 
