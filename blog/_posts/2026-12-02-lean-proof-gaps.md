@@ -11,18 +11,20 @@ date: 2026-12-02
 
 New to Lean? Start with [part 32]({{ site.baseurl }}{% post_url 2026-12-02-lean-proof-trust-base %}), then come back.
 
-A Lean proof says the logic holds. It says nothing about the `sorry` holding it up, the axiom it trusts, the `partial` definition that may hang, the `unsafe` block the checker cannot see, the oracle behind `native_decide`, the interleavings of `IO.Ref` and `Task`, the C behind `@[extern]`, or whether the artifact that ships is the model that was proved. The table below is the whole map; the same table lives in [the user manual](https://github.com/deixon-dev/deixon/blob/main/docs/user-manual/lean-audit.md#what-a-lean-proof-doesnt-cover), which is the reference copy.
+A Lean proof says the logic holds. It says nothing about the `sorry` that stands in for a proof, the axiom it trusts, the `partial` definition that may hang, the `unsafe` block the checker cannot see, the oracle behind `native_decide`, the interleavings of `IO.Ref` and `Task`, the C behind `@[extern]`, or whether the artifact that ships is the model that was proved. The table below maps each gap to what goes wrong and to what deixon reports on a text read of the package. The same table lives in [the user manual](https://github.com/deixon-dev/deixon/blob/main/docs/user-manual/lean-audit.md#what-a-lean-proof-doesnt-cover), which is the reference copy.
 
-| Gap | Visible consequence | Deixon today |
+Read the last column with three verbs in mind: **spotted** means a name and line found in the source text; **proposed** means a slice or candidate offered for model checking; **needs facts** means deixon refuses until a person supplies elaborated facts from their own toolchain. A text read is intentionally weak — it proposes, never confirms.
+
+| Gap | Visible consequence | Deixon on a text read |
 |---|---|---|
-| `sorry` (an admitted hole) | anything downstream ungrounded; wrong behavior if the warning is missed | spotted with file, line, declaration, plus transitive users |
-| Axioms (trusted assumptions) | a wrong axiom voids every proof that uses it | spotted with users [over-approximated]({{ site.baseurl }}/#glossary) through name-resolved calls |
-| `partial` (maybe-nonterminating) | definitions that may hang | spotted by keyword |
-| `unsafe` (exempt from kernel checking) | unchecked operations crash or miscompute | spotted by keyword |
-| `native_decide` (a kernel-trusted oracle) | a wrong one means false confidence | spotted with file, line, declaration |
-| `IO.Ref`/`Task` interleavings (shared refs, spawned tasks) | lost updates, races, deadlocks | race slices proposed (matched by receiver-name spelling); joins not rows, no [happens-before]({{ site.baseurl }}/#glossary) edges |
-| `@[extern]` C code (foreign functions) | segfaults, ABI breakage | decl+symbol spotted; seam check refuses on text, needs exported facts |
-| Proved model vs shipped code | the proof holds of a model the artifact drifted from | slices propose from the shipped sources; confirmation needs exported facts |
+| `sorry` (an admitted hole) | anything downstream ungrounded; wrong behavior if the warning is missed | spotted: file, line, declaration, and its transitive users |
+| Axioms (trusted assumptions) | a wrong axiom voids every proof that uses it | spotted: declaration and users, [over-approximated]({{ site.baseurl }}/#glossary) through name-resolved calls |
+| `partial` (maybe-nonterminating) | definitions that may hang | spotted by keyword; whether a particular call terminates is not checked |
+| `unsafe` (exempt from kernel checking) | unchecked operations crash or miscompute | spotted by keyword; the unchecked body is not checked |
+| `native_decide` (a kernel-trusted oracle) | a wrong one means false confidence | spotted: file, line, declaration; the oracle's answer is not verified |
+| `IO.Ref`/`Task` interleavings (shared refs, spawned tasks) | lost updates, races, deadlocks | race slices proposed from receiver-name spelling; joins are not rows and there are no [happens-before]({{ site.baseurl }}/#glossary) edges on a text read |
+| `@[extern]` C code (foreign functions) | segfaults, ABI breakage | declaration and symbol spotted; the seam check refuses on text and needs exported facts |
+| Proved model vs shipped code | the proof holds of a model the artifact drifted from | slices proposed from the shipped sources; confirmation needs exported facts |
 
 ## One row, walked end to end
 
@@ -37,11 +39,13 @@ def total (xs : List Nat) : Nat :=
 theorem total_empty : total [] = 0 := sorry
 ```
 
-deixon reports `sorry` at line 7 in `total_empty`, the axiom `magicAdd` at line 2, and both declarations as axiom users. That is the whole shape of a text read: names and lines it can point at, never a verdict it cannot support.
+deixon reports `sorry` at line 7 in `total_empty`, the axiom `magicAdd` at line 2, and both `total` and `total_empty` as users of that axiom. That is the shape of a text read: names and lines to act on, never a verdict the text cannot support.
 
 ## What deixon refuses
 
 Seam checks, confirmation, and drift need elaborated facts — a person-exported file that does not exist yet — so on text reads they refuse out loud instead of passing quietly. The seam check on the demo's `@[extern]` says so directly: the facts were read as text, and it needs elaborated extern rows. A refusal is the product working: the alternative is a vacuous pass.
+
+Putting it together: deixon is a reading aid for the gaps a proof leaves open. It finds the places to look, proposes models for the concurrency and structure it can slice, and refuses checks whose inputs it does not have. It does not verify the Lean kernel, the proof's statement, or the behavior of arbitrary effects.
 
 [Part 34]({{ site.baseurl }}{% post_url 2026-12-02-lean-trust-triage %}) runs the triage: what to do about each spot, and what the reader cannot see. [Part 36]({{ site.baseurl }}{% post_url 2026-12-11-lean-what-execution-shows %}) asks the same six gaps a different question: which a file's text can settle, and which only the elaborated environment can.
 

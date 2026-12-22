@@ -1,6 +1,6 @@
 ---
 title: "sshd, examined: the KEX match and the agent that stayed racy"
-description: "Twelve blind first-looks at Apache MINA SSHD: a KEX race matched exactly to its upstream fix, a timeout cluster matched in part, agent and process races still present at HEAD — and the fixes depth never reached."
+description: "Twelve blind first-looks at Apache MINA SSHD: a KEX race matched exactly to its upstream fix, a timeout cluster matched in part, agent and process races present at the checked HEAD — and the fixes depth never reached."
 layout: post
 series: deixon
 part: 22
@@ -11,7 +11,7 @@ date: 2026-11-20
 
 *Needs: comfort reading short Java excerpts. One project (MINA SSHD), file by file.*
 
-Apache MINA SSHD is a Java SSH library: client and server sessions, channels, key exchange, agents, SFTP. The tool looked at it twelve times. FR2 and FR3 (FR = full read) are two cleanroom experiments that set blinded testers on unlabelled code trees; each tester session — a packet — gets one tree, the engine, and the brief. Eight packets in FR2, four in FR3: each blinded, each on a tree fixed before any tester ran, each working static-only — reading code, never running it. That last clause first, because it bounds everything below: sshd verdicts are statically confirmed plus blind-adjudicated, never demonstrated on running code, and the deployment models are unconfirmed guesses at how the code is called, so multi-threaded sharing is assumed where the verdicts say so. With that stated: testers' findings were clustered into 45 [claim groups]({{ site.baseurl }}/#glossary) in FR2 and 53 in FR3, each judged by a fresh blind adjudicator — one exact fix match and three partials across the two runs, plus potential issues you can still read at HEAD.
+Apache MINA SSHD is a Java SSH library: client and server sessions, channels, key exchange, agents, SFTP. The tool looked at it twelve times. FR2 and FR3 (FR = full read) are two cleanroom experiments that set blinded testers on unlabelled code trees; each tester session — a packet — gets one tree, the engine, and the brief. Eight packets in FR2, four in FR3: each blinded, each on a tree fixed before any tester ran, each working static-only — reading code, never running it. That last clause first, because it bounds everything below: sshd verdicts are statically confirmed plus blind-adjudicated, never demonstrated on running code, and the deployment models are unconfirmed guesses at how the code is called, so multi-threaded sharing is assumed where the verdicts say so. With that stated: testers' findings were clustered into 45 [claim groups]({{ site.baseurl }}/#glossary) in FR2 and 53 in FR3, each judged by a fresh blind adjudicator — one exact fix match and three partials across the two runs, plus potential issues present at the checked HEAD.
 
 ## The exact match: KEX driven before it exists
 

@@ -48,6 +48,9 @@ This series walks through, in part order (see the [index](https://deixon-dev.git
 35. Where models meet proofs (part 35).
 36. What Lean's kernel leaves open — what only execution shows (part 36).
 37. Six gates before a CWE — what a security slice has to earn (part 37).
+38. Imandra or deixon — when to ask a semantic question, and when to gate a change (part 38).
+39. Deeper change review — instruction–code blends, branch conditions, `@assume`, and behaviour within bounds (part 39).
+40. Release machinery — a publish decision asset, lockstep trailers, and a guard with a wall-clock budget (part 40).
 
 The evidence beside the worked examples lives in this repository under `evidence/`: specs, checker logs and review verdicts. The benchmark records the evaluation posts are built on are kept privately, and each post says so where it cites them. Where a demonstration is constructed rather than found — a deliberate probe, a hand-authored regression — the post says so.
 

@@ -1,6 +1,6 @@
 ---
 title: "celery, examined: the flush defect, found unlabelled, then matched"
-description: "Twelve blind first-looks at celery: an event-loss race found by ten testers across two runs, matched exactly to its upstream fix, plus a timer race and a structural LimitedSet catch still present at HEAD."
+description: "Twelve blind first-looks at celery: an event-loss race found by ten testers across two runs, matched exactly to its upstream fix, plus a timer race and a structural LimitedSet catch present at the checked HEAD."
 layout: post
 series: deixon
 part: 23

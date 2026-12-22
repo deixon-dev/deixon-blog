@@ -7,7 +7,7 @@ part: 19
 date: 2026-11-30
 ---
 
-*Part 19 of 40 in a series on deixon. [Part 20]({{ site.baseurl }}{% post_url 2026-11-22-second-engine %}) opens a second engine on the temporal side. This one covers the judgements no checker can make — screening, triage, fresh readers — and the interface that keeps a model's output from ever becoming a verdict. Evidence: the engine source, quoted by path below (the code repository is private for now; ask the author for access).*
+*Part 19 of 40 in a series on deixon. [Part 20]({{ site.baseurl }}{% post_url 2026-11-22-second-engine %}) opens a second engine on the temporal side. This one covers the judgements no checker can make — screening, triage, fresh readers — and the interface that keeps a model's output from ever becoming a verdict. Evidence: the engine source, quoted by path below (the [code repository](https://github.com/deixon-dev/deixon) is public).*
 
 ## The default that never changes
 
@@ -49,7 +49,7 @@ Here the same technique is confined to the judgements no checker can make — sc
 
 ## Why there is no sampling backend
 
-An earlier sketch put MCP sampling first — the server borrowing the client's model, no second key or bill. Research killed it. Sampling is deprecated in the MCP specification's 2026-07-28 line under [SEP-2577](https://github.com/modelcontextprotocol/modelcontextprotocol), with new servers told to call provider APIs directly. As surveyed in November 2026 (internal survey, `docs/user-manual/client-support.md` in the private code repository; re-check each client's current documentation before relying on it), most clients surveyed had not implemented it — Claude Code, Claude Desktop, Cursor, Cline, Windsurf, Zed, ChatGPT and Codex CLI among them; VS Code (labelled deprecated), fast-agent, opencode, Goose and oterm had. Requiring it would lock out the agents most people use. So the backends are the ones that work everywhere: hand back to the agent, a person-configured command, and a direct provider API with the person's own key.
+An earlier sketch put MCP sampling first — the server borrowing the client's model, no second key or bill. Research killed it. Sampling is deprecated in the MCP specification's 2026-07-28 line under [SEP-2577](https://github.com/modelcontextprotocol/modelcontextprotocol), with new servers told to call provider APIs directly. As surveyed in November 2026 (internal survey, [`docs/user-manual/client-support.md`](https://github.com/deixon-dev/deixon/blob/main/docs/user-manual/client-support.md) in the public code repository; re-check each client's current documentation before relying on it), most clients surveyed had not implemented it — Claude Code, Claude Desktop, Cursor, Cline, Windsurf, Zed, ChatGPT and Codex CLI among them; VS Code (labelled deprecated), fast-agent, opencode, Goose and oterm had. Requiring it would lock out the agents most people use. So the backends are the ones that work everywhere: hand back to the agent, a person-configured command, and a direct provider API with the person's own key.
 
 What changes for users: nothing, unless they say yes. Ignore the question and everything works as today — no key needed, no second data destination, the agent doing the judgements through the tools and skills.
 

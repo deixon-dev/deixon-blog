@@ -136,7 +136,7 @@ Read with [part 22]({{ site.baseurl }}{% post_url 2026-11-20-sshd-deep-dive %}) 
 
 ## Sources
 
-The admission and its tests: `tests/test_security_admission.py` in the tool's own code repository (private for now; ask the author for access) — the six gates, the profile's sentence and limits, the controls, and the fixtures that replay the G4 causality refusal and the G6 owner check. The link below is into the private repository and resolves only for members.
+The admission and its tests: [`tests/test_security_admission.py`](https://github.com/deixon-dev/deixon/blob/main/tests/test_security_admission.py) in the tool's own public [code repository](https://github.com/deixon-dev/deixon) — the six gates, the profile's sentence and limits, the controls, and the fixtures that replay the G4 causality refusal and the G6 owner check.
 
 The pinned tree: apache/mina-sshd [`4f92e0d3bcba1614b227cf93bed3178213641b56`](https://github.com/apache/mina-sshd/commit/4f92e0d3bcba1614b227cf93bed3178213641b56) (16 March 2025). The fix: [`7849e4875d85dced5f26d4b95a09a7f488474692`](https://github.com/apache/mina-sshd/commit/7849e4875d85dced5f26d4b95a09a7f488474692), [apache/mina-sshd PR #924](https://github.com/apache/mina-sshd/pull/924), "Fix another race condition in KEX", merged 2026-10-11. Weakness definitions: [CWE-362](https://cwe.mitre.org/data/definitions/362.html) (concurrent execution using shared resource with improper synchronization), [CWE-476](https://cwe.mitre.org/data/definitions/476.html) (NULL pointer dereference).
 
