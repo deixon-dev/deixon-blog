@@ -45,4 +45,8 @@ That ordering is deliberate. A blocking hook I install in your repository takes 
 
 *Series note (2026-12-15): the tool count above is now 115, not 113 — the count moved on after this post, and the 2026-12-02 note records the earlier 112→113 refresh. 115 is the figure in the engine's own tool-count test (`tests/test_tool_next_count.py`).*
 
+*Series note (2026-12-22): the tool count above is now 121 in 0.7.0, not 115. 115 was the count as of the 2026-12-15 note; the title and text above are kept as published.*
+
+*Series note (2026-12-22): "it runs the merge gate" above names the retired mechanism. There is no merge gate: the hook warns and exits 0, and blocking lives only in `golden_run` with `gate` set, at the requester's explicit asking — the same correction parts 5, 7 and 15 carry in their 2026-12-15 notes.*
+
 {% include series.html %}

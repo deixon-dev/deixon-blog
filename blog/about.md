@@ -40,7 +40,7 @@ This series walks through, in part order (see the [index](https://deixon-dev.git
 27. Gating the agent's own words — the check behind every plain-words sentence.
 28. Verification gates — four refusals that keep the models honest.
 29. How a language gets plumbed through — detection to dispatch, worked in Node.
-30. MCP-only — the engines served over MCP behind one protocol (115 tools as of the 2026-12-15 note), and a hook that only warns.
+30. MCP-only — the engines served over MCP behind one protocol (121 tools in 0.7.0; 115 at the 2026-12-15 note), and a hook that only warns.
 31. From repo specs to checked specs — greenfield from SDD input (part 31).
 32. What a Lean proof covers (and what it trusts) — the trust base (part 32).
 33. What your Lean proof doesn't cover — the gap map (part 33).
