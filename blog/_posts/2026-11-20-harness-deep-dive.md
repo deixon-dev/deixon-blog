@@ -11,6 +11,13 @@ date: 2026-11-20
 
 *Needs: [part 5]({{ site.baseurl }}{% post_url 2026-11-16-landscape %}) (the landscape). Who grades the grader.*
 
+## Where each shines
+
+- **Harness² shines on repeated, measurable task families:** where you can define a task and score outcomes, its propose–probe–compose loop rewrites the agent's own harness — prompt, guardrails, memory, skills — until the score climbs. If the job is "make this agent better at this kind of work, measurably," that is its strength.
+- **Deixon shines where the rubric itself must not move:** its refusals, falsification gates and verdict bars are deliberately not self-editable, because a property check that the loop can trade away for a greener board stops meaning anything. If the job is "verify this concurrent, stateful code and keep it verified," fixed gates are the point.
+
+They stack rather than compete: tune the worker with the first, grade its output with the second. The comparison below draws the fork.
+
 ## What Harness² is
 
 [Google's Harness²](https://github.com/google-research/harness2) (October 2026, Apache 2.0, [paper](https://arxiv.org/abs/2610.14224)) starts from Agent = Model + Harness: freeze the weights, rewrite everything else — system prompt, guardrails, memory, skills, tool guidance, scripts, subagents, plugins — per task, in a Propose–Probe–Compose loop. Propose harness edits, probe them by running the task, compose what scores into the saved harness plus the lessons behind it. Single-step gains run large: +11.8pp on the LAB legal benchmark, +11.5 on WorkBuddy-Bench, +4.5 on JobBench (all three task benchmarks). Research code (v0.1.0); Appendix F names the cost of recursive refinement ("additional executions and editor sessions") — with the usual single-paper caveat that the numbers await independent replication.
