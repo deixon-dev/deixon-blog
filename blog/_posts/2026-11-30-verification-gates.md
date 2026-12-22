@@ -7,7 +7,7 @@ part: 16
 date: 2026-11-30
 ---
 
-*Part 16 of 39 in a series on deixon. [Part 14]({{ site.baseurl }}{% post_url 2026-11-20-gate-audit %}) showed that gates move agent behavior where instructions do not. This post walks through four gates I reach for when a model looks too clean: what each refuses, what it accepts instead, and where each still trusts the reader. Evidence: the engine sources named below, in the deixon repository (private for now; ask the author for access).*
+*Part 16 of 40 in a series on deixon. [Part 14]({{ site.baseurl }}{% post_url 2026-11-20-gate-audit %}) showed that gates move agent behavior where instructions do not. This post walks through four gates I reach for when a model looks too clean: what each refuses, what it accepts instead, and where each still trusts the reader. Evidence: the engine sources named below, in the deixon repository (private for now; ask the author for access).*
 
 *Needs: [part 2]({{ site.baseurl }}{% post_url 2026-11-10-how-it-works %}) (the machinery). Four mechanisms, no new verdicts.*
 

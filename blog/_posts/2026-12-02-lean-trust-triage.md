@@ -7,7 +7,7 @@ part: 34
 date: 2026-12-02
 ---
 
-*Part 34 of 39 in a series on deixon. A worked triage run over a four-file demo package: what each spot means, what to do about it, and what the reader cannot see. Readiness, in plain words: a worked demo on an invented package, tested only (no real-world use reported yet); for Lean, deixon can propose a candidate but never confirm one.*
+*Part 34 of 40 in a series on deixon. A worked triage run over a four-file demo package: what each spot means, what to do about it, and what the reader cannot see. Readiness, in plain words: a worked demo on an invented package, tested only (no real-world use reported yet); for Lean, deixon can propose a candidate but never confirm one.*
 
 New to Lean? Start with [part 32]({{ site.baseurl }}{% post_url 2026-12-02-lean-proof-trust-base %}).
 

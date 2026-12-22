@@ -7,7 +7,7 @@ part: 30
 date: 2026-11-30
 ---
 
-*Part 30 of 39 in a series on deixon. A deployment note: how deixon is served now that the shell is gone, what headless callers do instead, and where blocking actually lives.*
+*Part 30 of 40 in a series on deixon. A deployment note: how deixon is served now that the shell is gone, what headless callers do instead, and where blocking actually lives.*
 
 ## One server, 115 tools (as of 2026-12-15)
 

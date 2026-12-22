@@ -7,7 +7,7 @@ part: 32
 date: 2026-12-02
 ---
 
-*Part 32 of 39 in a series on deixon. Start here if Lean is new: what the language is, what its proofs cover, and everything they quietly trust. Readiness, in plain words: tested only (no real-world use reported yet) throughout — for Lean, deixon can propose a candidate but never confirm one against the code.*
+*Part 32 of 40 in a series on deixon. Start here if Lean is new: what the language is, what its proofs cover, and everything they quietly trust. Readiness, in plain words: tested only (no real-world use reported yet) throughout — for Lean, deixon can propose a candidate but never confirm one against the code.*
 
 Lean is an [open-source programming language and proof assistant](https://lean-lang.org/) in one: the same language writes programs and machine-checked proofs about them. A proof in Lean is logic, checked by a small trusted kernel: if the kernel accepts it, the logic holds — *given* everything the proof stands on. That list is longer than newcomers expect, and it is the subject of this arc.
 

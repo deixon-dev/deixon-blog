@@ -7,7 +7,7 @@ part: 12
 date: 2026-11-15
 ---
 
-*Part 12 of 39 in a series on deixon. The series so far: [the gap]({{ site.baseurl }}{% post_url 2026-11-09-what-tests-cannot-see %}), [the machinery]({{ site.baseurl }}{% post_url 2026-11-10-how-it-works %}), [greenfield]({{ site.baseurl }}{% post_url 2026-11-11-greenfield-pool %}), [a guarded feature]({{ site.baseurl }}{% post_url 2026-11-12-feature-log4j %}), [a temporal catch]({{ site.baseurl }}{% post_url 2026-11-13-temporal-stomp %}), [a structural catch]({{ site.baseurl }}{% post_url 2026-11-14-structural-kombu %}). This post closes the loop: what happens when a change breaks a guarded property.*
+*Part 12 of 40 in a series on deixon. The series so far: [the gap]({{ site.baseurl }}{% post_url 2026-11-09-what-tests-cannot-see %}), [the machinery]({{ site.baseurl }}{% post_url 2026-11-10-how-it-works %}), [greenfield]({{ site.baseurl }}{% post_url 2026-11-11-greenfield-pool %}), [a guarded feature]({{ site.baseurl }}{% post_url 2026-11-12-feature-log4j %}), [a temporal catch]({{ site.baseurl }}{% post_url 2026-11-13-temporal-stomp %}), [a structural catch]({{ site.baseurl }}{% post_url 2026-11-14-structural-kombu %}). This post closes the loop: what happens when a change breaks a guarded property.*
 
 *Needs: [part 2]({{ site.baseurl }}{% post_url 2026-11-10-how-it-works %}) (the machinery) and [part 11]({{ site.baseurl }}{% post_url 2026-11-14-structural-kombu %}) (the kombu model). Two gate firings.*
 

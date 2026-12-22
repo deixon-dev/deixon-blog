@@ -7,7 +7,7 @@ part: 4
 date: 2026-11-20
 ---
 
-*Part 4 of 39 in a series on deixon. A verdict isn't the whole story — it's the conversation that produces one, reconstructed from the pool run's real record. Evidence: [`evidence/pool/`](https://github.com/deixon-dev/deixon-blog/tree/main/evidence/pool).*
+*Part 4 of 40 in a series on deixon. A verdict isn't the whole story — it's the conversation that produces one, reconstructed from the pool run's real record. Evidence: [`evidence/pool/`](https://github.com/deixon-dev/deixon-blog/tree/main/evidence/pool).*
 
 *Needs: nothing — start here. The conversation behind the verdicts.*
 

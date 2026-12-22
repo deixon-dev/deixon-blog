@@ -7,7 +7,7 @@ part: 8
 date: 2026-11-20
 ---
 
-*Part 8 of 39 in a series on deixon. The [landscape]({{ site.baseurl }}{% post_url 2026-11-16-landscape %}) placed Harness² as kin with a fork. This is the last of the three comparisons: the fork, drawn all the way.*
+*Part 8 of 40 in a series on deixon. The [landscape]({{ site.baseurl }}{% post_url 2026-11-16-landscape %}) placed Harness² as kin with a fork. This is the last of the three comparisons: the fork, drawn all the way.*
 
 *Needs: [part 5]({{ site.baseurl }}{% post_url 2026-11-16-landscape %}) (the landscape). Who grades the grader.*
 

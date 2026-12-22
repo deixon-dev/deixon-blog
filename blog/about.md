@@ -9,7 +9,7 @@ The worked examples' evidence (the pool, kombu and engine-spike files) is in [th
 
 Stage: working pre-release, not yet deployed. The tool has not been deployed to any production system — but it behaves as the documentation describes in the runs reported here, at the grades this series states; the evidence in this series comes from internal runs on open-source code, a constructed greenfield run, and the tool guarding its own repository (advisory on every commit, against golden specs stale since 0.2.0 — refresh pending).
 
-This series walks through, in part order (see the [index](https://deixon-dev.github.io/deixon-blog/) for the full 39-part list):
+This series walks through, in part order (see the [index](https://deixon-dev.github.io/deixon-blog/) for the full 40-part list):
 
 1. Beyond testing: checking code, changes, and specs — the gap the tool fills (tests sample runs; this checks every order threads can take, within a stated small bound).
 2. How it works — the two checkers and the loop around them.

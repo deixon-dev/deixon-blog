@@ -7,7 +7,7 @@ part: 39
 date: 2026-12-22
 ---
 
-*Part 39 of 39 in a series on deixon. [Part 30]({{ site.baseurl }}{% post_url 2026-11-30-mcp-only-deployment %}) described how the tools are served and where blocking lives — only in `golden_run` with `gate` set, at the requester's explicit asking, never in the hook — and [part 15]({{ site.baseurl }}{% post_url 2026-11-20-code-mode-closes %}) audited the gates around a change review. This post goes one level down: five mechanisms a change review can bring to bear, each stated at the grade it carries (tested; no real-world use reported yet). Nothing here is claimed beyond that grade, and the mechanisms below are described through their tool names; the evidence stays in the product repository's own tests and manual.*
+*Part 39 of 40 in a series on deixon. [Part 30]({{ site.baseurl }}{% post_url 2026-11-30-mcp-only-deployment %}) described how the tools are served and where blocking lives — only in `golden_run` with `gate` set, at the requester's explicit asking, never in the hook — and [part 15]({{ site.baseurl }}{% post_url 2026-11-20-code-mode-closes %}) audited the gates around a change review. This post goes one level down: five mechanisms a change review can bring to bear, each stated at the grade it carries (tested; no real-world use reported yet). Nothing here is claimed beyond that grade, and the mechanisms below are described through their tool names; the evidence stays in the product repository's own tests and manual.*
 
 *Needs: the guard from [part 12]({{ site.baseurl }}{% post_url 2026-11-15-drift-kombu-hikari %}) and the gate discipline from [part 15]({{ site.baseurl }}{% post_url 2026-11-20-code-mode-closes %}).*
 

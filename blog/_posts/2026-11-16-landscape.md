@@ -7,7 +7,7 @@ part: 5
 date: 2026-11-16
 ---
 
-*Part 5 of 39 in a series on deixon. The opening posts built the case from the inside: [the gap]({{ site.baseurl }}{% post_url 2026-11-09-what-tests-cannot-see %}), [the machinery]({{ site.baseurl }}{% post_url 2026-11-10-how-it-works %}), [a greenfield run]({{ site.baseurl }}{% post_url 2026-11-11-greenfield-pool %}), and [the conversation]({{ site.baseurl }}{% post_url 2026-11-20-how-to-talk %}). This one steps outside and places the tool among its neighbors — characterizations as of November 2026, from the linked sources; see the series notes for later corrections.*
+*Part 5 of 40 in a series on deixon. The opening posts built the case from the inside: [the gap]({{ site.baseurl }}{% post_url 2026-11-09-what-tests-cannot-see %}), [the machinery]({{ site.baseurl }}{% post_url 2026-11-10-how-it-works %}), [a greenfield run]({{ site.baseurl }}{% post_url 2026-11-11-greenfield-pool %}), and [the conversation]({{ site.baseurl }}{% post_url 2026-11-20-how-to-talk %}). This one steps outside and places the tool among its neighbors — characterizations as of November 2026, from the linked sources; see the series notes for later corrections.*
 
 *Needs: [part 1]({{ site.baseurl }}{% post_url 2026-11-09-what-tests-cannot-see %}) and [part 2]({{ site.baseurl }}{% post_url 2026-11-10-how-it-works %}) (the idea, the machinery). Sixteen neighboring tools compared on one map.*
 

@@ -7,7 +7,7 @@ part: 6
 date: 2026-11-18
 ---
 
-*Part 6 of 39 in a series on deixon. Specula and deixon both write TLA+ from code and model-check it; the [landscape]({{ site.baseurl }}{% post_url 2026-11-16-landscape %}) compares them side by side, and so does this post.*
+*Part 6 of 40 in a series on deixon. Specula and deixon both write TLA+ from code and model-check it; the [landscape]({{ site.baseurl }}{% post_url 2026-11-16-landscape %}) compares them side by side, and so does this post.*
 
 *Needs: [part 5]({{ site.baseurl }}{% post_url 2026-11-16-landscape %}) (the landscape) or [part 13]({{ site.baseurl }}{% post_url 2026-11-17-slices %}) (the trust point). The comparison with Specula.*
 

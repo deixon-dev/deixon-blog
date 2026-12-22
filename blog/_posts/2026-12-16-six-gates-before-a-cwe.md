@@ -7,7 +7,7 @@ part: 37
 date: 2026-12-16
 ---
 
-*Part 37 of 39 in a series on deixon. [Part 22]({{ site.baseurl }}{% post_url 2026-11-20-sshd-deep-dive %}) reported a blind first-look KEX race matched exactly to its upstream fix. This post runs that finding through the six-gate security admission: what a security slice is, what each gate reads, the three refusals on the way to 6/6, and the one sentence the result is allowed to print — with its six limits attached. The defect is known and already fixed upstream; this is a demonstration of the admission, not a new disclosure.*
+*Part 37 of 40 in a series on deixon. [Part 22]({{ site.baseurl }}{% post_url 2026-11-20-sshd-deep-dive %}) reported a blind first-look KEX race matched exactly to its upstream fix. This post runs that finding through the six-gate security admission: what a security slice is, what each gate reads, the three refusals on the way to 6/6, and the one sentence the result is allowed to print — with its six limits attached. The defect is known and already fixed upstream; this is a demonstration of the admission, not a new disclosure.*
 
 [Part 22]({{ site.baseurl }}{% post_url 2026-11-20-sshd-deep-dive %}) ended the KEX story at a match: a blinded tester filed a finding on a March 2025 sshd tree, a blind matcher comparing it with the upstream fix — never the tree — ruled it **exact**, and the adjudicator judged it real. A match is a reading someone made. This post is about what has to stand behind a *claim*: six gates, each reading evidence supplied by somebody other than the run that grades it, all six green before a CWE is allowed into a sentence.
 
