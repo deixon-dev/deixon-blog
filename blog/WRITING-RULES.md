@@ -12,6 +12,19 @@ list) and in part by reading. When in doubt, state the fact and stop.
   runs, packets and scores stay as written.
 - No private paths, no personal data, no absolute paths from a local machine.
 
+## Measured figures (owner direction, 2026-12-23)
+
+- A post states a measured efficacy figure (recall, precision, a pass
+  rate, an agreement score, any rate with a numerator) only when the tool
+  registry (`docs/claims.md` in deixon-dev/deixon) carries the matching row
+  at Measured grade or better. Demonstrated-grade claims name the worked
+  example; Experimental-grade claims keep "can" /
+  "tested; no real-world use reported yet" wording.
+- Figures already published stay as written with their dates; new figures
+  wait for the grade, and paper-held results (the two-arm figures,
+  sealed-set recall/precision with intervals) wait for the paper.
+- When unsure whether a number is a measured figure, cut it and ask.
+
 ## Product names
 
 - A third-party product name appears nominatively: to identify the product.
