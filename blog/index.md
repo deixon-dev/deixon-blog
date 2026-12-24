@@ -64,3 +64,4 @@ Read it as a funnel — five stages, in order. Part numbers are frozen: new post
 - **z3** — an SMT solver (Microsoft Research); a soft dependency, probed at use, never at install. First used in [part 20]({{ site.baseurl }}{% post_url 2026-11-22-second-engine %}).
 - **κ (kappa)** — chance-corrected agreement between labellers: 1 is perfect, 0 is chance. First used in [part 3]({{ site.baseurl }}{% post_url 2026-11-11-greenfield-pool %}).
 - **locksets** — the set of locks held at a point in the code; used as evidence when ranking which parts to check first. First used in [part 13]({{ site.baseurl }}{% post_url 2026-11-17-slices %}).
+- **pattern kind** — one detectable defect shape: one entry in the engine's `KINDS` lists. Shortened to *kind* after its first use. First used in [part 1]({{ site.baseurl }}{% post_url 2026-11-09-what-tests-cannot-see %}).
