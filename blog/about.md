@@ -3,6 +3,8 @@ layout: page
 title: About
 ---
 
+Tests sample runs; this checks every order threads can take, within a stated small bound.
+
 deixon (Ancient Greek **δεῖξον**, *"show!"*, said DAYK-son) is a lightweight neurosymbolic verification and regression-guarding layer for coding agents, over MCP. The agent writes the code and the models; real model checkers — TLC for TLA+ and the Alloy Analyzer for structure — judge them within stated bounds, and every counterexample is confirmed against the real source before it is called a bug. The checker-judged loop is not new: neighbours such as LLM4TLA+/nl2spec, CoqPilot/AutoVerus/vericoding, Specula, Imandra and EGM already pair models or proofs with code; what deixon adds is the discipline around the loop — confirmation against the real source, refusal gates, and a gradeable evaluation method ([where deixon stands](https://deixon-dev.github.io/deixon-blog/landscape/#where-deixon-stands)). It works before code ships (your prose requirements become checked specs, with gaps put to you as questions), as a first pass over existing code (it surveys the whole tree, ranks the riskiest parts, and checks those), and as a guard on later changes (properties that held are saved and re-checked when code changes); it looks for temporal defects (data races, lost updates, deadlocks) and structural defects (missing guards, bad defaults, unchecked cross-component assumptions).
 
 The worked examples' evidence (the pool, kombu and engine-spike files) is in [this blog's repository](https://github.com/deixon-dev/deixon-blog/tree/main/evidence). The benchmark and run records behind the evaluation posts are kept privately; ask the author for access.

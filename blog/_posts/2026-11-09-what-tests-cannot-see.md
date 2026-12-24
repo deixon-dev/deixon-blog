@@ -11,6 +11,8 @@ date: 2026-11-09
 
 *Needs: nothing — start here. The idea in plain words.*
 
+A test suite can pass three thousand times and still miss the bug. In one case below, a messaging library's `send()` hung — but only when two threads interleaved inside a five-line window, which happened in 10 trials out of 3,000. The suite was green. The bug was real. The coverage number is no comfort to a user staring at a frozen connection.
+
 Coding agents write code fast; model checkers judge it precisely. deixon is the MCP (Model Context Protocol — the standard way for an agent to call an external tool) server between them.
 
 deixon is a lightweight neurosymbolic verification and regression-guarding layer for coding agents. Delivered as an
@@ -27,8 +29,6 @@ What that gives you:
 - **Reports tied to evidence** — every result names the exact steps or snapshot that breaks the property (a counterexample), and that trace is checked step by step against your real source before anything is called a bug.
 - **Requirements refinement** — while your requirements are being turned into specs, gaps (a rule whose trigger nothing causes) and contradictions (two rules that cannot both hold) are put to you as questions and settled with you (tested; no real-world use reported yet).
 - **Independent re-reading** — fresh agents that never saw your conversation read the requirements by themselves, and a checker compares their reading with the one built during your conversation; where a sentence can be read two ways, you get a question with a short example (tested; no real-world use reported yet).
-
-A test suite can pass three thousand times and still miss the bug. In one case below, a messaging library's `send()` hung — but only when two threads interleaved inside a five-line window, which happened in 10 trials out of 3,000. The suite was green. The bug was real. The coverage number is no comfort to a user staring at a frozen connection.
 
 That is the gap this series is about. Tests check *instances*: this input, this timing, this interleaving. Two large families of defect live outside any instance you thought to construct:
 

@@ -2,6 +2,8 @@
 layout: home
 ---
 
+Tests check instances: this run, this interleaving, this input — while bugs live in the interleavings and shapes no test constructs.
+
 A series on deixon (Greek δεῖξον, "show!", said DAYK-son) — lightweight neurosymbolic verification and regression guarding for coding agents: what it is, why exhaustive checking might earn its keep next to testing, five worked examples, the neighbor landscape, the evidence file drawer by drawer, two gate audits, the structural track measured end to end, a second engine for the temporal side, an optional model judge that can only propose, drift detection for unmodeled slices, a gate on the review's own report, four verification gates, how a language gets plumbed through, MCP-only deployment, a greenfield-from-SDD guide, the Lean arc: two gap guides, the trust-base and models-meet-proofs posts, and what only execution shows, plus a security slice admitted through six gates, an Imandra-or-deixon guide: when to ask a semantic question and when to gate a change, what deeper change review can ask, and how a release is decided and receipted. Every example links to its evidence in this repository. The tool's own [code repository](https://github.com/deixon-dev/deixon) is public (public since 2026-12-01). The run and benchmark records behind the evaluation posts are likewise kept privately.
 
 Read it as a funnel — five stages, in order. Part numbers are frozen: new posts append at the end, never re-sort.
