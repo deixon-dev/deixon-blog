@@ -2,7 +2,7 @@
 layout: home
 ---
 
-Enterprises run unit, functional, integration, regression, performance, scaling, and sandbox suites, alongside methodologies and processes that serve real purposes: catching regressions, proving scale, and guarding releases. This series describes deixon (Greek δεῖξον, "show!", said DAYK-son), a tool with one purpose beside them: checking stated temporal properties (claims about order over time) and structural properties (claims about the shape of data) over modelled behaviours within stated bounds. What follows shows where that check fits after the suites pass.
+Software testing covers a range of methodologies and processes, including unit, functional, integration, regression, performance, scaling, and sandbox suites. This series describes deixon (Greek δεῖξον, "show!", said DAYK-son), a tool with one purpose beside them: checking stated temporal properties (claims about order over time) and structural properties (claims about the shape of data) over modelled behaviours within stated bounds. What follows shows where that check fits after the suites pass.
 
 The series covers what it is and why bounded checking can earn its keep next to testing, then worked examples, the neighbor landscape, the evidence drawer by drawer, gate audits, deployment and language guides, the Lean arc, and how releases are decided — in funnel order below. Every example links to its evidence in this repository.
 
