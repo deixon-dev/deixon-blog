@@ -4,7 +4,7 @@
     {%- assign default_paths = site.pages | map: "path" -%}
     {%- assign page_paths = site.header_pages | default: default_paths -%}
     <a class="site-title" rel="author" href="{{ "/" | relative_url }}"><img src="{{ '/assets/favicon.svg' | relative_url }}" alt="" width="26" height="26" style="vertical-align: -5px; margin-right: 4px;">{{ site.title | escape }}</a>
-    <p class="site-tagline" style="margin: 8px 0 10px 0; font-size: 17px; color: #555;">deixon is a lightweight neurosymbolic verification and regression-guarding layer for coding agents.</p>
+    <p class="site-tagline" style="margin: 8px 0 10px 30px; font-size: 17px; color: #555;">deixon is a lightweight neurosymbolic verification and regression-guarding layer for coding agents.</p>
 
     {%- if page_paths -%}
       <nav class="site-nav">
