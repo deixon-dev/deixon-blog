@@ -5,11 +5,11 @@
     {%- assign page_paths = site.header_pages | default: default_paths -%}
     <div style="display: flex; flex-direction: column;">
     <a class="site-title" rel="author" href="{{ "/" | relative_url }}"><img src="{{ '/assets/favicon.svg' | relative_url }}" alt="" width="26" height="26" style="vertical-align: -5px; margin-right: 4px;">{{ site.title | escape }}</a>
-    <p class="site-tagline" style="margin: 6px 0 6px 30px; font-size: 14px; font-weight: bold; color: #555;">deixon is a lightweight neurosymbolic verification and regression-guarding layer for coding agents.</p>
+    <p class="site-tagline" style="margin: 6px 0 6px 30px; font-size: 14px; font-weight: bold; color: #555;">a lightweight neurosymbolic verification and regression-guarding layer for coding agents.</p>
     </div>
 
     {%- if page_paths -%}
-      <nav class="site-nav">
+      <nav class="site-nav" style="margin-left: auto;">
         <input type="checkbox" id="nav-trigger" class="nav-trigger" />
         <label for="nav-trigger">
           <span class="menu-icon">
