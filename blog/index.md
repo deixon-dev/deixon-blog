@@ -2,7 +2,7 @@
 layout: home
 ---
 
-Software testing covers a range of methodologies and processes, including unit, functional, integration, regression, performance, scaling, and sandbox suites. This series describes deixon (Greek δεῖξον, "show!", said DAYK-son), a tool with one purpose beside them: checking stated temporal properties (claims about order over time) and structural properties (claims about the shape of data) over modelled behaviours within stated bounds. What follows shows where that check fits after the suites pass.
+Well-known software testing approaches include methodologies such as test-driven development and risk-based testing, processes such as unit, functional, integration, performance, and regression testing, and measures such as code coverage. This series describes deixon (Greek δεῖξον, "show!", said DAYK-son), a tool with one purpose beside them: checking stated temporal properties (claims about order over time) and structural properties (claims about the shape of data) over modelled behaviours within stated bounds. Checking a model of the system against stated properties is an older idea than the tools around it — model checking dates to the early 1980s — but it has stayed a specialist practice: the models take rare skill to write and steady effort to keep true as the system evolves through its lifecycle. What follows shows where that check fits after testing has run its course.
 
 The series covers what it is and why bounded checking can earn its keep next to testing, then worked examples, the neighbor landscape, the evidence drawer by drawer, gate audits, deployment and language guides, the Lean arc, and how releases are decided — in funnel order below. Every example links to its evidence in this repository.
 
