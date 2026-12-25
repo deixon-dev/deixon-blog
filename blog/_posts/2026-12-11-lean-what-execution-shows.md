@@ -30,18 +30,16 @@ Two rows are worth reading as the pair they make. The first is trusted by neithe
 
 ## Why this matters for a temporal and structural tool
 
-The sorting above is not a taxonomy for its own sake. deixon's subject is *temporal and structural* behaviour, and both live below the surface of a file. A structural claim — this property is bound to
-this definition, this proof rests on this axiom, this type is too weak for the property claimed — is a statement about resolved types, bodies and axiom sets. A temporal claim — this timeout races this
-publication, this state machine cannot commit twice — is a statement about a model, and the model is built from those definitions and bodies. Reading the sources supplies neither.
+The sorting above is not a taxonomy for its own sake. deixon's subject is *temporal and structural* behaviour, and both live below the surface of a file. A structural check — of the shape of the data a definition carries — rests on resolved types, bodies and axiom sets: whether this property is bound to this definition, this proof rests on this axiom, this type is strong enough to carry the property claimed. A temporal claim — this timeout races this publication, this state machine cannot commit twice — is a statement about order over time, checked over a model built from those definitions and bodies within stated bounds. Reading the sources supplies neither.
 
 So the difference between the two readers is one of **kind, not degree**:
 
 | what is read | what the tool can do |
 |---|---|
 | the sources | **propose** a candidate, and refuse to confirm it, because the term a confirmation would rest on is not in hand |
-| the elaborated environment | **decide** — confirm or refuse with a reason, because the term, its axioms and its seams are in hand |
+| the elaborated environment | **could decide** — confirm or refuse with a reason, because the term, its axioms and its seams are in hand |
 
-That is why today's Lean findings are proposals and are labelled as such, and why the elaborated read decides rather than a nicer version of the first proposing.
+That is why today's Lean findings are proposals and are labelled as such, and why the elaborated read would decide rather than a nicer version of the first proposing.
 
 ## Three shapes, constructed
 

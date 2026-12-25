@@ -24,7 +24,7 @@ The posts below compare the loops in detail; in short, audit with both — Specu
 
 ## Capability overlap
 
-- **Same checker, same exhaustiveness.** Both bet that interleaving bugs live in state spaces small enough to exhaust, and both use TLA+/TLC to do it.
+- **Same checker, same bounded exhaustiveness.** Both bet that interleaving bugs live in state spaces small enough to exhaust within a stated bound, and both use TLA+/TLC to do it.
 - **Same rule that a trace must fit the code.** A counterexample the real code can't follow doesn't ship, in either tool.
 - **Same feedback insight.** The reported gap — 62 bugs for the full loop, versus 2 for an unassisted model and 3 for the model armed with only the standard TLA+ toolchain — matches deixon's founding bet: the advantage is the loop, not the model or the tool access.
 - **Same cost profile.** Tens of dollars in tokens per system, hours end to end. Both are cheap enough to run routinely, expensive enough to aim carefully (hence slicing).
@@ -35,7 +35,7 @@ The posts below compare the loops in detail; in short, audit with both — Specu
 - **Composition.** Specula models one module at a time and mocks the interactions — reviewer [Murat Demirbas](https://muratbuffalo.blogspot.com/2026/08/specula-scaling-formal-specifications.html) objects to this in his review. Deixon composes through published, version-pinned interfaces with client re-checks when an interface changes.
 - **The second checker.** The paper describes a TLA+ check only. Deixon runs a separate Alloy structural track alongside the temporal one — its own queue, its own depth budget (a cap on search depth), no verdict-by-verdict pairing between the two.
 - **The bar for a bug.** Specula ships a bug only with a timed integration test that reproduces it. Deixon's bar is static: a bug ships once the trace is confirmed against the code without running it, with a test outline marked *not executed*. Deixon never runs your code to reach a verdict — `model_derived_tests` runs code through an agent-written adapter as guidance, never as a verdict, and only a legacy recorded-call path re-executes an old recorded call. Specula's bar is fixed high per bug; deixon's reaches code it cannot run, such as a complex deployment, at the price of never demonstrating the failure itself.
-- **After the bug.** Specula ends at the reproduced test. Deixon pins the restored property as a golden and guards every later change against it — the bug becomes a tripwire, not just a ticket.
+- **After the bug.** Specula ends at the reproduced test. Deixon pins the restored property as a golden so later changes can be guarded against it — the bug becomes a tripwire, not just a ticket.
 
 ## How to use each
 
@@ -48,7 +48,7 @@ Use both when auditing: Specula's breadth for the first sweep, deixon's depth �
 
 Specula's own paper supplies the exhibit both sides share (§3.3.1, Figure 6). On a Kudu-Raft implementation, the agent quietly loosened a safety guard just to make a log replay pass — trace validation rewarding a spec edit that made the code look right. Model checking caught it in a single step. That's the loop working: the permissiveness check firing against the conformance check.
 
-Deixon's mirror image is the [kombu control]({{ site.baseurl }}{% post_url 2026-11-14-structural-kombu %}): the race verdict stands because the atomic-acquire control is TLC-clean *and* a defect-injected variant violates in two steps. Same moral from the other side — a clean means nothing without the demonstration that the check can fail. Both systems put an adversary in: Specula as opposing checks, deixon as falsification-first gates. The difference is what happens next — Specula files the test; deixon also pins the property, so the guard can't be quietly loosened without failing the gate.
+Deixon's mirror image is the [kombu control]({{ site.baseurl }}{% post_url 2026-11-14-structural-kombu %}): the race verdict stands because the atomic-acquire control is TLC-clean *and* a defect-injected variant violates in two steps. Same moral from the other side — a clean means nothing without the demonstration that the check can fail. Both systems put an adversary in: Specula as opposing checks, deixon as falsification-first gates. The difference is what happens next — Specula files the test; deixon also pins the property, so quietly loosening the guard is designed to fail the gate.
 
 Next: [Imandra vs deixon]({{ site.baseurl }}{% post_url 2026-11-19-imandra-deep-dive %}) — ask the logician, or set the tripwire.
 

@@ -1,13 +1,13 @@
 ---
 title: "Structural verdicts: the Alloy track, measured end to end"
-description: "Six rounds take structural verification from model-level advisories to confirmed defects: a static confirmation ladder, a calibration that fires its own stop rule at 2/21, fences, verified extraction — and the honest misses."
+description: "Six rounds take structural checking from model-level advisories to confirmed defects: a static confirmation ladder, a calibration that fires its own stop rule at 2/21, fences, checked extraction — and the honest misses."
 layout: post
 series: deixon
 part: 28
 date: 2026-11-20
 ---
 
-*Part 28 of 40 in a series on deixon. The [previous post]({{ site.baseurl }}{% post_url 2026-11-20-services-first-run %}) ran the first service eval. This one closes the Alloy side: every structural verdict can now travel from proposal to a confirmed defect — and every step was measured first, internally, on private labels. Evidence: the ST1–ST6 preregs and results, and the frozen labels and scores, are kept privately.*
+*Part 28 of 40 in a series on deixon. The [previous post]({{ site.baseurl }}{% post_url 2026-11-20-services-first-run %}) ran the first service eval. This one closes the Alloy side: a structural verdict can now travel from proposal to a confirmed structural defect status when every atom resolves and every step fits its frame — and every step was measured first, internally, on private labels. Evidence: the ST1–ST6 preregs and results, and the frozen labels and scores, are kept privately.*
 
 *Needs: comfort reading short Alloy and Python excerpts. Six structural rounds, file by file.*
 
@@ -27,7 +27,7 @@ The same round evaluated the ladder's gate: six hand models over the two reals p
 
 With labels frozen, three generation fences shipped against them: merged-only groups, single-writer pairs, and doc/shape claims with no co-write evidence now score quarter (quarter weight). Both reals stayed eligible; precision moved 2/19 to 2/10 — every preregistered target hit exactly.
 
-Then the miss, reported as data: mechanical extraction of `Op_` bodies from method code is verified-correct (every mismatch demotes to a hand stub, never a wrong op) but covers ~3% of methods on real trees and 0% on the triage classes — real methods call helpers, loop, and await. Hand model-writing stays the bottleneck; no unsound widening was attempted to chase the coverage number. Mechanical extraction has since extended to Java, Go, and JS/TS through pinned [tree-sitter]({{ site.baseurl }}/#glossary) grammars — verified-correct, coverage unchanged — so the bottleneck stands.
+Then the miss, reported as data: mechanical extraction of `Op_` bodies from method code checks each extracted body and demotes every mismatch to a hand stub rather than shipping it as an op but covers ~3% of methods on real trees and 0% on the triage classes — real methods call helpers, loop, and await. Hand model-writing stays the bottleneck; no unsound widening was attempted to chase the coverage number. Mechanical extraction has since extended to Java, Go, and JS/TS through pinned [tree-sitter]({{ site.baseurl }}/#glossary) grammars — checked the same way, coverage unchanged — so the bottleneck stands.
 
 ## Corners, a blind run, and the scale verdict
 

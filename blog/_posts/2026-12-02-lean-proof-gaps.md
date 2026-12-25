@@ -7,7 +7,7 @@ part: 33
 date: 2026-12-02
 ---
 
-*Part 33 of 40 in a series on deixon. A decision guide for Lean team leads: every gap a proof leaves, what goes wrong visibly, and what deixon reports. Readiness, in plain words: tested only (no real-world use reported yet), reading the file's text rather than Lean's checked meanings, and weak in the sense that it can propose a candidate but never confirm one against the code.*
+*Part 33 of 40 in a series on deixon. A decision guide for Lean team leads: the gaps a proof leaves, what goes wrong visibly, and what deixon reports. Readiness, in plain words: tested only (no real-world use reported yet), reading the file's text rather than Lean's checked meanings, and weak in the sense that it can propose a candidate but never confirm one against the code.*
 
 New to Lean? Start with [part 32]({{ site.baseurl }}{% post_url 2026-12-02-lean-proof-trust-base %}), then come back.
 
@@ -45,7 +45,7 @@ deixon reports `sorry` at line 7 in `total_empty`, the axiom `magicAdd` at line 
 
 Seam checks, confirmation, and drift need elaborated facts — a person-exported file that does not exist yet — so on text reads they refuse out loud instead of passing quietly. The seam check on the demo's `@[extern]` says so directly: the facts were read as text, and it needs elaborated extern rows. A refusal is the product working: the alternative is a vacuous pass.
 
-Putting it together: deixon is a reading aid for the gaps a proof leaves open. It finds the places to look, proposes models for the concurrency and structure it can slice, and refuses checks whose inputs it does not have. It does not verify the Lean kernel, the proof's statement, or the behavior of arbitrary effects.
+Putting it together: on Lean text, deixon checks stated temporal and structural properties over modelled behaviours within stated bounds where it can slice a model, and is otherwise a reading aid for the gaps a proof leaves open. It can surface the places to look, propose models for the concurrency and structure it can slice, and refuse checks whose inputs it does not have. It does not verify the Lean kernel, the proof's statement, or the behavior of arbitrary effects.
 
 [Part 34]({{ site.baseurl }}{% post_url 2026-12-02-lean-trust-triage %}) runs the triage: what to do about each spot, and what the reader cannot see. [Part 36]({{ site.baseurl }}{% post_url 2026-12-11-lean-what-execution-shows %}) asks the same six gaps a different question: which a file's text can settle, and which only the elaborated environment can.
 

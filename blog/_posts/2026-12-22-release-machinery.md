@@ -7,7 +7,7 @@ part: 40
 date: 2026-12-22
 ---
 
-*Part 40 of 40 in a series on deixon. [Part 39]({{ site.baseurl }}{% post_url 2026-12-22-deeper-change-review %}) described what deeper change review can ask, and [part 30]({{ site.baseurl }}{% post_url 2026-11-30-mcp-only-deployment %}) described how the tools are served — headless callers through the protocol, blocking only in `golden_run` with `gate` set at the requester's explicit asking. This post turns to the machinery behind a release itself: how the decision to publish is recorded, how claims and evidence are kept in step, and how the guard that watches every commit is bounded in time.*
+*Part 40 of 40 in a series on deixon. [Part 39]({{ site.baseurl }}{% post_url 2026-12-22-deeper-change-review %}) described what deeper change review can ask, and [part 30]({{ site.baseurl }}{% post_url 2026-11-30-mcp-only-deployment %}) described how the tools are served — headless callers through the protocol, blocking only in `golden_run` with `gate` set at the requester's explicit asking. This post turns to the machinery behind a release itself: how the decision to publish is recorded, how claims and evidence are kept in step, and how the guard that is set to watch every commit is bounded in time.*
 
 *Needs: the release gate from [part 15]({{ site.baseurl }}{% post_url 2026-11-20-code-mode-closes %}) and the deployment note in [part 30]({{ site.baseurl }}{% post_url 2026-11-30-mcp-only-deployment %}).*
 
@@ -19,7 +19,7 @@ That one sentence carries the whole arrangement. The decision is not a conversat
 
 ## Lockstep trailers in CI
 
-Second: claim/evidence lockstep trailers are checked in CI, so a claim row and its evidence cannot drift apart silently.
+Second: claim/evidence lockstep trailers are checked in CI, so a claim row and its evidence do not drift apart silently without the check saying so.
 
 A claim that changes without its evidence changing alongside it is exactly the kind of drift that stays invisible in a diff read casually. The trailer check makes the pairing mechanical: the two land together, or the check says they did not. Nothing in the check judges the claim itself — it holds the pair together so the judgement, when it comes, is made on matched pieces.
 

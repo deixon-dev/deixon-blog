@@ -3,7 +3,7 @@ layout: page
 title: About
 ---
 
-Tests sample runs; this checks every order threads can take, within a stated small bound.
+Tests sample runs; this checks stated temporal and structural properties over modelled behaviours, within a stated small bound.
 
 deixon (Ancient Greek **δεῖξον**, *"show!"*, said DAYK-son) is a lightweight neurosymbolic verification and regression-guarding layer for coding agents, over MCP. The agent writes the code and the models; real model checkers — TLC for TLA+ and the Alloy Analyzer for structure — judge them within stated bounds, and every counterexample is confirmed against the real source before it is called a bug. The checker-judged loop is not new: neighbours such as LLM4TLA+/nl2spec, CoqPilot/AutoVerus/vericoding, Specula, Imandra and EGM already pair models or proofs with code; what deixon adds is the discipline around the loop — confirmation against the real source, refusal gates, and a gradeable evaluation method ([where deixon stands](https://deixon-dev.github.io/deixon-blog/landscape/#where-deixon-stands)). It works before code ships (your prose requirements become checked specs, with gaps put to you as questions), as a first pass over existing code (it surveys the whole tree, ranks the riskiest parts, and checks those), and as a guard on later changes (properties that held are saved and re-checked when code changes); it looks for temporal defects (data races, lost updates, deadlocks) and structural defects (missing guards, bad defaults, unchecked cross-component assumptions).
 
@@ -13,7 +13,7 @@ Stage: working pre-release, not yet deployed. The tool has not been deployed to 
 
 This series walks through, in part order (see the [index](https://deixon-dev.github.io/deixon-blog/) for the full 40-part list):
 
-1. Beyond testing: checking code, changes, and specs — the gap the tool fills (tests sample runs; this checks every order threads can take, within a stated small bound).
+1. Beyond testing: checking code, changes, and specs — the gap the tool fills (tests sample runs; this checks stated temporal and structural properties over modelled behaviours, within a stated small bound).
 2. How it works — the two checkers and the loop around them.
 3. A pool, specified before it exists — greenfield, from five lines of prose.
 4. The commit that Log4j would have flagged — a feature guarded at introduction.
@@ -61,6 +61,6 @@ The evidence beside the worked examples lives in this repository under `evidence
 - **TLA+** (Leslie Lamport) is a language for describing systems as states and the actions that move between them; its TLC model checker explores every reachable state at small scope, hunting interleaving bugs. Start at [Lamport's TLA+ page](https://lamport.azurewebsites.net/tla/tla.html) (free book *Specifying Systems* included) or the hands-on [Learn TLA+](https://learntla.com/).
 - **Alloy** (Daniel Jackson, MIT) is a language for declaring a system's relations and asserting what must always hold; its analyzer searches for a snapshot that breaks the claim. Start at [alloytools.org](https://alloytools.org/) (free Analyzer, tutorial, and the book *Software Abstractions*).
 
-Why these two as the guardrails: they split the problem along its natural seam — TLA+ sees behavior over time, Alloy sees shapes in a snapshot — both check exhaustively rather than sampling, both answer violations with concrete counterexamples, both are mature open tools, and both are compact enough for agents to author. Together they cover what testing can't: every interleaving, every shape, at small scope.
+Why these two as the guardrails: they split the problem along its natural seam — TLA+ sees behavior over time, Alloy sees shapes in a snapshot — both check exhaustively rather than sampling, both answer violations with concrete counterexamples, both are mature open tools, and both are compact enough for agents to author. Together they cover what testing can't: every interleaving and shape of the model, within its stated bound.
 
 The posts here were written by directing an AI agent: I set the direction and made the editorial calls, and the agent drafted them and checked the facts against the evidence. Corrections are welcome as issues.

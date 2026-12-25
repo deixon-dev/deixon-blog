@@ -38,10 +38,10 @@ Two feature commits, two regressions on hot paths, both flagged at introduction 
 Three caveats, all from the record itself:
 
 1. **Today's engine, not the one of the time.** The guard ran with the current engine, which has been tuned on Log4j since. The pattern-track rank of 2 may owe something to that tuning. What the study supports is the *flagging* — "a touched function writes the state" has been in the guard since before the tuning — not the exact ranks. The flag order puts writes-its-state flags first whatever their rank, which is why both bugs came near the top.
-2. **Change-triggered flags catch change-introduced bugs.** Both bugs here came in with a change, and the flag works when that's true. It does not work for a latent race sitting in dormant code — as with all four bugs in the study's companion half. Neither half replaces the other.
+2. **Change-triggered flags target change-introduced bugs.** Both bugs here came in with a change, and the flag is designed for the case where that's true. It does not work for a latent race sitting in dormant code — as with all four bugs in the study's companion half. Neither half replaces the other.
 3. **The bug's own fix played no part.** The guard saw only the introducing commit and its parent — the verdict predates the incident, not the other way round.
 
-That second caveat points at the next post. The guard catches what a change brings in. [Part 10]({{ site.baseurl }}{% post_url 2026-11-13-temporal-stomp %}) is about what was already there: a race sitting in a messaging library since 2013, found by a tester who knew nothing about it.
+That second caveat points at the next post. The guard is designed to flag what a change brings in. [Part 10]({{ site.baseurl }}{% post_url 2026-11-13-temporal-stomp %}) is about what was already there: a race sitting in a messaging library since 2013, found by a tester who knew nothing about it.
 
 {% include series.html %}
 

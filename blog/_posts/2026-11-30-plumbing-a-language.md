@@ -35,7 +35,7 @@ The golden guard diffs proposals by canonical body hash, so renames and extract-
 
 ## Outlines that run under node:test
 
-Every confirmation renders as a test outline in the tree's own language (`outline.py`), and the Node renderer speaks `node:test`: the counterexample order as a `SCHEDULE` of `[thread, step]` pairs with each step's code location, the objects under test as setup, the violated property as asserts — headed NOT EXECUTED, with the spec skipped as `"static outline, not executed"`. Fill the TODOs, drive one thread per id in schedule order (workers via `worker_threads`, loop tasks via timers and promises), and it fails while the bug exists and passes once fixed.
+Every confirmation renders as a test outline in the tree's own language (`outline.py`), and the Node renderer speaks `node:test`: the counterexample order as a `SCHEDULE` of `[thread, step]` pairs with each step's code location, the objects under test as setup, the violated property as asserts — headed NOT EXECUTED, with the spec skipped as `"static outline, not executed"`. Fill the TODOs, drive one thread per id in schedule order (workers via `worker_threads`, loop tasks via timers and promises), and it is written to fail while the bug exists and pass once fixed.
 
 ## Review dispatches on Node trees
 

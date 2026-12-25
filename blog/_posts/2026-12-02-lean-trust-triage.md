@@ -11,7 +11,7 @@ date: 2026-12-02
 
 New to Lean? Start with [part 32]({{ site.baseurl }}{% post_url 2026-12-02-lean-proof-trust-base %}).
 
-[Part 33]({{ site.baseurl }}{% post_url 2026-12-02-lean-proof-gaps %}) mapped every gap a Lean proof leaves. This part turns a deixon report over the four-file demo package into a list of decisions. A text read gives locations — file, line, declaration or symbol, and sometimes the users — not a verdict. Four dispositions cover what it spots: **fix**, **justify**, **fence**, **audit**. The repeatable form lives as a checklist in [the user manual](https://github.com/deixon-dev/deixon/blob/main/docs/user-manual/lean-audit.md#triage-checklist).
+[Part 33]({{ site.baseurl }}{% post_url 2026-12-02-lean-proof-gaps %}) mapped the gaps a Lean proof leaves. This part turns a deixon report over the four-file demo package into a list of decisions. A text read gives locations — file, line, declaration or symbol, and sometimes the users — not a verdict. Four dispositions cover what it spots: **fix**, **justify**, **fence**, **audit**. The repeatable form lives as a checklist in [the user manual](https://github.com/deixon-dev/deixon/blob/main/docs/user-manual/lean-audit.md#triage-checklist).
 
 | What deixon reports | What it gives you | Usual disposition |
 |---|---|---|
@@ -24,7 +24,7 @@ New to Lean? Start with [part 32]({{ site.baseurl }}{% post_url 2026-12-02-lean-
 
 ## What deixon helps with — and what stays yours
 
-deixon turns a large Lean package into a short list of places to decide about, and it refuses a check whose input cannot support an answer (for example, the seam check needs elaborated facts, not a text read). It does not tell you whether an `unsafe` block is correct, whether an axiom is justified, or whether an `IO.Ref` race is reachable; those are your decisions.
+deixon can turn a Lean package into a short list of places to decide about (tested; no real-world use reported yet), and it refuses a check whose input cannot support an answer (for example, the seam check needs elaborated facts, not a text read). It does not tell you whether an `unsafe` block is correct, whether an axiom is justified, or whether an `IO.Ref` race is reachable; those are your decisions.
 
 ## What the reader cannot see
 

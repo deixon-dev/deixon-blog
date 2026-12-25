@@ -1,6 +1,6 @@
 ---
 title: "The guard that fires"
-description: "Two changes that break guarded properties: a probe that un-fixes HikariCP issue #591 trips the temporal gate with a BLOCKING verdict, and a rework of kombu's release breaks the structural golden. Both caught at review time."
+description: "Two changes that break guarded properties: a probe that un-fixes HikariCP issue #591 trips the temporal gate with a BLOCKING verdict, and a rework of kombu's release breaks the structural golden. Both demonstrations fire at review time."
 layout: post
 series: deixon
 part: 12
@@ -88,7 +88,7 @@ Two labels, kept visible:
 - **Both breaks are constructed.** The HikariCP probe was deliberate: it undid a real fix on the real tree, which is why the flip means something — though nobody's commit was actually caught. The kombu regression is hand-authored. What they demonstrate is the mechanism: held-before/fails-now produces a named `BLOCKING` verdict (the review exits 1; whether a push is blocked depends on whether the person asked for the gate — part 30). The mechanism fires.
 - **The tool's own guard has never fired.** A post-commit hook runs the same review on the deixon repository itself: 598 guarded commits as of November 2026, zero `BLOCKING` — advisory on every commit, against golden specs stale since 0.2.0 with one refuted property still pinned (no top-3 specs, no merge gate; refresh pending). Either the codebase is clean of temporal and structural regressions in that window, nothing tripped the pinned properties, or the stale goldens cover too little to trip. (Three of the 598 runs errored instead of verdicting — counted, not hidden.) No accidental fire has been caught yet — and the series won't pretend otherwise.
 
-That closes the loop the series opened: tests sample instances; these models exhaust shapes and interleavings; findings are confirmed against the real code or they don't ship; and the models stand guard afterwards. Next: [part 13]({{ site.baseurl }}{% post_url 2026-11-17-slices %}) opens the trust point — what earns a verdict at all — then the gates, the evidence drawer, and the neighbours ([part 5]({{ site.baseurl }}{% post_url 2026-11-16-landscape %})) — where this all fits among Specula, vericoding, Axiom Math, Imandra, Qodo, Intent Lab, &Truth, Petra, SDD, and the tradition they share.
+That closes the loop the series opened: tests sample instances; these models exhaust shapes and interleavings within their stated bounds; findings are confirmed against the real code or they don't ship; and the models stand guard afterwards. Next: [part 13]({{ site.baseurl }}{% post_url 2026-11-17-slices %}) opens the trust point — what earns a verdict at all — then the gates, the evidence drawer, and the neighbours ([part 5]({{ site.baseurl }}{% post_url 2026-11-16-landscape %})) — where this all fits among Specula, vericoding, Axiom Math, Imandra, Qodo, Intent Lab, &Truth, Petra, SDD, and the tradition they share.
 
 *Series note (2026-11-21): the guard count above is refreshed to 598, still zero `BLOCKING`.*
 

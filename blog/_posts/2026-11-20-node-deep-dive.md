@@ -63,7 +63,7 @@ Queue.prototype.whenCurrentJobsFinished = function(){
         _this.on('failed', resolver);
 ```
 
-A job completing inside the count-then-listen gap emits before the listeners attach, so the count is never reached and `pause(true)`/`close()` hang. Three packets on three trees (December 2016, November 2016, February 2017) filed it independently — all adjudicated real (verdict) — and none of the three trees' labels is this defect. That three blind sessions converged on the same mechanism with zero proposals to point at it is evidence that tester-authored slices find real defects without proposer guidance.
+A job completing inside the count-then-listen gap emits before the listeners attach, so the count is never reached and `pause(true)`/`close()` hang. Three packets on three trees (December 2016, November 2016, February 2017) filed it independently — all adjudicated real (verdict) — and none of the three trees' labels is this defect. That three blind sessions converged on the same mechanism with zero proposals to point at it is evidence that tester-authored slices found a real defect in bull without proposer guidance.
 
 ## The boundary the tool cannot cross
 

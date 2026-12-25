@@ -53,7 +53,7 @@ Two threads already exhibit the barging interleaving that makes per-thread fairn
 
 Thread symmetry is sound for [safety]({{ site.baseurl }}/#glossary) but produces a *[spurious]({{ site.baseurl }}/#glossary)* [liveness]({{ site.baseurl }}/#glossary) counterexample — verified both ways, so the config omits it with the reason stated inline.
 
-**Structure** is an Alloy model of the pool's shape, and it carries what TLA+ can't afford: the 32-boundary, checked at full size (scope 33). TLA+ carries behavior, Alloy carries size; neither covers everything, and together they cover the requirements.
+**Structure** is an Alloy model of the pool's shape, and it carries what TLA+ can't afford: the 32-boundary, checked at full size (scope 33). TLA+ carries behavior, Alloy carries size; neither covers everything, and together they cover the requirements as modelled.
 
 ## The contract
 

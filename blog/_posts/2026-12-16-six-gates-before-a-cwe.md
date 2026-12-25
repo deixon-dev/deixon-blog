@@ -99,7 +99,7 @@ And the six limits that come with it, word for word, as the profile holds them:
 5. no severity or CVSS is implied, and no exploit was run
 6. no coverage claim: the tree's other modules were not examined for this category
 
-The claim registry's row for this result repeats the sentence and all six limits verbatim. That is deliberate: the limits must survive into any public restatement, so the admission hands them out as one value rather than as a sentence a caller could print alone.
+The claim registry's row for this result repeats the sentence and all six limits. That is deliberate: the limits must survive into any public restatement, so the admission hands them out as one value rather than as a sentence a caller could print alone.
 
 Three more limits belong beside the printed claim, and the gates above do not supply them:
 

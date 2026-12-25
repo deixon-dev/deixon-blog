@@ -41,7 +41,7 @@ The companion guard is `require_preserved`: a regen that would destroy unmarked 
 
 The lints (`lints/tla.py`) accept several explicit opt-outs, and every one of them needs its reason written beside it. A control configuration carries `\* @control <reason>` in the cfg; a bare `@control` with no reason downgrades nothing, and the refusal says so in those words. An obligation left out of the configuration on purpose carries `\* @not-checked <reason>`. On the requirements side, `@inputs none` must say why no step uses anything outside the system, and `@local` must say why its step does — each in the person's own words, each refused without them.
 
-Note what the lint does not do: it does not judge whether the reason is good. "None" with a confident-sounding paragraph passes the lint the same as "none" with a true one — part 14 showed two wrong "none"s sailing through to a bot playing the person, who confirmed both. The lint guarantees the reason exists and is quotable in the question the person answers. Reading it is still the person's job.
+Note what the lint does not do: it does not judge whether the reason is good. "None" with a confident-sounding paragraph passes the lint the same as "none" with a true one — part 14 showed two wrong "none"s sailing through to a bot playing the person, who confirmed both. The lint verifies that the reason exists and is quotable in the question the person answers. Reading it is still the person's job.
 
 ## What gates cannot do
 

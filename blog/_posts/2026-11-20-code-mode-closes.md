@@ -13,7 +13,7 @@ date: 2026-11-20
 
 ## The question, again
 
-In the code mode, deixon reads existing code, models the risky parts in TLA+, and reports what it finds. The report the person reads has a fixed shape:
+In the code mode, deixon reads existing code, models the risky parts in TLA+, and reports the run's results to the person. The report the person reads has a fixed shape:
 - **bugs**, which a checker confirmed;
 - **model-level findings**, which it did not;
 - **owed slices**, the parts it has not modelled yet;

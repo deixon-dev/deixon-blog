@@ -26,7 +26,7 @@ if (!STATE.compareAndSet(this, State.INITIAL, State.SUBSCRIBED)) {
 this.actual = actual;
 ```
 
-while an emitter reads the state and dereferences in two steps (`:112`, `:120`), and cancel nulls the field between any two steps (`:97-98`). Three windows, one shape: check-then-act on a volatile field — volatile, so this is not a visibility bug; the window is the check. Ten subclaims across the five packets, nine real. The tenth (pkt-c's tryEmitNext leg) is the falsification working: the demand guard returns `FAIL_OVERFLOW` before the dereference, so as stated it cannot happen.
+while an emitter reads the state and dereferences in two steps (`:112`, `:120`), and cancel nulls the field between any two steps (`:97-98`). Three windows, one shape: check-then-act on a volatile field — volatile, so this is not a visibility bug; the window is the check. Ten subclaims across the five packets, nine real. The tenth (pkt-c's tryEmitNext leg) is the falsification working: the demand guard returns `FAIL_OVERFLOW` before the dereference, so within the modelled behaviour and stated bounds it cannot happen.
 
 **The MonoSubscriber double-discard** (packets pkt-a, pkt-b, pkt-c, pkt-g, pkt-h; 5 of 5 real). `complete()` snapshots the state (`Operators.java:1792`), `setValue()` re-reads it mid-call and discards on cancel (`:1936`), and the loop back in `complete()` discards the same value again (`:1809`). Same two reads, same double hook-fire, byte-identical code in two of the five trees. The sibling claim — emit-plus-discard, where cancel's discard races request's emit of the same value — went 3 for 3 alongside it.
 

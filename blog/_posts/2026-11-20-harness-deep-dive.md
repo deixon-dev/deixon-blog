@@ -14,7 +14,7 @@ date: 2026-11-20
 ## Where each shines
 
 - **Harness² shines on repeated, measurable task families:** where you can define a task and score outcomes, its propose–probe–compose loop rewrites the agent's own harness — prompt, guardrails, memory, skills — until the score climbs. If the job is "make this agent better at this kind of work, measurably," that is its strength.
-- **Deixon shines where the rubric itself must not move:** its refusals, falsification gates and verdict bars are deliberately not self-editable, because a property check that the loop can trade away for a greener board stops meaning anything. If the job is "verify this concurrent, stateful code and keep it verified," fixed gates are the point.
+- **Deixon shines where the rubric itself must not move:** its refusals, falsification gates and verdict bars are deliberately not self-editable, because a property check that the loop can trade away for a greener board stops meaning anything. If the job is "check stated temporal and structural properties over this system's modelled behaviour within stated bounds, and keep them checked as it evolves," fixed gates are the point.
 
 They stack rather than compete: tune the worker with the first, grade its output with the second. The comparison below draws the fork.
 
@@ -31,15 +31,15 @@ They stack rather than compete: tune the worker with the first, grade its output
 
 ## Differences
 
-- **The judge.** Harness² judges by task performance: did the score go up. Deixon judges by checker verdict: does the property hold in every reachable state, and does the trace fit the real code. A score can be raised by an edit that weakens the check it is scored against, as the Kudu-Raft exhibit below illustrates — the paper itself names "no ground-truth verifiers" as a core open-world challenge (abstract); a counterexample either fits the code or it doesn't.
+- **The judge.** Harness² judges by task performance: did the score go up. Deixon judges by checker verdict: does the stated property hold over the modelled behaviour within the stated bounds, and does the trace fit the real code. A score can be raised by an edit that weakens the check it is scored against, as the Kudu-Raft exhibit below illustrates — the paper itself names "no ground-truth verifiers" as a core open-world challenge (abstract); a counterexample either fits the code or it doesn't.
 - **Self-modifying vs fixed guardrails.** This is the fork. Harness² rewrites its own guardrails per task — that is the product. Deixon's guardrails (refusals, done-gates, frozen verdicts) are deliberately not self-editable. Self-editing guardrails are the right shape for an optimizer — the harness should adapt to the task — but a verifier's bar has to live outside the thing being optimized, or passing stops meaning anything.
-- **General vs domain.** Harness² is task-agnostic scaffolding for any agent job. Deixon is a fixed harness for one job — temporal and structural verification — where "score" is a machine-checked verdict with named bounds.
+- **General vs domain.** Harness² is task-agnostic scaffolding for any agent job. Deixon is a fixed harness for one job — checking stated temporal and structural properties over modelled behaviour within stated bounds — where "score" is a machine-checked verdict with named bounds.
 - **Failure mode.** When Harness² fails, the agent underperforms and the loop tries again. When deixon fails open, a bug ships as verified — so it fails *closed*: refusals, inconclusive verdicts, and owed debt instead of green paint.
 
 ## How to use each
 
 - *Harness²:* clone the repo, define your task and its scoring, run the loop, adopt the harness that scores, for repeated task families where you can measure outcomes.
-- *deixon:* install the wheel, open an agent session, and run verify-then-guard on the code that must not break, for checking properties of concurrent, stateful systems and pinning them.
+- *deixon:* install the wheel, open an agent session, and run verify-then-guard on the system that must not break, for checking its stated temporal and structural properties over modelled behaviour within stated bounds and pinning them.
 
 They stack in that order: Harness²-optimize the coding agent, then deixon-verify its output with fixed, non-self-modifying gates. The optimizer tunes the worker; the grader holds the rubric fixed.
 

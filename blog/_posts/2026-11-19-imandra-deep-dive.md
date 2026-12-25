@@ -36,7 +36,7 @@ What the paper does support is the neurosymbolic argument: **LLMs are unreliable
 
 - **Same architecture.** LLM builds the formal model; automated reasoning judges it. Both systems refuse to let the LLM's word be final about behavior — the solver has the last word.
 - **Same diagnosis of the gap.** The code-logic-bench paper motivates the benchmark by noting that engineering benchmarks do not require semantic rigor and theorem-proving benchmarks do not touch real software. Deixon's blinded recall runs exist for the same reason: measure reasoning about real code against ground truth, reproducibly.
-- **Same exhaustiveness claim.** Region decomposition over program logic and state-space exhaustion over interleavings are the same move in different spaces: don't sample behaviors, cover them.
+- **Same bounded-exhaustiveness claim.** Region decomposition over program logic and state-space exhaustion over interleavings are the same move in different spaces: don't sample behaviors, cover them within a stated bound.
 
 ## Differences
 
@@ -56,7 +56,7 @@ Use Imandra before the change ("what does this actually do?") and deixon across 
 
 Imandra's exhibit: across the paper's tested models, LLM-only reasoning about program logic fails where exhaustiveness matters — edge cases, decision boundaries, state coverage — and the augmented arm recovers 41–47 points. As the reading above notes, that gap is measured against Imandra's own region decomposition, so it shows LLMs guess badly at exhaustive enumeration, not that the augmented arm finds bugs in production code.
 
-Deixon's mirror exhibit is the lost wake-up found in the `stomp` messaging library ([part 10]({{ site.baseurl }}{% post_url 2026-11-13-temporal-stomp %})): an LLM reading `__notify` would likely call it correct — notify, release, record, all present. The defect isn't in any line; it's in the interleaving *between* lines 666 and 668, which only exhaustive state exploration finds. A forced-schedule replay that earlier versions of deixon had — since retired, deixon is static-only now — demonstrated it on running code at the time (10 hangs in 3,000 unforced trials). An LLM reading the lines individually has no interleaving to check; a model checker asked "show me every interleaving" catches the latent hang.
+Deixon's mirror exhibit is the lost wake-up found in the `stomp` messaging library ([part 10]({{ site.baseurl }}{% post_url 2026-11-13-temporal-stomp %})): an LLM reading `__notify` would likely call it correct — notify, release, record, all present. The defect isn't in any line; it's in the interleaving *between* lines 666 and 668, which only exhaustive exploration of the bounded state space finds. A forced-schedule replay that earlier versions of deixon had — since retired, deixon is static-only now — demonstrated it on running code at the time (10 hangs in 3,000 unforced trials). An LLM reading the lines individually has no interleaving to check; a model checker asked "show me every interleaving within the bound" catches the latent hang.
 
 Same moral, both directions: the model proposes, the solver judges — Imandra recovering what guessing misses across program logic, deixon recovering what it misses in interleaving and shape space. Ask the logician to understand; set the tripwire to enforce.
 

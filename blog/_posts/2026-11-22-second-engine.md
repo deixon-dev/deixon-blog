@@ -1,6 +1,6 @@
 ---
 title: "A second engine for the temporal side"
-description: "TLC stays the default; Apalache takes the slices TLC cannot reach — symbolic verdicts at Max=10^9 in under a second, an adoption rule that only takes violations, and a trace handoff proven step-for-step. Plus the spikes that did not make it."
+description: "TLC stays the default; Apalache takes the slices TLC cannot reach — symbolic verdicts at Max=10^9 in under a second, an adoption rule that only takes violations, and a trace handoff matched step-for-step. Plus the spikes that did not make it."
 layout: post
 series: deixon
 part: 20
