@@ -2,7 +2,7 @@
 layout: home
 ---
 
-Your suite is green and the service still hangs in production — once, under load, in a way nobody can reproduce. This series is about that gap: the distance between what tests check and what can actually go wrong, and about deixon, a tool that closes it by checking exhaustively instead of sampling.
+Enterprises run extensive test suites — unit, functional, integration, regression, performance, scaling, sandbox and more — alongside methodologies and processes that each serve a real purpose: catching regressions, proving scale, guarding releases. This series is about what remains after all of that passes: the distance between what tests check and what can actually go wrong, and about deixon, a tool with its own specific purpose — closing that remainder by checking exhaustively instead of sampling.
 
 Tests check instances: this run, this interleaving, this input — while bugs live in the interleavings and shapes no test constructs.
 
