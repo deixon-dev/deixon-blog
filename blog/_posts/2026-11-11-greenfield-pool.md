@@ -45,7 +45,7 @@ CONSTANT MaxTime = 3
 CONSTANT ReapAge = 2
 ```
 
-Two connections, two threads, time 0–3 — not 32 connections and hundreds of threads. TLC explores *every* reachable state at that scope: 31,332 states, five invariants (pool shape, waiter shape, idle freshness, clean shutdown, type correctness), and five temporal properties. One of them is `WaiterResolves`: every waiter eventually leaves the queue, served or dropped.
+Two connections, two threads, time 0–3 — not 32 connections and hundreds of threads. TLC explores *every* reachable state at that scope: thirty-one thousand three hundred thirty-two states, five invariants (pool shape, waiter shape, idle freshness, clean shutdown, type correctness), and five temporal properties. One of them is `WaiterResolves`: every waiter eventually leaves the queue, served or dropped.
 
 That last property is where the run got interesting. It holds only under **[strong fairness]({{ site.baseurl }}/#glossary)** on releases and on each waiter's take — strong, not weak, because freed slots appear intermittently rather than continuously, and a thread can be barged past forever by better-timed rivals.
 

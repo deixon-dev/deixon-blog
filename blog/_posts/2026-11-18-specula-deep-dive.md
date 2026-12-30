@@ -13,14 +13,14 @@ date: 2026-11-18
 
 ## Where each shines
 
-- **Specula shines as a breadth sweep for concurrency bugs:** point it at a codebase and get back reproduced bugs as timed integration tests, across many systems at a reported median cost of $57 in tokens per system (paper-reported). If the job is "find me real, reproducible concurrency defects, as tests I can file," that is its strength.
+- **Specula shines as a breadth sweep for concurrency bugs:** point it at a codebase and get back reproduced bugs as timed integration tests, across many systems; the reported median was $57 in tokens per system (paper-reported). If the job is "find me real, reproducible concurrency defects, as tests I can file," that is its strength.
 - **Deixon shines where the bug must become a durable property:** it composes through published interfaces, runs a separate structural (Alloy) track, confirms statically on code it cannot run, and pins the restored property as a golden so later changes are guarded — the bug becomes a tripwire, not just a ticket.
 
 The posts below compare the loops in detail; in short, audit with both — Specula's breadth first, Deixon's depth and pinning after.
 
 ## What Specula is
 
-[Specula](https://www.aiinsiders.net/article/speculas-bug-hunting-agent-impresses-a-reviewer-but-not) ([paper](https://arxiv.org/abs/2607.25333), 2026) is an agentic system for one job: find concurrency bugs in existing code. It writes a TLA+ specification from the code, validates the spec against observed traces, model-checks it, and reproduces every confirmed bug as a timed integration test. The paper reports: across 48 concurrent and distributed systems in seven languages it surfaced 249 bugs, 207 previously unknown, at a median cost of $57 in tokens per system — figures as reported in the paper, not measured here. Two opposing checks drive it: trace validation pulls the spec toward the code, model checking pushes back when the spec gets too permissive to catch anything.
+[Specula](https://www.aiinsiders.net/article/speculas-bug-hunting-agent-impresses-a-reviewer-but-not) ([paper](https://arxiv.org/abs/2607.25333), 2026) is an agentic system for one job: find concurrency bugs in existing code. It writes a TLA+ specification from the code, validates the spec against observed traces, model-checks it, and reproduces every confirmed bug as a timed integration test. The paper reports: across 48 concurrent and distributed systems in seven languages it surfaced 249 bugs, 207 previously unknown; the median was $57 in tokens per system — figures as reported in the paper, not measured here. Two opposing checks drive it: trace validation pulls the spec toward the code, model checking pushes back when the spec gets too permissive to catch anything.
 
 ## Capability overlap
 

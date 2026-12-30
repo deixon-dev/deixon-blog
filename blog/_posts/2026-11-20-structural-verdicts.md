@@ -19,7 +19,7 @@ A temporal counterexample gets confirmed against the code — threads, locks, sw
 
 ## Calibration fires its own stop rule
 
-The ranking was a principled guess, so the next round labeled a case set: 21 top-ranked structural proposals across six trees, read by hand, reasons frozen before any ranking run. Two were real — an RPC `unregister` that leaks its route when `cancel` throws mid-way, and a datastore `remove_schedules` that forgets one of its three indexes. Precision 2/21 sits below the preregistered 0.15 stop line, so the ranking work stopped as designed: no tuning on noise.
+The ranking was a principled guess, so the next round labeled a case set: 21 top-ranked structural proposals across six trees, read by hand, reasons frozen before any ranking run. Two were real — an RPC `unregister` that leaks its route when `cancel` throws mid-way, and a datastore `remove_schedules` that forgets one of its three indexes. Precision 2/21 sits below the preregistered 0.15 cutoff line, so the ranking work stopped as designed: no tuning on noise.
 
 The same round evaluated the ladder's gate: six hand models over the two reals plus four injected mutants. Four confirmed, all four true on hand-reading; one fence case (a sin of omission, no attributable step) and one false refute — the last traced to a genuine engine bug the measurement itself surfaced: mutator calls on subscript receivers (`self.d[k].add(v)`) recorded reads but no write. The gate held at 4/6 with 100% confirmed-precision, and the index bug went on the fix list instead of into the verdicts.
 

@@ -74,7 +74,7 @@ A property name is a verdict, not an explanation. Since 16 November the review a
 
 Each part answers a reviewer's question:
 - **What did it promise?** The claim, quoted from the comment its author wrote above the property. If there is none, the entry says `claim_missing` rather than inventing one.
-- **What goes wrong?** The counterexample comes from the side that fails: the head for a break (what the change now allows), the base for a restore (what the change stops). Here, at `State$3` the same resource is in the queue and checked out at once.
+- **What goes wrong?** The counterexample comes from the side that fails: the head for a break (what the change now allows), the base for a restore (what the change stops). Here, `State$3` has the same resource in the queue and checked out at once.
 - **Where in the code?** The functions the model cites, at `file:line`.
 
 For a temporal property the entry also carries a Start / Steps / Result scenario in plain words, and a test outline in the project's own language (Python, Java, Go or Node — a Node outline runs under `node --test`). An Alloy entry carries a State / Result scenario in plain words too; it still gets no test outline, a snapshot being no schedule. The outline is marked *not executed* and says plainly that the counterexample is the model's, not yet confirmed against the code.

@@ -25,7 +25,7 @@ When markers hold specs, the agent offers to use them as the requirements source
 
 ## The ingest: labeled text, capped, refused honestly
 
-On the person's yes, `read_sdd_source` reads one kind into labeled markdown: each file under a `# path` heading, dotfiles skipped, everything within a 200KB cap with past-cap files listed as omitted rather than silently cut. Unknown kinds, missing markers, and unreadable files refuse with the reason named — `unknown SDD kind 'bogus'; known: kiro, openspec, spec-kit`.
+On the person's yes, `read_sdd_source` reads one kind into labeled markdown: each file under a `# path` heading, dotfiles skipped, everything within a 200KB limit with past-limit files listed as omitted rather than silently cut. Unknown kinds, missing markers, and unreadable files refuse with the reason named — `unknown SDD kind 'bogus'; known: kiro, openspec, spec-kit`.
 
 ## Numbering, then the normal flow
 

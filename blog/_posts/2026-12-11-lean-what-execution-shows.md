@@ -74,14 +74,14 @@ In text, `used ≤ cap` and `cap < used` sit beside each other like any two hypo
 def withinCap (used cap : Nat) : Bool := decide (used ≤ cap)
 
 def reserve (used cap : Nat) : Option Nat :=
-  if withinCap used cap then some (used + 1) else none
+  if withinCap used cap then some (used.succ) else none
 
 theorem reserve_isSome (used cap : Nat) (h : withinCap used cap = true) :
     (reserve used cap).isSome = true := by
   simp [reserve, withinCap, h]
 ```
 
-`reserve` still hands back `used + 1` when that number is over the cap, and `withinCap used cap = true` is a fact about a `Bool` from which `used ≤ cap` does not follow without a bridging lemma the file does not contain. In text: a definition, a hypothesis, a theorem, a green check. In the environment the types are explicit — conclusion an equality in `Bool`, hypothesis an equality in `Bool`, and the bound you care about a `Prop` over `Nat` that the proof never opens. Had `withinCap` returned `Prop`, the same theorem would have said the thing you wanted. What deixon could report: *"conclusion is a `Bool` equation; no hypothesis carries a relation the caller's bound can be derived from"* — a weak-type proposal, and the word proposal is doing work, because whether a type is too weak depends on what the caller needs, and the caller is the person.
+`reserve` still hands back `used.succ` when that number is over the cap, and `withinCap used cap = true` is a fact about a `Bool` from which `used ≤ cap` does not follow without a bridging lemma the file does not contain. In text: a definition, a hypothesis, a theorem, a green check. In the environment the types are explicit — conclusion an equality in `Bool`, hypothesis an equality in `Bool`, and the bound you care about a `Prop` over `Nat` that the proof never opens. Had `withinCap` returned `Prop`, the same theorem would have said the thing you wanted. What deixon could report: *"conclusion is a `Bool` equation; no hypothesis carries a relation the caller's bound can be derived from"* — a weak-type proposal, and the word proposal is doing work, because whether a type is too weak depends on what the caller needs, and the caller is the person.
 
 ## What this reader cannot do
 

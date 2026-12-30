@@ -14,8 +14,8 @@ date: 2026-11-22
 Take a counter with one data-nondeterministic jump (nondeterministic in the data value) — `x'`, the after-value (see below), anywhere in
 `0..Max` — and ask whether the type invariant holds. At Max=1,000, TLC
 answers in half a second — faster than Apalache's 1.7, most of it JVM
-startup. At Max=10^6, TLC reaches the 300-second timeout. At Max=10^9,
-it reaches the timeout having generated 72 million states against a billion-plus reachable,
+startup. At Max=10^6, TLC reaches the 300-second cutoff; with it at one billion,
+it reaches the cutoff having generated 72 million states against a billion-plus reachable,
 queue still growing. Apalache verdicts the 10^9 point in 0.9 s and takes the 10^3 point in 1.7 s:
 symbolic integers do not enumerate. The shape is a
 crossover, not a uniform win — TLC faster tiny, Apalache reaching
@@ -29,7 +29,7 @@ escalation when TLC times out on a spec carrying [Snowcat]({{ site.baseurl }}/#g
 annotations, or explicit request (`backend="apalache"` on `module_check`,
 with `apalache_length` and `apalache_timeout` budgets). The constant
 initializer generates mechanically from the bound configuration; the
-annotations are hand-written, 11–21 lines on the measured specs.
+annotations are hand-written, 11–21 annotation lines on the measured specs.
 
 One rule governs what comes back: only violations are adopted, with
 their traces. Anything else — a bounded hold, a tool error, another

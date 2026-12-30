@@ -1,6 +1,6 @@
 ---
-title: "Release machinery: a publish decision asset, lockstep trailers, and a guard with a wall-clock budget"
-description: "How a release is decided and receipted: the publish decision travels as a release asset beside the wheel, claim/evidence lockstep trailers are checked in CI, the background guard carries a wall-clock budget (--budget, 1800 s unless you set one) naming its phase when it stops, the SIM log appends per tree, and the pattern-kind counts close at Python 19, Java 9, Go 5, Node.js 4, Lean 0."
+title: "Release machinery: a publish decision asset, lockstep trailers, and a guard with an allowance"
+description: "How a release is decided and receipted: the publish decision travels as a release asset beside the wheel, claim/evidence lockstep trailers are checked in CI, the background guard has an allowance (--budget, 1800 s unless you set one) naming its phase when it stops, the SIM log appends per tree, and the pattern-kind counts close at Python 19, Java 9, Go 5, Node.js 4, Lean 0."
 layout: post
 series: deixon
 part: 40
@@ -23,9 +23,9 @@ Second: claim/evidence lockstep trailers are checked in CI, so a claim row and i
 
 A claim that changes without its evidence changing alongside it is exactly the kind of drift that stays invisible in a diff read casually. The trailer check makes the pairing mechanical: the two land together, or the check says they did not. Nothing in the check judges the claim itself — it holds the pair together so the judgement, when it comes, is made on matched pieces.
 
-## A guard with a wall-clock budget
+## A guard with an allowance
 
-The background guard run is bounded: the background run carries a wall-clock budget — `--budget`, 1800 s unless you set one — so a runaway check stops instead of running forever. When the budget stops a run, the cut names its phase: the report says where the time went, not merely that time ran out.
+The background guard run is bounded: the background run has an allowance — `--budget`, 1800 s unless you set one — so a runaway check stops instead of running forever. When the budget stops a run, the cut names its phase: the report says where the time went, not merely that time ran out.
 
 An unbounded background check is a tax on every commit after it, paid in waiting. The budget default is stated here in the shape the product documents it — `--budget`, 1800 s unless you set one — and a person who needs a longer run sets a longer one explicitly, rather than the default quietly stretching to fit.
 

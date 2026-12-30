@@ -19,7 +19,7 @@ Skeleton generation is deterministic and proposal ids are content-stable, so the
 
 Each touched entry gets a `skeleton` comparison, and only when there is something to say — silence means identical:
 
-- `drifted`, with a capped unified diff (120 lines; the tripwire names drift, it does not print specs);
+- `drifted`, with a capped unified diff (120 changed lines; the tripwire names drift, it does not print specs);
 - `identical`: the code moved but the shape is stable, digest-only drift;
 - `new`: no base proposal carries this id.
 
