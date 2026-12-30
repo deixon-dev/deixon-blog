@@ -21,8 +21,9 @@ list) and in part by reading. When in doubt, state the fact and stop.
   example; Experimental-grade claims keep "can" /
   "tested; no real-world use reported yet" wording.
 - Figures already published stay as written with their dates; new figures
-  wait for the grade, and paper-held results (the two-arm figures,
-  sealed-set recall/precision with intervals) wait for the paper.
+  wait for the grade, and results held for the paper (the comparison
+  figures, frozen-set detection rates with uncertainty bands) wait
+  for the paper.
 - When unsure whether a number is a measured figure, cut it and ask.
 
 ## Product names
