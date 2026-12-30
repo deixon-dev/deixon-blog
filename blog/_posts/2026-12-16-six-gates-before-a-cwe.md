@@ -1,6 +1,6 @@
 ---
 title: "Six gates before a CWE: what a security slice has to earn"
-description: "The blind KEX race from part 22, taken through deixon's security admission: what a security slice is, what each of six gates reads, the 3/6 → 6/6 path with its refusals, and the exact admitted sentence with its six limits."
+description: "The blind KEX race from part 22, taken through deixon's security admission: what a security slice is, what each of six gates reads, the 3/6 → 6/6 path with its refusals, and the admitted sentence with its six limits. Correction 2026-12-29: the category claim is withdrawn to Experimental; the category admission is refused."
 layout: post
 series: deixon
 part: 37
@@ -9,9 +9,11 @@ date: 2026-12-16
 
 *Part 37 of 40 in a series on deixon. [Part 22]({{ site.baseurl }}{% post_url 2026-11-20-sshd-deep-dive %}) reported a blind first-look KEX race matched exactly to its upstream fix. This post runs that finding through the six-gate security admission: what a security slice is, what each gate reads, the three refusals on the way to 6/6, and the one sentence the result is allowed to print — with its six limits attached. The defect is known and already fixed upstream; this is a demonstration of the admission, not a new disclosure.*
 
+*Correction (2026-12-29): the category claim this post prints no longer stands. A re-confirmation re-run re-confirmed the temporal core byte-identically (confirmation `cd1743ebe68e`) but refused the category admission: `TLA-PHANTOM-CAUSALITY` refuses the temporal-only variant, so G4 fails and no CWE category is attributed. The `C-SEC-1` row of the tool's [claims.md](https://github.com/deixon-dev/deixon/blob/main/docs/claims.md) is now graded Experimental (tested; no real-world use reported yet), and the profile's sentence reads: "On this pinned apache/mina-sshd tree (4f92e0d3bcba1614b227cf93bed3178213641b56), this temporal pipeline, extended with explicit remote-peer and readiness semantics, can re-confirm the CWE-362 key-exchange race to a null exchange (CWE-476) statically at sshd-core/src/main/java/org/apache/sshd/common/session/helpers/AbstractSession.java:771 (confirmation cd1743ebe68e); the category admission is refused under the hardened G4, so no CWE category is attributed." The six limits are unchanged. The body below is the December record of the admission mechanism; read its "found a CWE-362 …" sentence as superseded by the one above.*
+
 [Part 22]({{ site.baseurl }}{% post_url 2026-11-20-sshd-deep-dive %}) ended the KEX story at a match: a blinded tester filed a finding on a March 2025 sshd tree, a blind matcher comparing it with the upstream fix — never the tree — ruled it **exact**, and the adjudicator judged it real. A match is a reading someone made. This post is about what has to stand behind a *claim*: six gates, each reading evidence supplied by somebody other than the run that grades it, all six green before a CWE is allowed into a sentence.
 
-The result: deixon's security admission reached **6/6** on the pinned apache/mina-sshd tree `4f92e0d3bcba1614b227cf93bed3178213641b56` (a 16 March 2025 commit) with the `peer-kex-race` profile — a CWE-362 race (CWE is the standard catalogue of software weaknesses — 362 is "race condition") to a null exchange (CWE-476, "null pointer dereference"), property `SafeRemoteKex`, actions `StartKex` and `ReceivePeerKexMessage`. Everything below is that admission: what it read, what it refused on the way, and what it is still not allowed to say.
+The result this post records: on the December run, deixon's security admission reached **6/6** on the pinned apache/mina-sshd tree `4f92e0d3bcba1614b227cf93bed3178213641b56` (a 16 March 2025 commit) with the `peer-kex-race` profile — a CWE-362 race (CWE is the standard catalogue of software weaknesses — 362 is "race condition") to a null exchange (CWE-476, "null pointer dereference"), property `SafeRemoteKex`, actions `StartKex` and `ReceivePeerKexMessage`. (The 2026-12-29 re-run refused the category admission — see the correction above.) Everything below is that admission: what it read, what it refused on the way, and what it is still not allowed to say.
 
 ## What a security slice is
 
@@ -84,9 +86,9 @@ The admission did not start at six. Each step below is a gate that refused, and 
 
 The G6 history is the sharpest of these. `security.admission.run` used to append the sentence itself once five gates had passed, and G6 then graded that record: the wording half was satisfied by construction on the product's own path, and "six of six" counted a gate that could not fail there. The run writes no statement now; the gate refuses a sentence appended by anybody else. A gate whose evidence the graded run produced is not a gate.
 
-## The claim, printed verbatim
+## The claim, printed verbatim (December record — superseded, see correction)
 
-What 6/6 allows is exactly this sentence, with the tree pin and the fault site filled in from the manifest:
+What 6/6 allowed in December was exactly this sentence, with the tree pin and the fault site filled in from the manifest. It is superseded by the 2026-12-29 sentence in the correction above and kept here as the record:
 
 > On this pinned apache/mina-sshd tree (4f92e0d3bcba1614b227cf93bed3178213641b56), this temporal pipeline, extended with explicit remote-peer and readiness semantics, found a CWE-362 key-exchange race to a null exchange (CWE-476), confirmed statically at sshd-core/src/main/java/org/apache/sshd/common/session/helpers/AbstractSession.java:771.
 
@@ -103,7 +105,7 @@ The claim registry's row for this result repeats the sentence and all six limits
 
 Three more limits belong beside the printed claim, and the gates above do not supply them:
 
-- **"Found" is the pipeline's claim.** The word is the admission's, for a defect that was found by a tester in a 2025 blinded first-look (part 22) and already fixed upstream. The sentence claims the pipeline matched and confirmed a known defect; it is not a new disclosure.
+- **"Found" was the pipeline's claim.** The word was the admission's, for a defect that was found by a tester in a 2025 blinded first-look (part 22) and already fixed upstream. The December sentence claimed the pipeline matched and confirmed a known defect; it was not a new disclosure. (Superseded: the current sentence says "can re-confirm" and attributes no CWE category — see the correction above. "Found" wording is not allowed at the Experimental grade.)
 - **The CWE classification is deixon's own.** The upstream fix (PR #924, "Fix another race condition in KEX") says "race condition" and assigns no CWE. CWE-362 and CWE-476 are assigned by this admission (shared-resource synchronization, then a null dereference), not by the maintainers.
 - **Not reviewed or confirmed by the Apache MINA SSHD project.** The defect was previously reported (and fixed) upstream; the project has not reviewed or confirmed this admission's reading of it. The manifest behind the gates is not published; the Sources below link the admission's tests, so the reviewer and owner records are self-attested in that manifest and cannot be checked here.
 
@@ -118,7 +120,7 @@ The six limits are not boilerplate; each one is doing work, and the post repeats
 - **No severity, no CVSS, no exploit.** No severity or CVSS is implied, and no exploit was run.
 - **No coverage.** The tree's other modules were not examined for this category.
 
-One more thing the limits do not say but the record does: **the defect is known and already fixed upstream.** [PR #924](https://github.com/apache/mina-sshd/pull/924) ("Fix another race condition in KEX", merged 2026-10-11) closes the window — it queues `kex.next()` behind a future fulfilled only after `kex.init()` — and that commit is the G1 match. The value here is not a new disclosure. It is that the pipeline's claim about the defect can be held to a sentence and six limits, with each gate's evidence supplied by somebody other than the run that grades it.
+One more thing the limits do not say but the record does: **the defect is known and already fixed upstream.** [PR #924](https://github.com/apache/mina-sshd/pull/924) ("Fix another race condition in KEX", merged 2026-10-11) closes the window — it queues `kex.next()` behind a future fulfilled only after `kex.init()` — and that commit is the G1 match. The value here is not a new disclosure. It is that the pipeline's statement about the defect can be held to a sentence and six limits, with each gate's evidence supplied by somebody other than the run that grades it — now a re-confirmation with the category refused (see the correction above).
 
 ## Why this is the series' position, not a new one
 
